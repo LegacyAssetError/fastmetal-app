@@ -41,7 +41,7 @@ p { margin: 0; }
 .topbar {
   position: sticky; top: 0; z-index: 5;
   background: var(--action); color: var(--action-ink);
-  padding: calc(8px + env(safe-area-inset-top, 0px)) 16px 10px;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) max(16px, calc((100% - 720px) / 2 + 16px)) 10px;
   display: flex; flex-direction: column; gap: 4px;
 }
 .brand { font-weight: 800; font-size: 1rem; letter-spacing: .02em; }
@@ -102,7 +102,7 @@ button:focus-visible { outline: 3px solid var(--check); outline-offset: 2px; }
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
   display: grid; grid-template-columns: repeat(4, 1fr);
   background: var(--bg); border-top: 2px solid var(--line);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding: 0 max(0px, calc((100% - 720px) / 2)) env(safe-area-inset-bottom, 0px);
 }
 .tabbar button { min-height: var(--tab-h); border: 0; background: none; font-weight: 700; color: var(--muted); cursor: pointer; }
 .tabbar button[aria-current="page"] { color: var(--action); box-shadow: inset 0 4px 0 var(--action); }
@@ -127,6 +127,15 @@ button:focus-visible { outline: 3px solid var(--check); outline-offset: 2px; }
 .sk-text { fill: var(--ink); font-family: system-ui, sans-serif; font-weight: 600; }
 .sk-dim-text { fill: var(--action); font-family: system-ui, sans-serif; font-weight: 600; }
 .sk-gap { fill: var(--muted); font-family: system-ui, sans-serif; }
+.sk-bubble { fill: #fff; stroke: var(--action); }
+.sk-mark { fill: var(--action); font-family: system-ui, sans-serif; font-weight: 800; }
+.sk-leader { stroke: var(--action); }
+.sk-break { stroke: var(--muted); stroke-dasharray: 6 4; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .8rem; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 2px; background: var(--c); vertical-align: -1px; }
+details.notes summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; color: var(--muted); font-weight: 700; }
+.checks.soft li { background: var(--soft); border-left-color: var(--line); color: var(--muted); }
 @media (orientation: landscape) { .sketch { min-width: 0; } }
 
 /* Tableaux */

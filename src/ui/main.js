@@ -5,7 +5,8 @@
 // rien n'est calculé ici, l'interface ne fait qu'afficher.
 
 import { computeEstimate } from '../core/estimate.js';
-import { guardrailSketch } from '../templates/guardrail-sketch.js';
+import { guardrailOverview, guardrailSpanDetail } from '../templates/guardrail-sketch.js';
+import { workshopReport } from '../core/report.js';
 import { DEFAULTS, GuardrailError } from '../templates/guardrail.js';
 import { CuttingError } from '../core/cutting.js';
 import { fmtNumber, fmtMm, fmtKg, fmtPct, esc } from '../core/format.js';
@@ -118,10 +119,10 @@ function renderSummary() {
   }
   const g = estimate.guardrail;
   const pieces = g.parts.reduce((s, p) => s + p.qty, 0);
-  const warn = g.checks.length;
+  const warn = g.checks.filter((c) => c.level === 'alert').length;
   el.innerHTML = `<span><b>${g.geometry.posts * g.params.quantity}</b> poteaux</span>`
     + `<span><b>${pieces}</b> pièces</span>`
-    + `<span><b>${fmtNumber(estimate.totals.totalKg, 1)}</b> kg</span>`
+    + `<span><b>${fmtNumber(estimate.totals.totalKg, 1)}</b> kg achetés</span>`
     + (warn ? `<span class="warn-count">${warn} à vérifier</span>` : '');
 }
 
@@ -250,9 +251,18 @@ function needInput() {
     <div class="seg" style="grid-template-columns:1fr"><button type="button" data-act="goto" data-val="saisie" aria-pressed="true">Retour à la saisie</button></div></section>`;
 }
 
+// Alertes en orange ; rappels (toujours présents) en gris, repliés.
 function checksList(checks) {
-  if (!checks.length) return '<p class="hint">Aucun point signalé.</p>';
-  return `<ul class="checks">${checks.map((c) => `<li>${esc(c.message)}${c.norm ? `<span class="norm">${esc(c.norm)}</span>` : ''}</li>`).join('')}</ul>`;
+  const alerts = checks.filter((c) => c.level === 'alert');
+  const notes = checks.filter((c) => c.level !== 'alert');
+  const item = (c) => `<li>${esc(c.message)}${c.norm ? `<span class="norm">${esc(c.norm)}</span>` : ''}</li>`;
+  let html = alerts.length
+    ? `<ul class="checks">${alerts.map(item).join('')}</ul>`
+    : '<p class="fine">Aucune alerte sur cette saisie.</p>';
+  if (notes.length) {
+    html += `<details class="notes"><summary>Rappels (${notes.length})</summary><ul class="checks soft">${notes.map(item).join('')}</ul></details>`;
+  }
+  return html;
 }
 
 function partsTable(g) {
@@ -267,28 +277,42 @@ function partsTable(g) {
     <tbody>${rows}${bought}</tbody></table></div>`;
 }
 
-function keyDims(g) {
-  const geo = g.geometry;
-  const lines = [`${geo.spans} travée${geo.spans > 1 ? 's' : ''}, ${geo.posts} poteaux, entraxe réel ${fmtMm(geo.spacingMm, 1)}`];
-  if (geo.fill === 'balusters') {
-    lines.push(`${geo.balusters.perSpan} barreaux par travée, vide ${fmtMm(geo.balusters.gapMm, 1)}`);
-    lines.push(`Traçage depuis le nu du poteau : ${geo.balusters.marksMm.map((m) => fmtNumber(m)).join(' · ')}`);
-  } else {
-    if (geo.subRails) lines.push(`${geo.subRails.count} sous-lisse${geo.subRails.count > 1 ? 's' : ''}, axe${geo.subRails.count > 1 ? 's' : ''} à ${geo.subRails.axesMm.map((a) => fmtNumber(a, 1)).join(' et ')} mm du sol`);
-    lines.push(`Vide entre lisses : ${fmtMm(geo.gapMm, 1)}`);
-    if (geo.corner === 'elbow') lines.push(`Coudes de rayon ${fmtMm(geo.elbowRadiusMm)} aux deux extrémités`);
-  }
-  return `<ul>${lines.map((l) => `<li>${l}</li>`).join('')}</ul>`;
-}
+const LEGEND = `<div class="legend">
+  <span style="--c:var(--steel)">tubes et lisses</span><span style="--c:var(--fill)">plinthe, barreaux</span>
+  <span style="--c:var(--elbow)">coudes (achetés)</span><span style="--c:var(--plate)">platines</span>
+  <span style="--c:var(--check)">joint de main courante</span><span style="--c:var(--action)">cote de coupe</span></div>`;
 
 function renderCroquis() {
   if (!estimate) return needInput();
   const g = estimate.guardrail;
-  return `<section><h2>Croquis</h2><div class="sketch-wrap">${guardrailSketch(g)}</div>
-      <p class="hint">Tourne le téléphone pour agrandir.</p></section>
+  return `<section><h2>Travée type</h2><div class="sketch-wrap">${guardrailSpanDetail(g)}</div>
+      <p class="hint">Cotes en mm. Les bulles renvoient à la liste de pièces. Tourne le téléphone pour agrandir.</p></section>
+    <section><h2>Vue d'ensemble</h2><div class="sketch-wrap">${guardrailOverview(g)}</div>${LEGEND}</section>
     <section><h3>Contrôles</h3>${checksList(g.checks)}</section>
-    <section><h3>Cotes utiles</h3>${keyDims(g)}</section>
-    <section><h3>Pièces à couper${g.params.quantity > 1 ? ` (${g.params.quantity} ouvrages)` : ''}</h3>${partsTable(g)}</section>`;
+    <section><h3>Pièces à couper${g.params.quantity > 1 ? ` (${g.params.quantity} ouvrages)` : ''}</h3>${partsTable(g)}</section>
+    ${shareButton()}`;
+}
+
+function shareButton() {
+  return `<section><button type="button" class="btn primary" data-act="share">Envoyer à l'atelier</button>
+    <p class="hint" id="share-msg">Liste de pièces et plan de coupe, en texte, par WhatsApp, SMS ou e-mail.</p></section>`;
+}
+
+async function share() {
+  if (!estimate) return;
+  const text = workshopReport(estimate, { version: APP_VERSION });
+  const msg = document.getElementById('share-msg');
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: 'Garde-corps FastMetal', text });
+      return;
+    }
+    await navigator.clipboard.writeText(text);
+    if (msg) msg.textContent = 'Texte copié : colle-le dans ton message.';
+  } catch (e) {
+    if (e?.name === 'AbortError') return; // partage annulé
+    if (msg) msg.textContent = "Partage impossible sur cet appareil.";
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -354,7 +378,8 @@ function renderDebit() {
       ${t.allPlaced ? '' : '<span class="bad">Des pièces ne passent pas dans tes chutes.</span>'}</div>
       <p class="hint">Pas de prix pour l'instant : il viendra avec l'écran Prix.</p></section>
     <section><h2>Par profil</h2>${estimate.cutting.map(profileCard).join('')}</section>
-    ${bought.length ? `<section><h2>Pièces achetées</h2><div class="card">${bought.map((b) => `<div class="card-head"><span>${esc(b.label)}</span><b>× ${b.qty}</b></div>`).join('')}<div class="line">Hors débit, à commander à la pièce.</div></div></section>` : ''}`;
+    ${bought.length ? `<section><h2>Pièces achetées</h2><div class="card">${bought.map((b) => `<div class="card-head"><span>${esc(b.label)}</span><b>× ${b.qty}</b></div>`).join('')}<div class="line">Hors débit, à commander à la pièce.</div></div></section>` : ''}
+    ${shareButton()}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -433,6 +458,7 @@ function bindEvents() {
     const { act, val } = b.dataset;
     if (!act) return;
     if (act === 'goto') return goto(val);
+    if (act === 'share') return share();
     if (act === 'model') {
       state.model = val;
       state.heightMm = val === 'building' || (val === 'custom' && state.use === 'building') ? 1000 : 1100;

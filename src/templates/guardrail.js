@@ -427,8 +427,13 @@ function computeRails(p, library) {
 // ---------------------------------------------------------------------------
 // Contrôles et messages communs
 
+// Rappels : messages toujours présents, qui ne signalent pas un écart de la saisie
+// (seuils à relire, cote fournisseur à confirmer, simple information). Les autres
+// contrôles sont des alertes : la saisie dépasse un seuil.
+const NOTE_CODES = new Set(['norm_from_memory', 'elbow_radius', 'plate_overhang', 'handrail_joints', 'climbable_zone']);
+
 function check(code, norm, message) {
-  return { code, norm, message };
+  return { code, norm, message, level: NOTE_CODES.has(code) ? 'note' : 'alert' };
 }
 
 function railJointCheck(checks, handrail) {

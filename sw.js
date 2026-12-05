@@ -4,7 +4,7 @@
 // À chaque publication, VERSION change (tools/publish_app.mjs) : le nouveau
 // service worker recharge tout et efface l'ancien cache.
 
-const VERSION = '0.1.0-20261205-3467492';
+const VERSION = '0.11-20261205-fb9bacc';
 const CACHE = `fastmetal-${VERSION}`;
 
 // Liste contrôlée par tests/app_files.test.js : chaque fichier de l'appli doit y être.
@@ -20,6 +20,7 @@ const APP_FILES = [
   'src/core/estimate.js',
   'src/core/format.js',
   'src/core/profiles.js',
+  'src/core/report.js',
   'src/core/weights.js',
   'src/storage/draft-store.js',
   'src/templates/guardrail-sketch.js',
