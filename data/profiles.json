@@ -1,0 +1,4661 @@
+{
+  "version": "2026-12-05",
+  "density": {
+    "steel": 7.85,
+    "stainless": 7.9
+  },
+  "profiles": [
+    {
+      "id": "flat_bar_20x4",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 20,
+        "t": 4
+      },
+      "label": {
+        "fr": "Plat 20×4"
+      },
+      "kgPerM": 0.628,
+      "areaMm2": 80,
+      "perimeterMm": 48,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_20x5",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 20,
+        "t": 5
+      },
+      "label": {
+        "fr": "Plat 20×5"
+      },
+      "kgPerM": 0.785,
+      "areaMm2": 100,
+      "perimeterMm": 50,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_20x6",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 20,
+        "t": 6
+      },
+      "label": {
+        "fr": "Plat 20×6"
+      },
+      "kgPerM": 0.942,
+      "areaMm2": 120,
+      "perimeterMm": 52,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_20x8",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 20,
+        "t": 8
+      },
+      "label": {
+        "fr": "Plat 20×8"
+      },
+      "kgPerM": 1.256,
+      "areaMm2": 160,
+      "perimeterMm": 56,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_25x4",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 25,
+        "t": 4
+      },
+      "label": {
+        "fr": "Plat 25×4"
+      },
+      "kgPerM": 0.785,
+      "areaMm2": 100,
+      "perimeterMm": 58,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_25x5",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 25,
+        "t": 5
+      },
+      "label": {
+        "fr": "Plat 25×5"
+      },
+      "kgPerM": 0.98125,
+      "areaMm2": 125,
+      "perimeterMm": 60,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_25x6",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 25,
+        "t": 6
+      },
+      "label": {
+        "fr": "Plat 25×6"
+      },
+      "kgPerM": 1.1775,
+      "areaMm2": 150,
+      "perimeterMm": 62,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_25x8",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 25,
+        "t": 8
+      },
+      "label": {
+        "fr": "Plat 25×8"
+      },
+      "kgPerM": 1.57,
+      "areaMm2": 200,
+      "perimeterMm": 66,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_30x4",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 30,
+        "t": 4
+      },
+      "label": {
+        "fr": "Plat 30×4"
+      },
+      "kgPerM": 0.942,
+      "areaMm2": 120,
+      "perimeterMm": 68,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_30x5",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 30,
+        "t": 5
+      },
+      "label": {
+        "fr": "Plat 30×5"
+      },
+      "kgPerM": 1.1775,
+      "areaMm2": 150,
+      "perimeterMm": 70,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_30x6",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 30,
+        "t": 6
+      },
+      "label": {
+        "fr": "Plat 30×6"
+      },
+      "kgPerM": 1.413,
+      "areaMm2": 180,
+      "perimeterMm": 72,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_30x8",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 30,
+        "t": 8
+      },
+      "label": {
+        "fr": "Plat 30×8"
+      },
+      "kgPerM": 1.884,
+      "areaMm2": 240,
+      "perimeterMm": 76,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_40x4",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 40,
+        "t": 4
+      },
+      "label": {
+        "fr": "Plat 40×4"
+      },
+      "kgPerM": 1.256,
+      "areaMm2": 160,
+      "perimeterMm": 88,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_40x5",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 40,
+        "t": 5
+      },
+      "label": {
+        "fr": "Plat 40×5"
+      },
+      "kgPerM": 1.57,
+      "areaMm2": 200,
+      "perimeterMm": 90,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_40x6",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 40,
+        "t": 6
+      },
+      "label": {
+        "fr": "Plat 40×6"
+      },
+      "kgPerM": 1.884,
+      "areaMm2": 240,
+      "perimeterMm": 92,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_40x8",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 40,
+        "t": 8
+      },
+      "label": {
+        "fr": "Plat 40×8"
+      },
+      "kgPerM": 2.512,
+      "areaMm2": 320,
+      "perimeterMm": 96,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_50x4",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 50,
+        "t": 4
+      },
+      "label": {
+        "fr": "Plat 50×4"
+      },
+      "kgPerM": 1.57,
+      "areaMm2": 200,
+      "perimeterMm": 108,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_50x5",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 50,
+        "t": 5
+      },
+      "label": {
+        "fr": "Plat 50×5"
+      },
+      "kgPerM": 1.9625,
+      "areaMm2": 250,
+      "perimeterMm": 110,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_50x6",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 50,
+        "t": 6
+      },
+      "label": {
+        "fr": "Plat 50×6"
+      },
+      "kgPerM": 2.355,
+      "areaMm2": 300,
+      "perimeterMm": 112,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_50x8",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 50,
+        "t": 8
+      },
+      "label": {
+        "fr": "Plat 50×8"
+      },
+      "kgPerM": 3.14,
+      "areaMm2": 400,
+      "perimeterMm": 116,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_60x4",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 60,
+        "t": 4
+      },
+      "label": {
+        "fr": "Plat 60×4"
+      },
+      "kgPerM": 1.884,
+      "areaMm2": 240,
+      "perimeterMm": 128,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_60x5",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 60,
+        "t": 5
+      },
+      "label": {
+        "fr": "Plat 60×5"
+      },
+      "kgPerM": 2.355,
+      "areaMm2": 300,
+      "perimeterMm": 130,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_60x6",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 60,
+        "t": 6
+      },
+      "label": {
+        "fr": "Plat 60×6"
+      },
+      "kgPerM": 2.826,
+      "areaMm2": 360,
+      "perimeterMm": 132,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_60x8",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 60,
+        "t": 8
+      },
+      "label": {
+        "fr": "Plat 60×8"
+      },
+      "kgPerM": 3.768,
+      "areaMm2": 480,
+      "perimeterMm": 136,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_80x4",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 80,
+        "t": 4
+      },
+      "label": {
+        "fr": "Plat 80×4"
+      },
+      "kgPerM": 2.512,
+      "areaMm2": 320,
+      "perimeterMm": 168,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_80x5",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 80,
+        "t": 5
+      },
+      "label": {
+        "fr": "Plat 80×5"
+      },
+      "kgPerM": 3.14,
+      "areaMm2": 400,
+      "perimeterMm": 170,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_80x6",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 80,
+        "t": 6
+      },
+      "label": {
+        "fr": "Plat 80×6"
+      },
+      "kgPerM": 3.768,
+      "areaMm2": 480,
+      "perimeterMm": 172,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_80x8",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 80,
+        "t": 8
+      },
+      "label": {
+        "fr": "Plat 80×8"
+      },
+      "kgPerM": 5.024,
+      "areaMm2": 640,
+      "perimeterMm": 176,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_100x4",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 100,
+        "t": 4
+      },
+      "label": {
+        "fr": "Plat 100×4"
+      },
+      "kgPerM": 3.14,
+      "areaMm2": 400,
+      "perimeterMm": 208,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_100x5",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 100,
+        "t": 5
+      },
+      "label": {
+        "fr": "Plat 100×5"
+      },
+      "kgPerM": 3.925,
+      "areaMm2": 500,
+      "perimeterMm": 210,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_100x6",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 100,
+        "t": 6
+      },
+      "label": {
+        "fr": "Plat 100×6"
+      },
+      "kgPerM": 4.71,
+      "areaMm2": 600,
+      "perimeterMm": 212,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_100x8",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 100,
+        "t": 8
+      },
+      "label": {
+        "fr": "Plat 100×8"
+      },
+      "kgPerM": 6.28,
+      "areaMm2": 800,
+      "perimeterMm": 216,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_150x4",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 150,
+        "t": 4
+      },
+      "label": {
+        "fr": "Plat 150×4"
+      },
+      "kgPerM": 4.71,
+      "areaMm2": 600,
+      "perimeterMm": 308,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_150x5",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 150,
+        "t": 5
+      },
+      "label": {
+        "fr": "Plat 150×5"
+      },
+      "kgPerM": 5.8875,
+      "areaMm2": 750,
+      "perimeterMm": 310,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_150x6",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 150,
+        "t": 6
+      },
+      "label": {
+        "fr": "Plat 150×6"
+      },
+      "kgPerM": 7.065,
+      "areaMm2": 900,
+      "perimeterMm": 312,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "flat_bar_150x8",
+      "family": "flat_bar",
+      "material": "S235",
+      "dims": {
+        "b": 150,
+        "t": 8
+      },
+      "label": {
+        "fr": "Plat 150×8"
+      },
+      "kgPerM": 9.42,
+      "areaMm2": 1200,
+      "perimeterMm": 316,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10058",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_bar_10",
+      "family": "square_bar",
+      "material": "S235",
+      "dims": {
+        "a": 10
+      },
+      "label": {
+        "fr": "Carré plein 10"
+      },
+      "kgPerM": 0.785,
+      "areaMm2": 100,
+      "perimeterMm": 40,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10059",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_bar_12",
+      "family": "square_bar",
+      "material": "S235",
+      "dims": {
+        "a": 12
+      },
+      "label": {
+        "fr": "Carré plein 12"
+      },
+      "kgPerM": 1.1303999999999998,
+      "areaMm2": 144,
+      "perimeterMm": 48,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10059",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_bar_14",
+      "family": "square_bar",
+      "material": "S235",
+      "dims": {
+        "a": 14
+      },
+      "label": {
+        "fr": "Carré plein 14"
+      },
+      "kgPerM": 1.5386,
+      "areaMm2": 196,
+      "perimeterMm": 56,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10059",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_bar_16",
+      "family": "square_bar",
+      "material": "S235",
+      "dims": {
+        "a": 16
+      },
+      "label": {
+        "fr": "Carré plein 16"
+      },
+      "kgPerM": 2.0096,
+      "areaMm2": 256,
+      "perimeterMm": 64,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10059",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "round_bar_8",
+      "family": "round_bar",
+      "material": "S235",
+      "dims": {
+        "d": 8
+      },
+      "label": {
+        "fr": "Rond plein Ø8"
+      },
+      "kgPerM": 0.394584037290878,
+      "areaMm2": 50.26548245743669,
+      "perimeterMm": 25.132741228718345,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10060",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "round_bar_10",
+      "family": "round_bar",
+      "material": "S235",
+      "dims": {
+        "d": 10
+      },
+      "label": {
+        "fr": "Rond plein Ø10"
+      },
+      "kgPerM": 0.616537558266997,
+      "areaMm2": 78.53981633974483,
+      "perimeterMm": 31.41592653589793,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10060",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "round_bar_12",
+      "family": "round_bar",
+      "material": "S235",
+      "dims": {
+        "d": 12
+      },
+      "label": {
+        "fr": "Rond plein Ø12"
+      },
+      "kgPerM": 0.8878140839044755,
+      "areaMm2": 113.09733552923255,
+      "perimeterMm": 37.69911184307752,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10060",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "round_bar_14",
+      "family": "round_bar",
+      "material": "S235",
+      "dims": {
+        "d": 14
+      },
+      "label": {
+        "fr": "Rond plein Ø14"
+      },
+      "kgPerM": 1.2084136142033137,
+      "areaMm2": 153.93804002589985,
+      "perimeterMm": 43.982297150257104,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10060",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "round_bar_16",
+      "family": "round_bar",
+      "material": "S235",
+      "dims": {
+        "d": 16
+      },
+      "label": {
+        "fr": "Rond plein Ø16"
+      },
+      "kgPerM": 1.578336149163512,
+      "areaMm2": 201.06192982974676,
+      "perimeterMm": 50.26548245743669,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10060",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "round_bar_20",
+      "family": "round_bar",
+      "material": "S235",
+      "dims": {
+        "d": 20
+      },
+      "label": {
+        "fr": "Rond plein Ø20"
+      },
+      "kgPerM": 2.466150233067988,
+      "areaMm2": 314.1592653589793,
+      "perimeterMm": 62.83185307179586,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10060",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "round_tube_20x2",
+      "family": "round_tube",
+      "material": "S235",
+      "dims": {
+        "d": 20,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube rond Ø20×2"
+      },
+      "kgPerM": 0.8878140839044755,
+      "areaMm2": 113.09733552923255,
+      "perimeterMm": 62.83185307179586,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "round_tube_26.9x2",
+      "family": "round_tube",
+      "material": "S235",
+      "dims": {
+        "d": 26.9,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube rond Ø26,9×2"
+      },
+      "kgPerM": 1.2281428160678578,
+      "areaMm2": 156.4513141487717,
+      "perimeterMm": 84.50884238156543,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "round_tube_33.7x2",
+      "family": "round_tube",
+      "material": "S235",
+      "dims": {
+        "d": 33.7,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube rond Ø33,7×2"
+      },
+      "kgPerM": 1.5635392477651042,
+      "areaMm2": 199.1769742375929,
+      "perimeterMm": 105.87167242597604,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "round_tube_42.4x2",
+      "family": "round_tube",
+      "material": "S235",
+      "dims": {
+        "d": 42.4,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube rond Ø42,4×2"
+      },
+      "kgPerM": 1.9926493883189338,
+      "areaMm2": 253.84068641005527,
+      "perimeterMm": 133.2035285122072,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "round_tube_48.3x2",
+      "family": "round_tube",
+      "material": "S235",
+      "dims": {
+        "d": 48.3,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube rond Ø48,3×2"
+      },
+      "kgPerM": 2.2836551158209564,
+      "areaMm2": 290.9114797224148,
+      "perimeterMm": 151.738925168387,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "round_tube_60.3x3",
+      "family": "round_tube",
+      "material": "S235",
+      "dims": {
+        "d": 60.3,
+        "t": 3
+      },
+      "label": {
+        "fr": "Tube rond Ø60,3×3"
+      },
+      "kgPerM": 4.23931225064387,
+      "areaMm2": 540.0397771520854,
+      "perimeterMm": 189.4380370114645,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_tube_20x20x2",
+      "family": "square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 20,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube carré construction 20×20×2"
+      },
+      "kgPerM": 1.0495380279681583,
+      "areaMm2": 133.6991118430775,
+      "perimeterMm": 80,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_tube_20x20x3",
+      "family": "square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 20,
+        "t": 3
+      },
+      "label": {
+        "fr": "Tube carré construction 20×20×3"
+      },
+      "kgPerM": 1.4194605629283565,
+      "areaMm2": 180.8230016469244,
+      "perimeterMm": 80,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_tube_25x25x2",
+      "family": "square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 25,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube carré construction 25×25×2"
+      },
+      "kgPerM": 1.3635380279681584,
+      "areaMm2": 173.6991118430775,
+      "perimeterMm": 100,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_tube_25x25x3",
+      "family": "square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 25,
+        "t": 3
+      },
+      "label": {
+        "fr": "Tube carré construction 25×25×3"
+      },
+      "kgPerM": 1.8904605629283564,
+      "areaMm2": 240.8230016469244,
+      "perimeterMm": 100,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_tube_30x30x2",
+      "family": "square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 30,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube carré construction 30×30×2"
+      },
+      "kgPerM": 1.6775380279681582,
+      "areaMm2": 213.6991118430775,
+      "perimeterMm": 120,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_tube_30x30x3",
+      "family": "square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 30,
+        "t": 3
+      },
+      "label": {
+        "fr": "Tube carré construction 30×30×3"
+      },
+      "kgPerM": 2.3614605629283565,
+      "areaMm2": 300.8230016469244,
+      "perimeterMm": 120,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_tube_35x35x2",
+      "family": "square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 35,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube carré construction 35×35×2"
+      },
+      "kgPerM": 1.9915380279681583,
+      "areaMm2": 253.6991118430775,
+      "perimeterMm": 140,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_tube_35x35x3",
+      "family": "square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 35,
+        "t": 3
+      },
+      "label": {
+        "fr": "Tube carré construction 35×35×3"
+      },
+      "kgPerM": 2.8324605629283566,
+      "areaMm2": 360.8230016469244,
+      "perimeterMm": 140,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_tube_40x40x2",
+      "family": "square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 40,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube carré construction 40×40×2"
+      },
+      "kgPerM": 2.305538027968158,
+      "areaMm2": 293.6991118430775,
+      "perimeterMm": 160,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_tube_40x40x3",
+      "family": "square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 40,
+        "t": 3
+      },
+      "label": {
+        "fr": "Tube carré construction 40×40×3"
+      },
+      "kgPerM": 3.3034605629283567,
+      "areaMm2": 420.8230016469244,
+      "perimeterMm": 160,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_tube_50x50x2",
+      "family": "square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 50,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube carré construction 50×50×2"
+      },
+      "kgPerM": 2.933538027968158,
+      "areaMm2": 373.6991118430775,
+      "perimeterMm": 200,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_tube_50x50x3",
+      "family": "square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 50,
+        "t": 3
+      },
+      "label": {
+        "fr": "Tube carré construction 50×50×3"
+      },
+      "kgPerM": 4.245460562928357,
+      "areaMm2": 540.8230016469245,
+      "perimeterMm": 200,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_tube_60x60x2",
+      "family": "square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 60,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube carré construction 60×60×2"
+      },
+      "kgPerM": 3.561538027968158,
+      "areaMm2": 453.6991118430775,
+      "perimeterMm": 240,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_tube_60x60x3",
+      "family": "square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 60,
+        "t": 3
+      },
+      "label": {
+        "fr": "Tube carré construction 60×60×3"
+      },
+      "kgPerM": 5.187460562928357,
+      "areaMm2": 660.8230016469245,
+      "perimeterMm": 240,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_tube_80x80x2",
+      "family": "square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 80,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube carré construction 80×80×2"
+      },
+      "kgPerM": 4.817538027968158,
+      "areaMm2": 613.6991118430775,
+      "perimeterMm": 320,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "square_tube_80x80x3",
+      "family": "square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 80,
+        "t": 3
+      },
+      "label": {
+        "fr": "Tube carré construction 80×80×3"
+      },
+      "kgPerM": 7.071460562928357,
+      "areaMm2": 900.8230016469245,
+      "perimeterMm": 320,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "rect_tube_40x20x2",
+      "family": "rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 40,
+        "h": 20,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube rect construction 40×20×2"
+      },
+      "kgPerM": 1.6775380279681582,
+      "areaMm2": 213.6991118430775,
+      "perimeterMm": 120,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "rect_tube_40x20x3",
+      "family": "rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 40,
+        "h": 20,
+        "t": 3
+      },
+      "label": {
+        "fr": "Tube rect construction 40×20×3"
+      },
+      "kgPerM": 2.3614605629283565,
+      "areaMm2": 300.8230016469244,
+      "perimeterMm": 120,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "rect_tube_50x30x2",
+      "family": "rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 50,
+        "h": 30,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube rect construction 50×30×2"
+      },
+      "kgPerM": 2.305538027968158,
+      "areaMm2": 293.6991118430775,
+      "perimeterMm": 160,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "rect_tube_50x30x3",
+      "family": "rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 50,
+        "h": 30,
+        "t": 3
+      },
+      "label": {
+        "fr": "Tube rect construction 50×30×3"
+      },
+      "kgPerM": 3.3034605629283567,
+      "areaMm2": 420.8230016469244,
+      "perimeterMm": 160,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "rect_tube_60x30x2",
+      "family": "rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 60,
+        "h": 30,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube rect construction 60×30×2"
+      },
+      "kgPerM": 2.619538027968158,
+      "areaMm2": 333.6991118430775,
+      "perimeterMm": 180,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "rect_tube_60x30x3",
+      "family": "rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 60,
+        "h": 30,
+        "t": 3
+      },
+      "label": {
+        "fr": "Tube rect construction 60×30×3"
+      },
+      "kgPerM": 3.7744605629283563,
+      "areaMm2": 480.8230016469244,
+      "perimeterMm": 180,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "rect_tube_60x40x2",
+      "family": "rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 60,
+        "h": 40,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube rect construction 60×40×2"
+      },
+      "kgPerM": 2.933538027968158,
+      "areaMm2": 373.6991118430775,
+      "perimeterMm": 200,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "rect_tube_60x40x3",
+      "family": "rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 60,
+        "h": 40,
+        "t": 3
+      },
+      "label": {
+        "fr": "Tube rect construction 60×40×3"
+      },
+      "kgPerM": 4.245460562928357,
+      "areaMm2": 540.8230016469245,
+      "perimeterMm": 200,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "rect_tube_80x40x2",
+      "family": "rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 80,
+        "h": 40,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube rect construction 80×40×2"
+      },
+      "kgPerM": 3.561538027968158,
+      "areaMm2": 453.6991118430775,
+      "perimeterMm": 240,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "rect_tube_80x40x3",
+      "family": "rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 80,
+        "h": 40,
+        "t": 3
+      },
+      "label": {
+        "fr": "Tube rect construction 80×40×3"
+      },
+      "kgPerM": 5.187460562928357,
+      "areaMm2": 660.8230016469245,
+      "perimeterMm": 240,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "rect_tube_100x40x2",
+      "family": "rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 100,
+        "h": 40,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube rect construction 100×40×2"
+      },
+      "kgPerM": 4.189538027968158,
+      "areaMm2": 533.6991118430775,
+      "perimeterMm": 280,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "rect_tube_100x40x3",
+      "family": "rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 100,
+        "h": 40,
+        "t": 3
+      },
+      "label": {
+        "fr": "Tube rect construction 100×40×3"
+      },
+      "kgPerM": 6.129460562928357,
+      "areaMm2": 780.8230016469245,
+      "perimeterMm": 280,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10219",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_square_tube_20x20x1.5",
+      "family": "precision_square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 20,
+        "t": 1.5
+      },
+      "label": {
+        "fr": "Tube carré serrurerie 20×20×1,5"
+      },
+      "kgPerM": 0.8675595950610073,
+      "areaMm2": 110.51714586764426,
+      "perimeterMm": 80,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_square_tube_20x20x2",
+      "family": "precision_square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 20,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube carré serrurerie 20×20×2"
+      },
+      "kgPerM": 1.1236615023306797,
+      "areaMm2": 143.14159265358978,
+      "perimeterMm": 80,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_square_tube_25x25x1.5",
+      "family": "precision_square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 25,
+        "t": 1.5
+      },
+      "label": {
+        "fr": "Tube carré serrurerie 25×25×1,5"
+      },
+      "kgPerM": 1.1030595950610071,
+      "areaMm2": 140.51714586764425,
+      "perimeterMm": 100,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_square_tube_25x25x2",
+      "family": "precision_square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 25,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube carré serrurerie 25×25×2"
+      },
+      "kgPerM": 1.4376615023306798,
+      "areaMm2": 183.14159265358978,
+      "perimeterMm": 100,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_square_tube_30x30x1.5",
+      "family": "precision_square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 30,
+        "t": 1.5
+      },
+      "label": {
+        "fr": "Tube carré serrurerie 30×30×1,5"
+      },
+      "kgPerM": 1.3385595950610072,
+      "areaMm2": 170.51714586764425,
+      "perimeterMm": 120,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_square_tube_30x30x2",
+      "family": "precision_square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 30,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube carré serrurerie 30×30×2"
+      },
+      "kgPerM": 1.7516615023306796,
+      "areaMm2": 223.14159265358978,
+      "perimeterMm": 120,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_square_tube_35x35x1.5",
+      "family": "precision_square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 35,
+        "t": 1.5
+      },
+      "label": {
+        "fr": "Tube carré serrurerie 35×35×1,5"
+      },
+      "kgPerM": 1.5740595950610072,
+      "areaMm2": 200.51714586764425,
+      "perimeterMm": 140,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_square_tube_35x35x2",
+      "family": "precision_square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 35,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube carré serrurerie 35×35×2"
+      },
+      "kgPerM": 2.06566150233068,
+      "areaMm2": 263.1415926535898,
+      "perimeterMm": 140,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_square_tube_40x40x1.5",
+      "family": "precision_square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 40,
+        "t": 1.5
+      },
+      "label": {
+        "fr": "Tube carré serrurerie 40×40×1,5"
+      },
+      "kgPerM": 1.8095595950610073,
+      "areaMm2": 230.51714586764425,
+      "perimeterMm": 160,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_square_tube_40x40x2",
+      "family": "precision_square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 40,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube carré serrurerie 40×40×2"
+      },
+      "kgPerM": 2.3796615023306793,
+      "areaMm2": 303.1415926535898,
+      "perimeterMm": 160,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_square_tube_50x50x1.5",
+      "family": "precision_square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 50,
+        "t": 1.5
+      },
+      "label": {
+        "fr": "Tube carré serrurerie 50×50×1,5"
+      },
+      "kgPerM": 2.2805595950610074,
+      "areaMm2": 290.5171458676443,
+      "perimeterMm": 200,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_square_tube_50x50x2",
+      "family": "precision_square_tube",
+      "material": "S235",
+      "dims": {
+        "b": 50,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube carré serrurerie 50×50×2"
+      },
+      "kgPerM": 3.0076615023306794,
+      "areaMm2": 383.1415926535898,
+      "perimeterMm": 200,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_rect_tube_30x20x1.5",
+      "family": "precision_rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 30,
+        "h": 20,
+        "t": 1.5
+      },
+      "label": {
+        "fr": "Tube rect serrurerie 30×20×1,5"
+      },
+      "kgPerM": 1.1030595950610071,
+      "areaMm2": 140.51714586764425,
+      "perimeterMm": 100,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_rect_tube_30x20x2",
+      "family": "precision_rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 30,
+        "h": 20,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube rect serrurerie 30×20×2"
+      },
+      "kgPerM": 1.4376615023306798,
+      "areaMm2": 183.14159265358978,
+      "perimeterMm": 100,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_rect_tube_40x20x1.5",
+      "family": "precision_rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 40,
+        "h": 20,
+        "t": 1.5
+      },
+      "label": {
+        "fr": "Tube rect serrurerie 40×20×1,5"
+      },
+      "kgPerM": 1.3385595950610072,
+      "areaMm2": 170.51714586764425,
+      "perimeterMm": 120,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_rect_tube_40x20x2",
+      "family": "precision_rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 40,
+        "h": 20,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube rect serrurerie 40×20×2"
+      },
+      "kgPerM": 1.7516615023306796,
+      "areaMm2": 223.14159265358978,
+      "perimeterMm": 120,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_rect_tube_40x27x1.5",
+      "family": "precision_rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 40,
+        "h": 27,
+        "t": 1.5
+      },
+      "label": {
+        "fr": "Tube rect serrurerie 40×27×1,5"
+      },
+      "kgPerM": 1.5034095950610071,
+      "areaMm2": 191.51714586764425,
+      "perimeterMm": 134,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_rect_tube_40x27x2",
+      "family": "precision_rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 40,
+        "h": 27,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube rect serrurerie 40×27×2"
+      },
+      "kgPerM": 1.9714615023306796,
+      "areaMm2": 251.14159265358978,
+      "perimeterMm": 134,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_rect_tube_50x20x1.5",
+      "family": "precision_rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 50,
+        "h": 20,
+        "t": 1.5
+      },
+      "label": {
+        "fr": "Tube rect serrurerie 50×20×1,5"
+      },
+      "kgPerM": 1.5740595950610072,
+      "areaMm2": 200.51714586764425,
+      "perimeterMm": 140,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_rect_tube_50x20x2",
+      "family": "precision_rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 50,
+        "h": 20,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube rect serrurerie 50×20×2"
+      },
+      "kgPerM": 2.06566150233068,
+      "areaMm2": 263.1415926535898,
+      "perimeterMm": 140,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_rect_tube_50x30x1.5",
+      "family": "precision_rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 50,
+        "h": 30,
+        "t": 1.5
+      },
+      "label": {
+        "fr": "Tube rect serrurerie 50×30×1,5"
+      },
+      "kgPerM": 1.8095595950610073,
+      "areaMm2": 230.51714586764425,
+      "perimeterMm": 160,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_rect_tube_50x30x2",
+      "family": "precision_rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 50,
+        "h": 30,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube rect serrurerie 50×30×2"
+      },
+      "kgPerM": 2.3796615023306793,
+      "areaMm2": 303.1415926535898,
+      "perimeterMm": 160,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_rect_tube_60x30x1.5",
+      "family": "precision_rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 60,
+        "h": 30,
+        "t": 1.5
+      },
+      "label": {
+        "fr": "Tube rect serrurerie 60×30×1,5"
+      },
+      "kgPerM": 2.0450595950610073,
+      "areaMm2": 260.5171458676443,
+      "perimeterMm": 180,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "precision_rect_tube_60x30x2",
+      "family": "precision_rect_tube",
+      "material": "S235",
+      "dims": {
+        "b": 60,
+        "h": 30,
+        "t": 2
+      },
+      "label": {
+        "fr": "Tube rect serrurerie 60×30×2"
+      },
+      "kgPerM": 2.6936615023306794,
+      "areaMm2": 343.1415926535898,
+      "perimeterMm": 180,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10305-5",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_20x20x3",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 20,
+        "b": 20,
+        "t": 3,
+        "r1": 3.5,
+        "r2": 1.75
+      },
+      "label": {
+        "fr": "Cornière 20×20×3"
+      },
+      "kgPerM": 0.8816683245561464,
+      "areaMm2": 112.31443624919063,
+      "perimeterMm": 80,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_25x25x3",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 25,
+        "b": 25,
+        "t": 3,
+        "r1": 3.5,
+        "r2": 1.75
+      },
+      "label": {
+        "fr": "Cornière 25×25×3"
+      },
+      "kgPerM": 1.1171683245561463,
+      "areaMm2": 142.31443624919063,
+      "perimeterMm": 100,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_25x25x4",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 25,
+        "b": 25,
+        "t": 4,
+        "r1": 3.5,
+        "r2": 1.75
+      },
+      "label": {
+        "fr": "Cornière 25×25×4"
+      },
+      "kgPerM": 1.4547183245561464,
+      "areaMm2": 185.31443624919063,
+      "perimeterMm": 100,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_30x30x3",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 30,
+        "b": 30,
+        "t": 3,
+        "r1": 5,
+        "r2": 2.5
+      },
+      "label": {
+        "fr": "Cornière 30×30×3"
+      },
+      "kgPerM": 1.3634078052166254,
+      "areaMm2": 173.6825229575319,
+      "perimeterMm": 120,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_30x30x4",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 30,
+        "b": 30,
+        "t": 4,
+        "r1": 5,
+        "r2": 2.5
+      },
+      "label": {
+        "fr": "Cornière 30×30×4"
+      },
+      "kgPerM": 1.7794578052166252,
+      "areaMm2": 226.6825229575319,
+      "perimeterMm": 120,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_35x35x4",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 35,
+        "b": 35,
+        "t": 4,
+        "r1": 5,
+        "r2": 2.5
+      },
+      "label": {
+        "fr": "Cornière 35×35×4"
+      },
+      "kgPerM": 2.0934578052166253,
+      "areaMm2": 266.6825229575319,
+      "perimeterMm": 140,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_40x40x4",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 40,
+        "b": 40,
+        "t": 4,
+        "r1": 6,
+        "r2": 3
+      },
+      "label": {
+        "fr": "Cornière 40×40×4"
+      },
+      "kgPerM": 2.4167232395119402,
+      "areaMm2": 307.8628330588459,
+      "perimeterMm": 160,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_40x40x5",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 40,
+        "b": 40,
+        "t": 5,
+        "r1": 6,
+        "r2": 3
+      },
+      "label": {
+        "fr": "Cornière 40×40×5"
+      },
+      "kgPerM": 2.9740732395119402,
+      "areaMm2": 378.8628330588459,
+      "perimeterMm": 160,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_45x45x4.5",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 45,
+        "b": 45,
+        "t": 4.5,
+        "r1": 7,
+        "r2": 3.5
+      },
+      "label": {
+        "fr": "Cornière 45×45×4,5"
+      },
+      "kgPerM": 3.0615607982245856,
+      "areaMm2": 390.00774499676254,
+      "perimeterMm": 180,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_45x45x5",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 45,
+        "b": 45,
+        "t": 5,
+        "r1": 7,
+        "r2": 3.5
+      },
+      "label": {
+        "fr": "Cornière 45×45×5"
+      },
+      "kgPerM": 3.3775232982245855,
+      "areaMm2": 430.25774499676254,
+      "perimeterMm": 180,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_50x50x4",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 50,
+        "b": 50,
+        "t": 4,
+        "r1": 7,
+        "r2": 3.5
+      },
+      "label": {
+        "fr": "Cornière 50×50×4"
+      },
+      "kgPerM": 3.055673298224586,
+      "areaMm2": 389.25774499676254,
+      "perimeterMm": 200,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_50x50x5",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 50,
+        "b": 50,
+        "t": 5,
+        "r1": 7,
+        "r2": 3.5
+      },
+      "label": {
+        "fr": "Cornière 50×50×5"
+      },
+      "kgPerM": 3.7700232982245856,
+      "areaMm2": 480.25774499676254,
+      "perimeterMm": 200,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_50x50x6",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 50,
+        "b": 50,
+        "t": 6,
+        "r1": 7,
+        "r2": 3.5
+      },
+      "label": {
+        "fr": "Cornière 50×50×6"
+      },
+      "kgPerM": 4.468673298224585,
+      "areaMm2": 569.2577449967625,
+      "perimeterMm": 200,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_60x60x5",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 60,
+        "b": 60,
+        "t": 5,
+        "r1": 8,
+        "r2": 4
+      },
+      "label": {
+        "fr": "Cornière 60×60×5"
+      },
+      "kgPerM": 4.567657981354561,
+      "areaMm2": 581.8672587712816,
+      "perimeterMm": 240,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_60x60x6",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 60,
+        "b": 60,
+        "t": 6,
+        "r1": 8,
+        "r2": 4
+      },
+      "label": {
+        "fr": "Cornière 60×60×6"
+      },
+      "kgPerM": 5.42330798135456,
+      "areaMm2": 690.8672587712816,
+      "perimeterMm": 240,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_60x60x8",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 60,
+        "b": 60,
+        "t": 8,
+        "r1": 8,
+        "r2": 4
+      },
+      "label": {
+        "fr": "Cornière 60×60×8"
+      },
+      "kgPerM": 7.087507981354561,
+      "areaMm2": 902.8672587712816,
+      "perimeterMm": 240,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_65x65x7",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 65,
+        "b": 65,
+        "t": 7,
+        "r1": 9,
+        "r2": 4.5
+      },
+      "label": {
+        "fr": "Cornière 65×65×7"
+      },
+      "kgPerM": 6.827077288901865,
+      "areaMm2": 869.6913743824033,
+      "perimeterMm": 260,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_70x70x6",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 70,
+        "b": 70,
+        "t": 6,
+        "r1": 9,
+        "r2": 4.5
+      },
+      "label": {
+        "fr": "Cornière 70×70×6"
+      },
+      "kgPerM": 6.379627288901865,
+      "areaMm2": 812.6913743824033,
+      "perimeterMm": 280,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_70x70x7",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 70,
+        "b": 70,
+        "t": 7,
+        "r1": 9,
+        "r2": 4.5
+      },
+      "label": {
+        "fr": "Cornière 70×70×7"
+      },
+      "kgPerM": 7.376577288901865,
+      "areaMm2": 939.6913743824033,
+      "perimeterMm": 280,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_75x75x6",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 75,
+        "b": 75,
+        "t": 6,
+        "r1": 9,
+        "r2": 4.5
+      },
+      "label": {
+        "fr": "Cornière 75×75×6"
+      },
+      "kgPerM": 6.850627288901865,
+      "areaMm2": 872.6913743824033,
+      "perimeterMm": 300,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_75x75x8",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 75,
+        "b": 75,
+        "t": 8,
+        "r1": 9,
+        "r2": 4.5
+      },
+      "label": {
+        "fr": "Cornière 75×75×8"
+      },
+      "kgPerM": 8.985827288901866,
+      "areaMm2": 1144.6913743824034,
+      "perimeterMm": 300,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_80x80x8",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 80,
+        "b": 80,
+        "t": 8,
+        "r1": 10,
+        "r2": 5
+      },
+      "label": {
+        "fr": "Cornière 80×80×8"
+      },
+      "kgPerM": 9.629831220866501,
+      "areaMm2": 1226.7300918301275,
+      "perimeterMm": 320,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_80x80x10",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 80,
+        "b": 80,
+        "t": 10,
+        "r1": 10,
+        "r2": 5
+      },
+      "label": {
+        "fr": "Cornière 80×80×10"
+      },
+      "kgPerM": 11.859231220866501,
+      "areaMm2": 1510.7300918301275,
+      "perimeterMm": 320,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_90x90x7",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 90,
+        "b": 90,
+        "t": 7,
+        "r1": 11,
+        "r2": 5.5
+      },
+      "label": {
+        "fr": "Cornière 90×90×7"
+      },
+      "kgPerM": 9.608269777248466,
+      "areaMm2": 1223.9834111144544,
+      "perimeterMm": 360,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_90x90x8",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 90,
+        "b": 90,
+        "t": 8,
+        "r1": 11,
+        "r2": 5.5
+      },
+      "label": {
+        "fr": "Cornière 90×90×8"
+      },
+      "kgPerM": 10.903519777248466,
+      "areaMm2": 1388.9834111144544,
+      "perimeterMm": 360,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_90x90x9",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 90,
+        "b": 90,
+        "t": 9,
+        "r1": 11,
+        "r2": 5.5
+      },
+      "label": {
+        "fr": "Cornière 90×90×9"
+      },
+      "kgPerM": 12.183069777248466,
+      "areaMm2": 1551.9834111144544,
+      "perimeterMm": 360,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_90x90x10",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 90,
+        "b": 90,
+        "t": 10,
+        "r1": 11,
+        "r2": 5.5
+      },
+      "label": {
+        "fr": "Cornière 90×90×10"
+      },
+      "kgPerM": 13.446919777248466,
+      "areaMm2": 1712.9834111144544,
+      "perimeterMm": 360,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_100x100x8",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 100,
+        "b": 100,
+        "t": 8,
+        "r1": 12,
+        "r2": 6
+      },
+      "label": {
+        "fr": "Cornière 100×100×8"
+      },
+      "kgPerM": 12.178892958047761,
+      "areaMm2": 1551.4513322353837,
+      "perimeterMm": 400,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_100x100x10",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 100,
+        "b": 100,
+        "t": 10,
+        "r1": 12,
+        "r2": 6
+      },
+      "label": {
+        "fr": "Cornière 100×100×10"
+      },
+      "kgPerM": 15.036292958047762,
+      "areaMm2": 1915.4513322353837,
+      "perimeterMm": 400,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_100x100x12",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 100,
+        "b": 100,
+        "t": 12,
+        "r1": 12,
+        "r2": 6
+      },
+      "label": {
+        "fr": "Cornière 100×100×12"
+      },
+      "kgPerM": 17.83089295804776,
+      "areaMm2": 2271.4513322353837,
+      "perimeterMm": 400,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_120x120x8",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 120,
+        "b": 120,
+        "t": 8,
+        "r1": 13,
+        "r2": 6.5
+      },
+      "label": {
+        "fr": "Cornière 120×120×8"
+      },
+      "kgPerM": 14.711950763264387,
+      "areaMm2": 1874.1338551929157,
+      "perimeterMm": 480,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_120x120x10",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 120,
+        "b": 120,
+        "t": 10,
+        "r1": 13,
+        "r2": 6.5
+      },
+      "label": {
+        "fr": "Cornière 120×120×10"
+      },
+      "kgPerM": 18.19735076326439,
+      "areaMm2": 2318.1338551929157,
+      "perimeterMm": 480,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_120x120x12",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 120,
+        "b": 120,
+        "t": 12,
+        "r1": 13,
+        "r2": 6.5
+      },
+      "label": {
+        "fr": "Cornière 120×120×12"
+      },
+      "kgPerM": 21.619950763264388,
+      "areaMm2": 2754.1338551929157,
+      "perimeterMm": 480,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_120x120x15",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 120,
+        "b": 120,
+        "t": 15,
+        "r1": 13,
+        "r2": 6.5
+      },
+      "label": {
+        "fr": "Cornière 120×120×15"
+      },
+      "kgPerM": 26.636100763264388,
+      "areaMm2": 3393.1338551929157,
+      "perimeterMm": 480,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_130x130x12",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 130,
+        "b": 130,
+        "t": 12,
+        "r1": 14,
+        "r2": 7
+      },
+      "label": {
+        "fr": "Cornière 130×130×12"
+      },
+      "kgPerM": 23.526693192898342,
+      "areaMm2": 2997.03097998705,
+      "perimeterMm": 520,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_150x150x10",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 150,
+        "b": 150,
+        "t": 10,
+        "r1": 16,
+        "r2": 8
+      },
+      "label": {
+        "fr": "Cornière 150×150×10"
+      },
+      "kgPerM": 22.98063192541824,
+      "areaMm2": 2927.4690350851265,
+      "perimeterMm": 600,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_150x150x12",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 150,
+        "b": 150,
+        "t": 12,
+        "r1": 16,
+        "r2": 8
+      },
+      "label": {
+        "fr": "Cornière 150×150×12"
+      },
+      "kgPerM": 27.34523192541824,
+      "areaMm2": 3483.4690350851265,
+      "perimeterMm": 600,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_150x150x15",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 150,
+        "b": 150,
+        "t": 15,
+        "r1": 16,
+        "r2": 8
+      },
+      "label": {
+        "fr": "Cornière 150×150×15"
+      },
+      "kgPerM": 33.77438192541825,
+      "areaMm2": 4302.469035085127,
+      "perimeterMm": 600,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_150x150x18",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 150,
+        "b": 150,
+        "t": 18,
+        "r1": 16,
+        "r2": 8
+      },
+      "label": {
+        "fr": "Cornière 150×150×18"
+      },
+      "kgPerM": 40.062231925418246,
+      "areaMm2": 5103.469035085127,
+      "perimeterMm": 600,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_160x160x15",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 160,
+        "b": 160,
+        "t": 15,
+        "r1": 17,
+        "r2": 8.5
+      },
+      "label": {
+        "fr": "Cornière 160×160×15"
+      },
+      "kgPerM": 36.15717822830418,
+      "areaMm2": 4606.009965389068,
+      "perimeterMm": 640,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_180x180x16",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 180,
+        "b": 180,
+        "t": 16,
+        "r1": 18,
+        "r2": 9
+      },
+      "label": {
+        "fr": "Cornière 180×180×16"
+      },
+      "kgPerM": 43.47930915560747,
+      "areaMm2": 5538.765497529614,
+      "perimeterMm": 720,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_180x180x18",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 180,
+        "b": 180,
+        "t": 18,
+        "r1": 18,
+        "r2": 9
+      },
+      "label": {
+        "fr": "Cornière 180×180×18"
+      },
+      "kgPerM": 48.59750915560746,
+      "areaMm2": 6190.765497529614,
+      "perimeterMm": 720,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_200x200x16",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 200,
+        "b": 200,
+        "t": 16,
+        "r1": 18,
+        "r2": 9
+      },
+      "label": {
+        "fr": "Cornière 200×200×16"
+      },
+      "kgPerM": 48.50330915560747,
+      "areaMm2": 6178.765497529614,
+      "perimeterMm": 800,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_200x200x18",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 200,
+        "b": 200,
+        "t": 18,
+        "r1": 18,
+        "r2": 9
+      },
+      "label": {
+        "fr": "Cornière 200×200×18"
+      },
+      "kgPerM": 54.24950915560746,
+      "areaMm2": 6910.765497529614,
+      "perimeterMm": 800,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_200x200x20",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 200,
+        "b": 200,
+        "t": 20,
+        "r1": 18,
+        "r2": 9
+      },
+      "label": {
+        "fr": "Cornière 200×200×20"
+      },
+      "kgPerM": 59.93290915560746,
+      "areaMm2": 7634.765497529614,
+      "perimeterMm": 800,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_200x200x24",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 200,
+        "b": 200,
+        "t": 24,
+        "r1": 18,
+        "r2": 9
+      },
+      "label": {
+        "fr": "Cornière 200×200×24"
+      },
+      "kgPerM": 71.11130915560747,
+      "areaMm2": 9058.765497529614,
+      "perimeterMm": 800,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_250x250x28",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 250,
+        "b": 250,
+        "t": 28,
+        "r1": 18,
+        "r2": 9
+      },
+      "label": {
+        "fr": "Cornière 250×250×28"
+      },
+      "kgPerM": 104.01850915560746,
+      "areaMm2": 13250.765497529614,
+      "perimeterMm": 1000,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_250x250x35",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 250,
+        "b": 250,
+        "t": 35,
+        "r1": 18,
+        "r2": 9
+      },
+      "label": {
+        "fr": "Cornière 250×250×35"
+      },
+      "kgPerM": 128.03165915560746,
+      "areaMm2": 16309.765497529614,
+      "perimeterMm": 1000,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_30x20x3",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 30,
+        "b": 20,
+        "t": 3,
+        "r1": 4,
+        "r2": 2
+      },
+      "label": {
+        "fr": "Cornière inégale 30×20×3"
+      },
+      "kgPerM": 1.1203269953386403,
+      "areaMm2": 142.7168146928204,
+      "perimeterMm": 100,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_30x20x4",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 30,
+        "b": 20,
+        "t": 4,
+        "r1": 4,
+        "r2": 2
+      },
+      "label": {
+        "fr": "Cornière inégale 30×20×4"
+      },
+      "kgPerM": 1.4578769953386401,
+      "areaMm2": 185.7168146928204,
+      "perimeterMm": 100,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_40x20x4",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 40,
+        "b": 20,
+        "t": 4,
+        "r1": 4,
+        "r2": 2
+      },
+      "label": {
+        "fr": "Cornière inégale 40×20×4"
+      },
+      "kgPerM": 1.7718769953386402,
+      "areaMm2": 225.7168146928204,
+      "perimeterMm": 120,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_40x25x4",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 40,
+        "b": 25,
+        "t": 4,
+        "r1": 4,
+        "r2": 2
+      },
+      "label": {
+        "fr": "Cornière inégale 40×25×4"
+      },
+      "kgPerM": 1.9288769953386402,
+      "areaMm2": 245.7168146928204,
+      "perimeterMm": 130,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_45x30x4",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 45,
+        "b": 30,
+        "t": 4,
+        "r1": 4.5,
+        "r2": 2.25
+      },
+      "label": {
+        "fr": "Cornière inégale 45×30×4"
+      },
+      "kgPerM": 2.2464568222254666,
+      "areaMm2": 286.17284359560085,
+      "perimeterMm": 150,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_50x30x5",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 50,
+        "b": 30,
+        "t": 5,
+        "r1": 5,
+        "r2": 2.5
+      },
+      "label": {
+        "fr": "Cornière inégale 50×30×5"
+      },
+      "kgPerM": 2.9648078052166253,
+      "areaMm2": 377.6825229575319,
+      "perimeterMm": 160,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_60x30x5",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 60,
+        "b": 30,
+        "t": 5,
+        "r1": 5,
+        "r2": 2.5
+      },
+      "label": {
+        "fr": "Cornière inégale 60×30×5"
+      },
+      "kgPerM": 3.357307805216625,
+      "areaMm2": 427.6825229575319,
+      "perimeterMm": 180,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_60x40x5",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 60,
+        "b": 40,
+        "t": 5,
+        "r1": 6,
+        "r2": 3
+      },
+      "label": {
+        "fr": "Cornière inégale 60×40×5"
+      },
+      "kgPerM": 3.7590732395119404,
+      "areaMm2": 478.8628330588459,
+      "perimeterMm": 200,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_60x40x6",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 60,
+        "b": 40,
+        "t": 6,
+        "r1": 6,
+        "r2": 3
+      },
+      "label": {
+        "fr": "Cornière inégale 60×40×6"
+      },
+      "kgPerM": 4.45772323951194,
+      "areaMm2": 567.8628330588459,
+      "perimeterMm": 200,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_65x50x5",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 65,
+        "b": 50,
+        "t": 5,
+        "r1": 6,
+        "r2": 3
+      },
+      "label": {
+        "fr": "Cornière inégale 65×50×5"
+      },
+      "kgPerM": 4.34782323951194,
+      "areaMm2": 553.8628330588459,
+      "perimeterMm": 230,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_70x50x6",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 70,
+        "b": 50,
+        "t": 6,
+        "r1": 7,
+        "r2": 3.5
+      },
+      "label": {
+        "fr": "Cornière inégale 70×50×6"
+      },
+      "kgPerM": 5.4106732982245855,
+      "areaMm2": 689.2577449967625,
+      "perimeterMm": 240,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_75x50x6",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 75,
+        "b": 50,
+        "t": 6,
+        "r1": 7,
+        "r2": 3.5
+      },
+      "label": {
+        "fr": "Cornière inégale 75×50×6"
+      },
+      "kgPerM": 5.646173298224586,
+      "areaMm2": 719.2577449967625,
+      "perimeterMm": 250,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_75x50x8",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 75,
+        "b": 50,
+        "t": 8,
+        "r1": 7,
+        "r2": 3.5
+      },
+      "label": {
+        "fr": "Cornière inégale 75×50×8"
+      },
+      "kgPerM": 7.388873298224586,
+      "areaMm2": 941.2577449967625,
+      "perimeterMm": 250,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_80x40x6",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 80,
+        "b": 40,
+        "t": 6,
+        "r1": 7,
+        "r2": 3.5
+      },
+      "label": {
+        "fr": "Cornière inégale 80×40×6"
+      },
+      "kgPerM": 5.4106732982245855,
+      "areaMm2": 689.2577449967625,
+      "perimeterMm": 240,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_80x40x8",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 80,
+        "b": 40,
+        "t": 8,
+        "r1": 7,
+        "r2": 3.5
+      },
+      "label": {
+        "fr": "Cornière inégale 80×40×8"
+      },
+      "kgPerM": 7.074873298224586,
+      "areaMm2": 901.2577449967625,
+      "perimeterMm": 240,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_80x60x7",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 80,
+        "b": 60,
+        "t": 7,
+        "r1": 8,
+        "r2": 4
+      },
+      "label": {
+        "fr": "Cornière inégale 80×60×7"
+      },
+      "kgPerM": 7.362257981354561,
+      "areaMm2": 937.8672587712816,
+      "perimeterMm": 280,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_100x50x6",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 100,
+        "b": 50,
+        "t": 6,
+        "r1": 8,
+        "r2": 4
+      },
+      "label": {
+        "fr": "Cornière inégale 100×50×6"
+      },
+      "kgPerM": 6.83630798135456,
+      "areaMm2": 870.8672587712816,
+      "perimeterMm": 300,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_100x50x8",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 100,
+        "b": 50,
+        "t": 8,
+        "r1": 8,
+        "r2": 4
+      },
+      "label": {
+        "fr": "Cornière inégale 100×50×8"
+      },
+      "kgPerM": 8.971507981354561,
+      "areaMm2": 1142.8672587712817,
+      "perimeterMm": 300,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_100x65x7",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 100,
+        "b": 65,
+        "t": 7,
+        "r1": 10,
+        "r2": 5
+      },
+      "label": {
+        "fr": "Cornière inégale 100×65×7"
+      },
+      "kgPerM": 8.766331220866501,
+      "areaMm2": 1116.7300918301275,
+      "perimeterMm": 330,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_100x65x8",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 100,
+        "b": 65,
+        "t": 8,
+        "r1": 10,
+        "r2": 5
+      },
+      "label": {
+        "fr": "Cornière inégale 100×65×8"
+      },
+      "kgPerM": 9.943831220866501,
+      "areaMm2": 1266.7300918301275,
+      "perimeterMm": 330,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_100x65x10",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 100,
+        "b": 65,
+        "t": 10,
+        "r1": 10,
+        "r2": 5
+      },
+      "label": {
+        "fr": "Cornière inégale 100×65×10"
+      },
+      "kgPerM": 12.251731220866501,
+      "areaMm2": 1560.7300918301275,
+      "perimeterMm": 330,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_100x75x8",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 100,
+        "b": 75,
+        "t": 8,
+        "r1": 10,
+        "r2": 5
+      },
+      "label": {
+        "fr": "Cornière inégale 100×75×8"
+      },
+      "kgPerM": 10.571831220866502,
+      "areaMm2": 1346.7300918301275,
+      "perimeterMm": 350,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_100x75x10",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 100,
+        "b": 75,
+        "t": 10,
+        "r1": 10,
+        "r2": 5
+      },
+      "label": {
+        "fr": "Cornière inégale 100×75×10"
+      },
+      "kgPerM": 13.036731220866502,
+      "areaMm2": 1660.7300918301275,
+      "perimeterMm": 350,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_100x75x12",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 100,
+        "b": 75,
+        "t": 12,
+        "r1": 10,
+        "r2": 5
+      },
+      "label": {
+        "fr": "Cornière inégale 100×75×12"
+      },
+      "kgPerM": 15.4388312208665,
+      "areaMm2": 1966.7300918301275,
+      "perimeterMm": 350,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_120x80x8",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 120,
+        "b": 80,
+        "t": 8,
+        "r1": 11,
+        "r2": 5.5
+      },
+      "label": {
+        "fr": "Cornière inégale 120×80×8"
+      },
+      "kgPerM": 12.159519777248466,
+      "areaMm2": 1548.9834111144544,
+      "perimeterMm": 400,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_120x80x10",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 120,
+        "b": 80,
+        "t": 10,
+        "r1": 11,
+        "r2": 5.5
+      },
+      "label": {
+        "fr": "Cornière inégale 120×80×10"
+      },
+      "kgPerM": 15.016919777248466,
+      "areaMm2": 1912.9834111144544,
+      "perimeterMm": 400,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_120x80x12",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 120,
+        "b": 80,
+        "t": 12,
+        "r1": 11,
+        "r2": 5.5
+      },
+      "label": {
+        "fr": "Cornière inégale 120×80×12"
+      },
+      "kgPerM": 17.811519777248463,
+      "areaMm2": 2268.983411114454,
+      "perimeterMm": 400,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_125x75x8",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 125,
+        "b": 75,
+        "t": 8,
+        "r1": 11,
+        "r2": 5.5
+      },
+      "label": {
+        "fr": "Cornière inégale 125×75×8"
+      },
+      "kgPerM": 12.159519777248466,
+      "areaMm2": 1548.9834111144544,
+      "perimeterMm": 400,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_125x75x10",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 125,
+        "b": 75,
+        "t": 10,
+        "r1": 11,
+        "r2": 5.5
+      },
+      "label": {
+        "fr": "Cornière inégale 125×75×10"
+      },
+      "kgPerM": 15.016919777248466,
+      "areaMm2": 1912.9834111144544,
+      "perimeterMm": 400,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_125x75x12",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 125,
+        "b": 75,
+        "t": 12,
+        "r1": 11,
+        "r2": 5.5
+      },
+      "label": {
+        "fr": "Cornière inégale 125×75×12"
+      },
+      "kgPerM": 17.811519777248463,
+      "areaMm2": 2268.983411114454,
+      "perimeterMm": 400,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_135x65x8",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 135,
+        "b": 65,
+        "t": 8,
+        "r1": 11,
+        "r2": 5.5
+      },
+      "label": {
+        "fr": "Cornière inégale 135×65×8"
+      },
+      "kgPerM": 12.159519777248466,
+      "areaMm2": 1548.9834111144544,
+      "perimeterMm": 400,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_135x65x10",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 135,
+        "b": 65,
+        "t": 10,
+        "r1": 11,
+        "r2": 5.5
+      },
+      "label": {
+        "fr": "Cornière inégale 135×65×10"
+      },
+      "kgPerM": 15.016919777248466,
+      "areaMm2": 1912.9834111144544,
+      "perimeterMm": 400,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_150x75x9",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 150,
+        "b": 75,
+        "t": 9,
+        "r1": 12,
+        "r2": 6
+      },
+      "label": {
+        "fr": "Cornière inégale 150×75×9"
+      },
+      "kgPerM": 15.381692958047761,
+      "areaMm2": 1959.4513322353837,
+      "perimeterMm": 450,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_150x75x10",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 150,
+        "b": 75,
+        "t": 10,
+        "r1": 12,
+        "r2": 6
+      },
+      "label": {
+        "fr": "Cornière inégale 150×75×10"
+      },
+      "kgPerM": 16.998792958047762,
+      "areaMm2": 2165.4513322353837,
+      "perimeterMm": 450,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_150x75x12",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 150,
+        "b": 75,
+        "t": 12,
+        "r1": 12,
+        "r2": 6
+      },
+      "label": {
+        "fr": "Cornière inégale 150×75×12"
+      },
+      "kgPerM": 20.18589295804776,
+      "areaMm2": 2571.4513322353837,
+      "perimeterMm": 450,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_150x75x15",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 150,
+        "b": 75,
+        "t": 15,
+        "r1": 12,
+        "r2": 6
+      },
+      "label": {
+        "fr": "Cornière inégale 150×75×15"
+      },
+      "kgPerM": 24.84879295804776,
+      "areaMm2": 3165.4513322353837,
+      "perimeterMm": 450,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_150x90x10",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 150,
+        "b": 90,
+        "t": 10,
+        "r1": 12,
+        "r2": 6
+      },
+      "label": {
+        "fr": "Cornière inégale 150×90×10"
+      },
+      "kgPerM": 18.17629295804776,
+      "areaMm2": 2315.4513322353837,
+      "perimeterMm": 480,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_150x90x12",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 150,
+        "b": 90,
+        "t": 12,
+        "r1": 12,
+        "r2": 6
+      },
+      "label": {
+        "fr": "Cornière inégale 150×90×12"
+      },
+      "kgPerM": 21.59889295804776,
+      "areaMm2": 2751.4513322353837,
+      "perimeterMm": 480,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_150x90x15",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 150,
+        "b": 90,
+        "t": 15,
+        "r1": 12,
+        "r2": 6
+      },
+      "label": {
+        "fr": "Cornière inégale 150×90×15"
+      },
+      "kgPerM": 26.615042958047763,
+      "areaMm2": 3390.4513322353837,
+      "perimeterMm": 480,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_150x100x10",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 150,
+        "b": 100,
+        "t": 10,
+        "r1": 12,
+        "r2": 6
+      },
+      "label": {
+        "fr": "Cornière inégale 150×100×10"
+      },
+      "kgPerM": 18.96129295804776,
+      "areaMm2": 2415.4513322353837,
+      "perimeterMm": 500,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_150x100x12",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 150,
+        "b": 100,
+        "t": 12,
+        "r1": 12,
+        "r2": 6
+      },
+      "label": {
+        "fr": "Cornière inégale 150×100×12"
+      },
+      "kgPerM": 22.54089295804776,
+      "areaMm2": 2871.4513322353837,
+      "perimeterMm": 500,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_200x100x10",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 200,
+        "b": 100,
+        "t": 10,
+        "r1": 15,
+        "r2": 7.5
+      },
+      "label": {
+        "fr": "Cornière inégale 200×100×10"
+      },
+      "kgPerM": 22.954520246949627,
+      "areaMm2": 2924.142706617787,
+      "perimeterMm": 600,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_200x100x12",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 200,
+        "b": 100,
+        "t": 12,
+        "r1": 15,
+        "r2": 7.5
+      },
+      "label": {
+        "fr": "Cornière inégale 200×100×12"
+      },
+      "kgPerM": 27.319120246949627,
+      "areaMm2": 3480.142706617787,
+      "perimeterMm": 600,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_200x100x15",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 200,
+        "b": 100,
+        "t": 15,
+        "r1": 15,
+        "r2": 7.5
+      },
+      "label": {
+        "fr": "Cornière inégale 200×100×15"
+      },
+      "kgPerM": 33.74827024694962,
+      "areaMm2": 4299.142706617787,
+      "perimeterMm": 600,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_200x150x12",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 200,
+        "b": 150,
+        "t": 12,
+        "r1": 15,
+        "r2": 7.5
+      },
+      "label": {
+        "fr": "Cornière inégale 200×150×12"
+      },
+      "kgPerM": 32.029120246949624,
+      "areaMm2": 4080.142706617787,
+      "perimeterMm": 700,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    },
+    {
+      "id": "angle_200x150x15",
+      "family": "angle",
+      "material": "S235",
+      "dims": {
+        "a": 200,
+        "b": 150,
+        "t": 15,
+        "r1": 15,
+        "r2": 7.5
+      },
+      "label": {
+        "fr": "Cornière inégale 200×150×15"
+      },
+      "kgPerM": 39.63577024694962,
+      "areaMm2": 5049.142706617787,
+      "perimeterMm": 700,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10056-1",
+      "priceCoef": null,
+      "priceReliability": null
+    }
+  ]
+}

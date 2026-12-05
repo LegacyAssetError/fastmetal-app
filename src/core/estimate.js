@@ -1,0 +1,91 @@
+// Chaîne complète, sans le prix pour l'instant : gabarit → pièces → débit → poids.
+//
+// Code pur. Le prix (matière, main-d'œuvre, marge) s'ajoutera en session 6
+// (docs/CHIFFRAGE.md). Contrat : docs/ARCHITECTURE.md, « Le résultat complet ».
+
+import { computeGuardrail } from '../templates/guardrail.js';
+import { getProfile } from './profiles.js';
+import {
+  cutProfile,
+  cuttingSummary,
+  cutFromOffcuts,
+  offcutSummary,
+  DEFAULT_CUTTING_SETTINGS,
+} from './cutting.js';
+
+/** En dessous de ce taux d'utilisation d'une barre neuve, l'appli propose « Mes chutes ». */
+export const SUGGEST_OFFCUTS_BELOW_PCT = 25;
+
+/**
+ * @param {object} input
+ * @param {object} input.params        saisie du garde-corps (voir guardrail.js)
+ * @param {object} input.library       bibliothèque de profils
+ * @param {object} [input.sources]     { [profileId]: { mode: 'new' | 'offcuts', offcuts: [{ lengthMm, qty }] } }
+ * @param {object} [input.settings]    réglages du débit
+ * @param {number} [input.stockLengthMm] longueur des barres neuves (6000 par défaut)
+ * @returns {{ guardrail, cutting, totals }}
+ *
+ * Pour chaque profil :
+ *   - barre neuve : poids acheté = barres entières ;
+ *   - mes chutes  : poids consommé = affranchissements + pièces + traits.
+ * totals.totalKg = Σ poids acheté (barres neuves) + Σ poids consommé (chutes).
+ */
+export function computeEstimate({
+  params,
+  library,
+  sources = {},
+  settings = DEFAULT_CUTTING_SETTINGS,
+  stockLengthMm = 6000,
+}) {
+  const guardrail = computeGuardrail(params, library);
+
+  // Pièces regroupées par profil, dans l'ordre de la liste de pièces.
+  const byProfile = new Map();
+  for (const part of guardrail.parts) {
+    if (!byProfile.has(part.profileId)) byProfile.set(part.profileId, []);
+    byProfile.get(part.profileId).push(part);
+  }
+
+  const cutting = [...byProfile].map(([profileId, parts]) => {
+    const prof = getProfile(library, profileId);
+    const source = sources[profileId];
+    const mode = source?.mode === 'offcuts' ? 'offcuts' : 'new';
+    // Toujours calculé : sert à la suggestion même quand on est en « Mes chutes ».
+    const newBars = cutProfile({ profileId, stockLengthMm, parts, settings });
+    const newSummary = cuttingSummary(newBars, prof.kgPerM, settings.wasteAllowancePct ?? 15);
+    const usagePct = newBars.purchasedMm === 0 ? 0 : (newBars.usefulMm / newBars.purchasedMm) * 100;
+    let offcuts = null;
+    let offSummary = null;
+    if (mode === 'offcuts') {
+      offcuts = cutFromOffcuts({ profileId, offcuts: source.offcuts ?? [], parts, settings });
+      offSummary = offcutSummary(offcuts, prof.kgPerM);
+    }
+    return {
+      profileId,
+      label: prof.label.fr,
+      kgPerM: prof.kgPerM,
+      parts,
+      mode,
+      newBars,
+      newSummary,
+      offcuts,
+      offcutSummary: offSummary,
+      usagePct,
+      suggestOffcuts: mode === 'new' && usagePct < SUGGEST_OFFCUTS_BELOW_PCT,
+      kg: mode === 'new' ? newSummary.purchasedKg : offSummary.consumedKg,
+    };
+  });
+
+  const newRows = cutting.filter((c) => c.mode === 'new');
+  const offRows = cutting.filter((c) => c.mode === 'offcuts');
+  const totals = {
+    barCount: newRows.reduce((s, c) => s + c.newBars.barCount, 0),
+    newBarsKg: newRows.reduce((s, c) => s + c.newSummary.purchasedKg, 0),
+    offcutsKg: offRows.reduce((s, c) => s + c.offcutSummary.consumedKg, 0),
+    usefulKg: cutting.reduce((s, c) => s + (c.parts.reduce((t, p) => t + p.lengthMm * p.qty, 0) / 1000) * c.kgPerM, 0),
+    allPlaced: offRows.every((c) => c.offcuts.allPlaced),
+  };
+  totals.totalKg = totals.newBarsKg + totals.offcutsKg;
+
+  return { guardrail, cutting, totals };
+}
