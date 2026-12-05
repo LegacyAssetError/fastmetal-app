@@ -4,7 +4,7 @@
 // À chaque publication, VERSION change (tools/publish_app.mjs) : le nouveau
 // service worker recharge tout et efface l'ancien cache.
 
-const VERSION = '0.1.0-20261205-88ec2dd';
+const VERSION = '0.1.0-20261205-3467492';
 const CACHE = `fastmetal-${VERSION}`;
 
 // Liste contrôlée par tests/app_files.test.js : chaque fichier de l'appli doit y être.
@@ -30,7 +30,11 @@ const APP_FILES = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
+  // cache: 'reload' : chaque fichier est relu sur le serveur, jamais dans le cache HTTP
+  // du navigateur (GitHub Pages le garde 10 minutes), sinon une mise à jour
+  // pourrait remplir le nouveau cache avec d'anciens fichiers.
+  const requests = APP_FILES.map((f) => new Request(f, { cache: 'reload' }));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(requests)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
