@@ -495,6 +495,15 @@ async function start() {
   // sinon le cache servirait d'anciennes versions des fichiers pendant qu'on les modifie.
   const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || (local && new URLSearchParams(location.search).has('sw')))) {
+    // Mise à jour publiée : le nouveau service worker prend la main, on recharge une fois
+    // pour afficher la nouvelle version tout de suite (la saisie est gardée).
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloading) return;
+      reloading = true;
+      location.reload();
+    });
     navigator.serviceWorker.register('sw.js').catch(() => { /* l'appli marche quand même, en ligne */ });
   }
 }
