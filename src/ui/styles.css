@@ -18,6 +18,9 @@
   --fill: #8fa7b8;
   --plate: #6b767d;
   --elbow: #1d6b35;
+  --sheet: #d9e2e8;
+  --hw: #7a4b00;
+  --wall: #b9b2a6;
   --tab-h: 64px;
   font-size: 18px;
 }
@@ -171,3 +174,28 @@ td small { color: var(--muted); }
 .fine { color: var(--ok); font-weight: 700; }
 
 footer.version { color: var(--muted); font-size: .8rem; text-align: center; padding: 8px 0 4px; }
+
+/* Croquis des menuiseries */
+.sk-sheet { fill: var(--sheet); }
+.sk-hw { fill: var(--hw); }
+.sk-wall { fill: var(--wall); opacity: .55; }
+
+/* Chantier : cartes d'ouvrage */
+.badge { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 0 8px; border-radius: 20px; background: var(--action); color: var(--action-ink); font-weight: 800; font-size: 1.1rem; }
+.item-card { gap: 12px; }
+.item-head { display: grid; grid-template-columns: auto 64px 1fr; gap: 10px; align-items: center; }
+.item-pic svg { width: 64px; height: auto; color: var(--steel); display: block; }
+.item-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.item-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.item-actions .btn { padding: 6px 4px; font-size: .9rem; }
+.btn.ghost { border-color: var(--line); color: var(--muted); }
+.item-title { display: flex; gap: 10px; align-items: center; }
+.two-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-btn { min-width: 56px; min-height: 48px; border-radius: 24px; border: 2px solid var(--action); background: var(--bg); color: var(--action); font-weight: 800; font-size: 1.1rem; cursor: pointer; }
+.chip-btn[aria-pressed="true"] { background: var(--action); color: var(--action-ink); }
+.field input[type="text"] { font-size: 1.1rem; font-weight: 600; }
+details.fine-settings summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; color: var(--action); font-weight: 700; }
+.fine-body { display: flex; flex-direction: column; gap: 10px; }
+.bar-list { font-size: .8rem; color: var(--muted); margin: -2px 0 4px; }
+.bar-list b { color: var(--ink); margin-right: 4px; }

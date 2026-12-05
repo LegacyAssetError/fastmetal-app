@@ -4,7 +4,7 @@
 // pièces achetées, barres à acheter et plan de coupe, points à vérifier.
 // Pas de prix ni de marge : l'atelier n'en a pas besoin (ECRANS.md, « Partage »).
 
-import { fmtNumber } from './format.js';
+import { fmtNumber, cutsLine } from './format.js';
 
 const MODEL = { industrial: 'industriel', building: 'bâtiment', custom: 'composé' };
 
@@ -44,12 +44,12 @@ export function workshopReport(estimate, { version = '' } = {}) {
     if (c.mode === 'new') {
       lines.push(`${c.label} : ${c.newBars.barCount} barre${c.newBars.barCount > 1 ? 's' : ''}`);
       c.newBars.bars.forEach((bar, i) => {
-        lines.push(`  barre ${i + 1} : ${bar.cuts.map((x) => `${x.mark} ${fmtNumber(x.lengthMm)}`).join(' + ')} — reste ${fmtNumber(bar.offcutMm)}`);
+        lines.push(`  barre ${i + 1} : ${cutsLine(bar.cuts, ' + ')} — reste ${fmtNumber(bar.offcutMm)}`);
       });
     } else {
       lines.push(`${c.label} : dans les chutes`);
       for (const bin of c.offcuts.bins) {
-        lines.push(`  bout de ${fmtNumber(bin.offcutLengthMm)} : ${bin.cuts.map((x) => `${x.mark} ${fmtNumber(x.lengthMm)}`).join(' + ')} — reste ${fmtNumber(bin.remainingMm)}`);
+        lines.push(`  bout de ${fmtNumber(bin.offcutLengthMm)} : ${cutsLine(bin.cuts, ' + ')} — reste ${fmtNumber(bin.remainingMm)}`);
       }
       for (const u of c.offcuts.unplaced) lines.push(`  NE PASSE PAS : ${u.qty} × ${u.mark} ${fmtNumber(u.lengthMm)}`);
     }
@@ -60,6 +60,82 @@ export function workshopReport(estimate, { version = '' } = {}) {
   if (alerts.length) {
     lines.push('', 'À VÉRIFIER');
     for (const c of alerts) lines.push(`- ${c.message}`);
+  }
+  lines.push('', `FastMetal${version ? ` ${version}` : ''} — calcul indicatif, cotes à vérifier avant fabrication.`);
+  return lines.join('\n');
+}
+
+const TYPE_TITLE = { guardrail: 'GARDE-CORPS', gate: 'PORTILLON', door: 'PORTE', frame: 'CADRE' };
+
+// Ligne de résumé d'un ouvrage, selon son type.
+function itemSummary(it) {
+  const r = it.result;
+  const g = r.geometry;
+  const p = r.params;
+  const q = p.quantity > 1 ? ` — ${p.quantity} identiques` : '';
+  if (r.type === 'guardrail') {
+    return `${fmtNumber(p.lengthMm)} × ${fmtNumber(p.heightMm)} mm, ${g.posts} poteaux, entraxe ${fmtNumber(g.spacingMm, 1)}${q}`;
+  }
+  if (r.type === 'gate') {
+    return `passage ${fmtNumber(p.openingMm)}, vantail ${fmtNumber(g.leafWidthMm)} × ${fmtNumber(p.heightMm)}, garde au sol ${fmtNumber(p.groundGapMm)}${q}`;
+  }
+  if (r.type === 'door') {
+    return `baie ${fmtNumber(p.bayWidthMm)} × ${fmtNumber(p.bayHeightMm)}, ouvrant ${fmtNumber(g.leafWidthMm)} × ${fmtNumber(g.leafHeightMm)}${q}`;
+  }
+  return `${fmtNumber(p.widthMm)} × ${fmtNumber(p.heightMm)} mm${q}`;
+}
+
+/**
+ * Le chantier complet en texte pour l'atelier : un bloc par ouvrage (pièces,
+ * pièces achetées), puis le débit commun, les tôles et les alertes. Sans prix.
+ * @param {object} project résultat de computeProject
+ * @param {object} [options] { name, version }
+ */
+export function projectReport(project, { name = '', version = '' } = {}) {
+  const lines = [];
+  lines.push(`CHANTIER ${name || 'sans nom'} — ${project.items.length} ouvrage${project.items.length > 1 ? 's' : ''}`);
+  for (const it of project.items) {
+    lines.push('');
+    const title = `${it.letter} — ${TYPE_TITLE[it.type] ?? it.type}${it.name ? ` « ${it.name} »` : ''}`;
+    if (!it.ok) {
+      lines.push(`${title} : saisie incomplète (${it.error.message})`);
+      continue;
+    }
+    lines.push(title, itemSummary(it));
+    for (const p of project.parts.filter((x) => x.item === it.letter)) {
+      lines.push(`${p.mark} — ${p.qty} × ${fmtNumber(p.lengthMm)} mm — ${p.label}`);
+    }
+    for (const s of project.sheets.filter((x) => x.item === it.letter)) {
+      lines.push(`${s.mark} — ${s.qty} × tôle ${fmtNumber(s.widthMm)} × ${fmtNumber(s.heightMm)} × ${fmtNumber(s.thicknessMm)} mm`);
+    }
+    for (const b of project.bought.filter((x) => x.item === it.letter)) lines.push(`${b.mark} — ${b.qty} × ${b.label} (achat)`);
+  }
+
+  lines.push('', 'DÉBIT (barres de 6 m, trait 3, affranchissement 5)');
+  for (const c of project.cutting) {
+    if (c.mode === 'new') {
+      lines.push(`${c.label} : ${c.newBars.barCount} barre${c.newBars.barCount > 1 ? 's' : ''}`);
+      c.newBars.bars.forEach((bar, i) => {
+        lines.push(`  barre ${i + 1} : ${cutsLine(bar.cuts, ' + ')} — reste ${fmtNumber(bar.offcutMm)}`);
+      });
+    } else {
+      lines.push(`${c.label} : dans les chutes`);
+      for (const bin of c.offcuts.bins) {
+        lines.push(`  bout de ${fmtNumber(bin.offcutLengthMm)} : ${cutsLine(bin.cuts, ' + ')} — reste ${fmtNumber(bin.remainingMm)}`);
+      }
+      for (const u of c.offcuts.unplaced) lines.push(`  NE PASSE PAS : ${u.qty} × ${u.mark} ${fmtNumber(u.lengthMm)}`);
+    }
+  }
+  if (project.sheets.length) {
+    lines.push('', 'TÔLES (à débiter dans une feuille)');
+    for (const s of project.sheets) lines.push(`${s.mark} — ${s.qty} × ${fmtNumber(s.widthMm)} × ${fmtNumber(s.heightMm)} × ${fmtNumber(s.thicknessMm)} mm — ${fmtNumber(s.kg, 1)} kg`);
+  }
+  const t = project.totals;
+  lines.push('', `Matière : ${fmtNumber(t.totalKg, 1)} kg de barres${t.sheetsKg ? ` + ${fmtNumber(t.sheetsKg, 1)} kg de tôle` : ''}`);
+  const alerts = project.items.filter((x) => x.ok).flatMap((x) => x.result.checks.filter((c) => c.level === 'alert').map((c) => `${x.letter} : ${c.message}`));
+  if (alerts.length) {
+    lines.push('', 'À VÉRIFIER');
+    for (const a of alerts) lines.push(`- ${a}`);
   }
   lines.push('', `FastMetal${version ? ` ${version}` : ''} — calcul indicatif, cotes à vérifier avant fabrication.`);
   return lines.join('\n');

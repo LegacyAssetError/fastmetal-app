@@ -47,3 +47,17 @@ export function esc(text) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 }
+
+/**
+ * Coupes d'une barre en une ligne, les pièces identiques qui se suivent regroupées :
+ * [B1 1120, B1 1120, D-B1 340] → « B1 1 120 ×2 · D-B1 340 ».
+ */
+export function cutsLine(cuts, sep = ' · ') {
+  const groups = [];
+  for (const c of cuts) {
+    const last = groups[groups.length - 1];
+    if (last && last.mark === c.mark && last.lengthMm === c.lengthMm) last.n += 1;
+    else groups.push({ mark: c.mark, lengthMm: c.lengthMm, n: 1 });
+  }
+  return groups.map((g) => `${g.mark} ${fmtNumber(g.lengthMm)}${g.n > 1 ? ` ×${g.n}` : ''}`).join(sep);
+}

@@ -4,7 +4,7 @@
 // À chaque publication, VERSION change (tools/publish_app.mjs) : le nouveau
 // service worker recharge tout et efface l'ancien cache.
 
-const VERSION = '0.11-20261205-fb9bacc';
+const VERSION = '0.2-20261205-50871cb';
 const CACHE = `fastmetal-${VERSION}`;
 
 // Liste contrôlée par tests/app_files.test.js : chaque fichier de l'appli doit y être.
@@ -20,14 +20,25 @@ const APP_FILES = [
   'src/core/estimate.js',
   'src/core/format.js',
   'src/core/profiles.js',
+  'src/core/project.js',
   'src/core/report.js',
   'src/core/weights.js',
   'src/storage/draft-store.js',
+  'src/templates/common.js',
+  'src/templates/door.js',
+  'src/templates/frame.js',
+  'src/templates/gate.js',
   'src/templates/guardrail-sketch.js',
   'src/templates/guardrail.js',
+  'src/templates/menuiserie-sketch.js',
+  'src/templates/registry.js',
+  'src/templates/sketch-kit.js',
+  'src/ui/forms.js',
   'src/ui/main.js',
   'src/ui/styles.css',
+  'src/ui/thumbs.js',
   'src/ui/version.js',
+  'src/ui/views.js',
 ];
 
 self.addEventListener('install', (event) => {

@@ -17,54 +17,53 @@ import {
 export const SUGGEST_OFFCUTS_BELOW_PCT = 25;
 
 /**
+ * Débit d'une liste de pièces, tous profils confondus.
  * @param {object} input
- * @param {object} input.params        saisie du garde-corps (voir guardrail.js)
+ * @param {Array}  input.parts         pièces (repère, profil, longueur, quantité)
  * @param {object} input.library       bibliothèque de profils
  * @param {object} [input.sources]     { [profileId]: { mode: 'new' | 'offcuts', offcuts: [{ lengthMm, qty }] } }
  * @param {object} [input.settings]    réglages du débit
  * @param {number} [input.stockLengthMm] longueur des barres neuves (6000 par défaut)
- * @returns {{ guardrail, cutting, totals }}
+ * @returns {{ cutting, totals }}
  *
  * Pour chaque profil :
  *   - barre neuve : poids acheté = barres entières ;
  *   - mes chutes  : poids consommé = affranchissements + pièces + traits.
  * totals.totalKg = Σ poids acheté (barres neuves) + Σ poids consommé (chutes).
  */
-export function computeEstimate({
-  params,
+export function computeCutting({
+  parts,
   library,
   sources = {},
   settings = DEFAULT_CUTTING_SETTINGS,
   stockLengthMm = 6000,
 }) {
-  const guardrail = computeGuardrail(params, library);
-
   // Pièces regroupées par profil, dans l'ordre de la liste de pièces.
   const byProfile = new Map();
-  for (const part of guardrail.parts) {
+  for (const part of parts) {
     if (!byProfile.has(part.profileId)) byProfile.set(part.profileId, []);
     byProfile.get(part.profileId).push(part);
   }
 
-  const cutting = [...byProfile].map(([profileId, parts]) => {
+  const cutting = [...byProfile].map(([profileId, profParts]) => {
     const prof = getProfile(library, profileId);
     const source = sources[profileId];
     const mode = source?.mode === 'offcuts' ? 'offcuts' : 'new';
     // Toujours calculé : sert à la suggestion même quand on est en « Mes chutes ».
-    const newBars = cutProfile({ profileId, stockLengthMm, parts, settings });
+    const newBars = cutProfile({ profileId, stockLengthMm, parts: profParts, settings });
     const newSummary = cuttingSummary(newBars, prof.kgPerM, settings.wasteAllowancePct ?? 15);
     const usagePct = newBars.purchasedMm === 0 ? 0 : (newBars.usefulMm / newBars.purchasedMm) * 100;
     let offcuts = null;
     let offSummary = null;
     if (mode === 'offcuts') {
-      offcuts = cutFromOffcuts({ profileId, offcuts: source.offcuts ?? [], parts, settings });
+      offcuts = cutFromOffcuts({ profileId, offcuts: source.offcuts ?? [], parts: profParts, settings });
       offSummary = offcutSummary(offcuts, prof.kgPerM);
     }
     return {
       profileId,
       label: prof.label.fr,
       kgPerM: prof.kgPerM,
-      parts,
+      parts: profParts,
       mode,
       newBars,
       newSummary,
@@ -86,6 +85,15 @@ export function computeEstimate({
     allPlaced: offRows.every((c) => c.offcuts.allPlaced),
   };
   totals.totalKg = totals.newBarsKg + totals.offcutsKg;
+  return { cutting, totals };
+}
 
+/**
+ * Un garde-corps seul (v0.1) : gabarit puis débit.
+ * @returns {{ guardrail, cutting, totals }}
+ */
+export function computeEstimate({ params, library, sources = {}, settings = DEFAULT_CUTTING_SETTINGS, stockLengthMm = 6000 }) {
+  const guardrail = computeGuardrail(params, library);
+  const { cutting, totals } = computeCutting({ parts: guardrail.parts, library, sources, settings, stockLengthMm });
   return { guardrail, cutting, totals };
 }
