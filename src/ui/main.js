@@ -10,8 +10,8 @@ import { DEFAULTS, GuardrailError } from '../templates/guardrail.js';
 import { CuttingError } from '../core/cutting.js';
 import { fmtNumber, fmtMm, fmtKg, fmtPct, esc } from '../core/format.js';
 import { APP_VERSION } from './version.js';
+import { loadDraft, saveDraft } from '../storage/draft-store.js';
 
-const STORAGE_KEY = 'fastmetal.state.v1';
 const TABS = ['saisie', 'croquis', 'debit', 'prix'];
 
 // Choix proposés à l'écran, traduits en identifiants de profils.
@@ -55,15 +55,12 @@ let error = null;      // { field, message } si la saisie est refusée
 // État mémorisé (le téléphone peut recharger la page à tout moment)
 
 function loadState() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
-    if (saved && typeof saved === 'object') return { ...DEFAULT_STATE, ...saved };
-  } catch { /* stockage indisponible : on repart des valeurs par défaut */ }
-  return structuredClone(DEFAULT_STATE);
+  const saved = loadDraft();
+  return saved ? { ...structuredClone(DEFAULT_STATE), ...saved } : structuredClone(DEFAULT_STATE);
 }
 
 function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { /* sans gravité */ }
+  saveDraft(state);
 }
 
 // ---------------------------------------------------------------------------
