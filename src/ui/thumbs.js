@@ -26,6 +26,16 @@ export const THUMBS = {
   stairs: FLOOR + '<path d="M10 57h16v-10h16v-10h16v-10h16v-10h16" fill="none" stroke="currentColor" stroke-width="4"/>',
   doubleGate: FLOOR + '<rect x="6" y="6" width="7" height="51" fill="currentColor"/><rect x="87" y="6" width="7" height="51" fill="currentColor"/>'
     + box(15, 10, 34, 42, 3) + box(51, 10, 34, 42, 3) + bars(18, 46, 13, 49, 4) + bars(54, 82, 13, 49, 4),
+  doubleDoor: FLOOR + '<rect x="14" y="2" width="72" height="55" fill="none" stroke="currentColor" stroke-width="4"/>'
+    + '<rect x="20" y="8" width="29" height="47" fill="currentColor" opacity=".35"/>' + box(20, 8, 29, 47, 3)
+    + '<rect x="51" y="8" width="29" height="47" fill="currentColor" opacity=".35"/>' + box(51, 8, 29, 47, 3)
+    + '<rect x="48" y="8" width="4" height="47" fill="currentColor"/><rect x="41" y="30" width="5" height="3" fill="currentColor"/>',
+  unequalDoor: FLOOR + '<rect x="14" y="2" width="72" height="55" fill="none" stroke="currentColor" stroke-width="4"/>'
+    + '<rect x="20" y="8" width="40" height="47" fill="currentColor" opacity=".35"/>' + box(20, 8, 40, 47, 3)
+    + '<rect x="62" y="8" width="18" height="47" fill="currentColor" opacity=".35"/>' + box(62, 8, 18, 47, 3)
+    + '<rect x="59" y="8" width="4" height="47" fill="currentColor"/><rect x="52" y="30" width="5" height="3" fill="currentColor"/>',
+  pieces: '<rect x="8" y="10" width="84" height="7" fill="currentColor"/><rect x="8" y="26" width="60" height="7" fill="currentColor" opacity=".8"/>'
+    + '<rect x="8" y="42" width="38" height="7" fill="currentColor" opacity=".6"/><rect x="56" y="40" width="22" height="12" fill="currentColor" opacity=".4"/>',
 
   // Garde-corps : modèles et briques
   industrial: FLOOR
@@ -66,6 +76,12 @@ export const THUMBS = {
   tube: '<rect x="30" y="10" width="40" height="40" fill="currentColor"/><rect x="35" y="15" width="30" height="30" fill="#fff"/>',
   bar: '<rect x="38" y="18" width="24" height="24" fill="currentColor"/>',
   round: '<circle cx="50" cy="30" r="12" fill="currentColor"/>',
+  upn: '<path d="M30 8h40v10H40v24h30v10H30z" fill="currentColor"/>',
+  ibeam: '<path d="M28 8h44v8H54v28h18v8H28v-8h18V16H28z" fill="currentColor"/>',
+  hbeam: '<path d="M24 8h52v8H54v28h22v8H24v-8h22V16H24z" fill="currentColor"/>',
+  upnFlat: '<path d="M14 22h72v6H14z M14 28h6v10h-6z M80 28h6v10h-6z" fill="currentColor"/>',
+  upnEdge: '<path d="M36 8h28v6H44v32h20v6H36z" fill="currentColor"/>',
+  infillRails: box(10, 6, 80, 48, 4) + '<rect x="14" y="17" width="72" height="3" fill="currentColor" opacity=".6"/><rect x="14" y="28" width="72" height="3" fill="currentColor" opacity=".6"/><rect x="14" y="39" width="72" height="3" fill="currentColor" opacity=".6"/>',
   angle: '<path d="M30 10h8v32h32v8H30z" fill="currentColor"/>',
   sheetT: '<rect x="12" y="26" width="76" height="8" fill="currentColor"/>',
 };

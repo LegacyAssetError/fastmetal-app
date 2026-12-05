@@ -16,7 +16,7 @@ export function itemError(stateItem, projItem) {
   const form = FORMS[stateItem.type];
   const e = projItem.error;
   const field = e.field ?? form.fieldOfCode?.[e.code] ?? null;
-  const missingMain = stateItem.ui[form.mainField] == null || (stateItem.type === 'frame' && stateItem.ui.heightMm == null);
+  const missingMain = form.missingMain ? form.missingMain(stateItem.ui) : stateItem.ui[form.mainField] == null || (stateItem.type === 'frame' && stateItem.ui.heightMm == null);
   if (missingMain && /^invalid_/.test(e.code ?? '')) {
     return { field: form.mainField, message: form.mainTip, soft: true };
   }
@@ -29,6 +29,8 @@ function letterBadge(letter) {
 
 // ---------------------------------------------------------------------------
 // Chantier
+
+const addTile = (type, label, pic, preset = '', small = '') => `<button type="button" class="tile" data-act="add" data-type="${type}"${preset ? ` data-preset="${preset}"` : ''}>${thumb(pic)}<span>${label}</span>${small ? `<small>${small}</small>` : ''}</button>`;
 
 export function renderChantier({ state, project, confirm }) {
   const items = state.items;
@@ -64,8 +66,12 @@ export function renderChantier({ state, project, confirm }) {
   }
 
   html += `<section><h2>Ajouter un ouvrage</h2><div class="tiles">
-    ${Object.entries(FORMS).map(([type, f]) => `<button type="button" class="tile" data-act="add" data-type="${type}">${thumb(f.pic)}<span>${f.label}</span></button>`).join('')}
-    <button type="button" class="tile" disabled>${thumb('doubleGate')}<span>Portail 2 vantaux</span><small>plus tard</small></button>
+    ${addTile('guardrail', 'Garde-corps', 'guardrail')}
+    ${addTile('gate', 'Portillon', 'gate')}
+    ${addTile('gate', 'Portail 2 vantaux', 'doubleGate', 'double')}
+    ${addTile('door', 'Porte', 'door', '', '1 ou 2 vantaux')}
+    ${addTile('frame', 'Cadre', 'frame', '', 'tube, cornière, UPN…')}
+    ${addTile('parts', 'Pièces au détail', 'pieces', '', 'profil, longueur, nb')}
     <button type="button" class="tile" disabled>${thumb('stairs')}<span>Escalier</span><small>plus tard</small></button>
   </div></section>`;
 
@@ -141,9 +147,9 @@ function partsTable(project, pi, library) {
 
 const LEGEND = {
   guardrail: [['--steel', 'tubes et lisses'], ['--fill', 'plinthe, barreaux'], ['--elbow', 'coudes (achetés)'], ['--plate', 'platines'], ['--check', 'joint de main courante'], ['--action', 'cote de coupe']],
-  gate: [['--steel', 'cadre, poteaux'], ['--fill', 'barreaux'], ['--sheet', 'tôle'], ['--hw', 'gonds, serrure (achetés)'], ['--plate', 'platines']],
-  door: [['--steel', 'dormant, ouvrant'], ['--sheet', 'tôle'], ['--hw', 'paumelles, serrure (achetées)'], ['--wall', 'maçonnerie']],
-  frame: [['--steel', 'cadre'], ['--fill', 'barreaux'], ['--sheet', 'tôle']],
+  gate: [['--steel', 'cadre, poteaux'], ['--fill', 'barreaux, lisses'], ['--sheet', 'tôle'], ['--hw', 'quincaillerie (achetée)'], ['--plate', 'platines']],
+  door: [['--steel', 'dormant, ouvrant'], ['--fill', 'barreaux, battement'], ['--sheet', 'tôle'], ['--hw', 'quincaillerie (achetée)'], ['--wall', 'maçonnerie']],
+  frame: [['--steel', 'cadre'], ['--fill', 'barreaux, lisses'], ['--sheet', 'tôle']],
 };
 const legend = (type) => `<div class="legend">${LEGEND[type].map(([c, t]) => `<span style="--c:var(${c})">${t}</span>`).join('')}</div>`;
 
@@ -159,13 +165,15 @@ export function renderCroquis({ state, project, item, library }) {
   }
   const r = pi.result;
   const multi = state.items.length > 1;
-  if (r.type === 'guardrail') {
+  if (r.type === 'parts') {
+    html += '<p class="hint">Pièces au détail : pas de croquis, la liste ci-dessous fait foi.</p>';
+  } else if (r.type === 'guardrail') {
     html += `<section><h3>Travée type</h3><div class="sketch-wrap">${guardrailSpanDetail(r)}</div></section>
       <section><h3>Vue d'ensemble</h3><div class="sketch-wrap">${guardrailOverview(r)}</div></section>`;
   } else {
     html += `<section><div class="sketch-wrap">${menuiserieSketch(r)}</div></section>`;
   }
-  html += `${legend(r.type)}<p class="hint">Cotes en mm. Les bulles renvoient à la liste de pièces${multi ? ` (repères précédés de ${pi.letter}- dans le débit)` : ''}. Tourne le téléphone pour agrandir.</p>`;
+  if (r.type !== 'parts') html += `${legend(r.type)}<p class="hint">Cotes en mm. Les bulles renvoient à la liste de pièces${multi ? ` (repères précédés de ${pi.letter}- dans le débit)` : ''}. Tourne le téléphone pour agrandir.</p>`;
   html += `<section><h3>Contrôles</h3>${checksList(r.checks)}</section>`;
   html += `<section><h3>Pièces${r.params.quantity > 1 ? ` (${r.params.quantity} ouvrages)` : ''}</h3>${partsTable(project, pi, library)}</section>`;
   html += `<div class="two-btns">${btn('goto', 'Modifier', { cls: 'btn primary', extra: ' data-val="ouvrage"' })}${btn('goto', 'Débit du chantier', { extra: ' data-val="debit"' })}</div>`;
@@ -179,7 +187,11 @@ function barStrip(cuts, total, rest, usable) {
   const kerf = 3;
   const trim = 5;
   const pct = (mm) => `${((mm / total) * 100).toFixed(3)}%`;
-  const parts = cuts.map((c) => `<div class="cut" style="width:${pct(c.lengthMm + kerf)}" title="${c.mark} ${c.lengthMm} mm">${(c.lengthMm / total) > 0.11 ? `${c.mark} ${fmtNumber(c.lengthMm)}` : ''}</div>`).join('');
+  // Étiquette écrite seulement si elle tient dans la pièce (environ 2 % de la barre par caractère).
+  const parts = cuts.map((c) => {
+    const text = `${c.mark} ${fmtNumber(c.lengthMm)}`;
+    return `<div class="cut" style="width:${pct(c.lengthMm + kerf)}" title="${c.mark} ${c.lengthMm} mm">${c.lengthMm / total > text.length * 0.021 ? text : ''}</div>`;
+  }).join('');
   return `<div class="bar"><div class="trim" style="width:${pct(trim)}"></div>${parts}`
     + `<div class="off${usable ? ' use' : ''}" style="width:${pct(Math.max(0, rest))}">${rest / total > 0.12 ? `reste ${fmtNumber(rest)}` : ''}</div></div>`;
 }
@@ -189,10 +201,16 @@ const cutList = (cuts) => cutsLine(cuts);
 
 function profileCard(c, state) {
   const head = `<div class="card-head"><b>${esc(c.label)}</b><span class="kg">${fmtKg(c.kg)}</span></div>
-    <div class="seg" role="group" aria-label="Source de la matière">
-      <button type="button" data-act="mode" data-profile="${c.profileId}" data-val="new" aria-pressed="${c.mode === 'new'}">Barre neuve</button>
-      <button type="button" data-act="mode" data-profile="${c.profileId}" data-val="offcuts" aria-pressed="${c.mode === 'offcuts'}">Mes chutes</button>
+    <div class="seg seg3" role="group" aria-label="Source de la matière">
+      <button type="button" data-act="mode" data-profile="${c.profileId}" data-val="new" aria-pressed="${c.mode === 'new'}" aria-label="Barres neuves">Barres</button>
+      <button type="button" data-act="mode" data-profile="${c.profileId}" data-val="offcuts" aria-pressed="${c.mode === 'offcuts'}" aria-label="Mes chutes">Chutes</button>
+      <button type="button" data-act="mode" data-profile="${c.profileId}" data-val="cut" aria-pressed="${c.mode === 'cut'}" aria-label="Commandé à la coupe">À la coupe</button>
     </div>`;
+  if (c.mode === 'cut') {
+    const list = c.parts.map((p) => `${p.mark} ${fmtNumber(p.lengthMm)} ×${p.qty}`).join(' · ');
+    return `<div class="card">${head}<div class="line">Pièces commandées coupées chez le fournisseur : ${list}</div>
+      <div class="line">Matière comptée : pièces seules, sans barre entière ni chute.</div></div>`;
+  }
   if (c.mode === 'new') {
     const r = c.newBars;
     const reusable = r.reusableOffcuts.map((o) => `${o.count} × ${fmtNumber(o.lengthMm)}`).join(', ');
@@ -200,8 +218,9 @@ function profileCard(c, state) {
       <div class="bars">${r.bars.map((b, i) => `${barStrip(b.cuts, r.stockLengthMm, b.offcutMm, b.offcutUsable)}<div class="bar-list"><b>${i + 1}</b> ${cutList(b.cuts)}</div>`).join('')}</div>`;
     if (reusable) body += `<div class="line">Chutes à garder : ${reusable} mm</div>`;
     if (c.suggestOffcuts) {
-      body += `<div class="suggest"><span><b class="miss">La barre neuve ne servirait qu'à ${fmtPct(c.usagePct)}.</b> Tu as un bout de ce profil à l'atelier ?</span>
-        <button type="button" class="btn orange" data-act="mode" data-profile="${c.profileId}" data-val="offcuts">Prendre dans mes chutes</button></div>`;
+      body += `<div class="suggest"><span><b class="miss">La barre neuve ne servirait qu'à ${fmtPct(c.usagePct)}.</b> Tu as un bout de ce profil à l'atelier, ou tu le commandes coupé ?</span>
+        <div class="two-btns"><button type="button" class="btn orange" data-act="mode" data-profile="${c.profileId}" data-val="offcuts">Mes chutes</button>
+        <button type="button" class="btn orange" data-act="mode" data-profile="${c.profileId}" data-val="cut">À la coupe</button></div></div>`;
     }
     return `<div class="card">${head}${body}</div>`;
   }
@@ -240,13 +259,14 @@ export function renderDebit({ state, project }) {
   }
   const detail = [`${t.barCount} barre${t.barCount > 1 ? 's' : ''} neuve${t.barCount > 1 ? 's' : ''} : ${fmtKg(t.newBarsKg)}`];
   if (t.offcutsKg > 0) detail.push(`chutes : ${fmtKg(t.offcutsKg)}`);
+  if (t.cutKg > 0) detail.push(`à la coupe : ${fmtKg(t.cutKg)}`);
   if (t.sheetsKg > 0) detail.push(`tôles : ${fmtKg(t.sheetsKg)}`);
   const skipped = t.itemCount - t.okCount;
   let html = `<section><div class="total"><span>Matière du chantier</span><b>${fmtKg(t.grandTotalKg)}</b>
       <span>${detail.join(' · ')}</span><span>pièces seules ${fmtKg(t.usefulKg + t.sheetsKg)}</span>
       ${t.allPlaced ? '' : '<span class="bad">Des pièces ne passent pas dans tes chutes.</span>'}
       ${skipped ? `<span class="bad">${skipped} ouvrage${skipped > 1 ? 's' : ''} à compléter, hors débit.</span>` : ''}</div>
-      <p class="hint">Les pièces de même profil de tous les ouvrages sont coupées dans les mêmes barres. Pas de prix pour l'instant.</p></section>`;
+      <p class="hint">Les pièces de même profil de tous les ouvrages sont coupées dans les mêmes barres. Le prix est dans l'onglet Prix.</p></section>`;
   html += `<section><h2>Barres, par profil</h2>${project.cutting.map((c) => profileCard(c, state)).join('')}</section>`;
   if (project.sheets.length) {
     html += `<section><h2>Tôles</h2><div class="card">${project.sheets.map((s) => `<div class="card-head"><span><b>${s.mark}</b> ${fmtNumber(s.widthMm)} × ${fmtNumber(s.heightMm)} × ${fmtNumber(s.thicknessMm)}</span><span>× ${s.qty} · ${fmtKg(s.kg)}</span></div>`).join('')}

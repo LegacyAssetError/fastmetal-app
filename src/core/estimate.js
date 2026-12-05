@@ -21,15 +21,17 @@ export const SUGGEST_OFFCUTS_BELOW_PCT = 25;
  * @param {object} input
  * @param {Array}  input.parts         pièces (repère, profil, longueur, quantité)
  * @param {object} input.library       bibliothèque de profils
- * @param {object} [input.sources]     { [profileId]: { mode: 'new' | 'offcuts', offcuts: [{ lengthMm, qty }] } }
+ * @param {object} [input.sources]     { [profileId]: { mode: 'new' | 'offcuts' | 'cut', offcuts: [{ lengthMm, qty }] } }
  * @param {object} [input.settings]    réglages du débit
  * @param {number} [input.stockLengthMm] longueur des barres neuves (6000 par défaut)
  * @returns {{ cutting, totals }}
  *
  * Pour chaque profil :
  *   - barre neuve : poids acheté = barres entières ;
- *   - mes chutes  : poids consommé = affranchissements + pièces + traits.
- * totals.totalKg = Σ poids acheté (barres neuves) + Σ poids consommé (chutes).
+ *   - mes chutes  : poids consommé = affranchissements + pièces + traits ;
+ *   - à la coupe  : pièces commandées coupées chez le fournisseur, poids = pièces seules
+ *                   (platines, petites longueurs : pas de barre entière à acheter).
+ * totals.totalKg = Σ poids acheté (barres neuves) + Σ poids consommé (chutes) + Σ poids à la coupe.
  */
 export function computeCutting({
   parts,
@@ -48,7 +50,8 @@ export function computeCutting({
   const cutting = [...byProfile].map(([profileId, profParts]) => {
     const prof = getProfile(library, profileId);
     const source = sources[profileId];
-    const mode = source?.mode === 'offcuts' ? 'offcuts' : 'new';
+    const mode = ['offcuts', 'cut'].includes(source?.mode) ? source.mode : 'new';
+    const usefulKg = (profParts.reduce((t, p) => t + p.lengthMm * p.qty, 0) / 1000) * prof.kgPerM;
     // Toujours calculé : sert à la suggestion même quand on est en « Mes chutes ».
     const newBars = cutProfile({ profileId, stockLengthMm, parts: profParts, settings });
     const newSummary = cuttingSummary(newBars, prof.kgPerM, settings.wasteAllowancePct ?? 15);
@@ -71,20 +74,22 @@ export function computeCutting({
       offcutSummary: offSummary,
       usagePct,
       suggestOffcuts: mode === 'new' && usagePct < SUGGEST_OFFCUTS_BELOW_PCT,
-      kg: mode === 'new' ? newSummary.purchasedKg : offSummary.consumedKg,
+      kg: mode === 'new' ? newSummary.purchasedKg : mode === 'cut' ? usefulKg : offSummary.consumedKg,
     };
   });
 
   const newRows = cutting.filter((c) => c.mode === 'new');
   const offRows = cutting.filter((c) => c.mode === 'offcuts');
+  const cutRows = cutting.filter((c) => c.mode === 'cut');
   const totals = {
     barCount: newRows.reduce((s, c) => s + c.newBars.barCount, 0),
     newBarsKg: newRows.reduce((s, c) => s + c.newSummary.purchasedKg, 0),
     offcutsKg: offRows.reduce((s, c) => s + c.offcutSummary.consumedKg, 0),
+    cutKg: cutRows.reduce((s, c) => s + c.kg, 0),
     usefulKg: cutting.reduce((s, c) => s + (c.parts.reduce((t, p) => t + p.lengthMm * p.qty, 0) / 1000) * c.kgPerM, 0),
     allPlaced: offRows.every((c) => c.offcuts.allPlaced),
   };
-  totals.totalKg = totals.newBarsKg + totals.offcutsKg;
+  totals.totalKg = totals.newBarsKg + totals.offcutsKg + totals.cutKg;
   return { cutting, totals };
 }
 

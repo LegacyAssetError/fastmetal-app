@@ -4,7 +4,7 @@
 // pièces achetées, barres à acheter et plan de coupe, points à vérifier.
 // Pas de prix ni de marge : l'atelier n'en a pas besoin (ECRANS.md, « Partage »).
 
-import { fmtNumber, cutsLine } from './format.js';
+import { fmtNumber, fmtEur, cutsLine } from './format.js';
 
 const MODEL = { industrial: 'industriel', building: 'bâtiment', custom: 'composé' };
 
@@ -46,6 +46,8 @@ export function workshopReport(estimate, { version = '' } = {}) {
       c.newBars.bars.forEach((bar, i) => {
         lines.push(`  barre ${i + 1} : ${cutsLine(bar.cuts, ' + ')} — reste ${fmtNumber(bar.offcutMm)}`);
       });
+    } else if (c.mode === 'cut') {
+      lines.push(`${c.label} : à commander coupé — ${c.parts.map((p) => `${p.qty} × ${fmtNumber(p.lengthMm)} (${p.mark})`).join(', ')}`);
     } else {
       lines.push(`${c.label} : dans les chutes`);
       for (const bin of c.offcuts.bins) {
@@ -65,7 +67,13 @@ export function workshopReport(estimate, { version = '' } = {}) {
   return lines.join('\n');
 }
 
-const TYPE_TITLE = { guardrail: 'GARDE-CORPS', gate: 'PORTILLON', door: 'PORTE', frame: 'CADRE' };
+const TYPE_TITLE = { guardrail: 'GARDE-CORPS', gate: 'PORTILLON', door: 'PORTE', frame: 'CADRE', parts: 'PIÈCES AU DÉTAIL' };
+const itemTitle = (it) => {
+  const p = it.result?.params ?? {};
+  if (it.type === 'gate' && p.leaves === 2) return 'PORTAIL 2 VANTAUX';
+  if (it.type === 'door' && p.leaves === 2) return 'PORTE 2 VANTAUX';
+  return TYPE_TITLE[it.type] ?? it.type;
+};
 
 // Ligne de résumé d'un ouvrage, selon son type.
 function itemSummary(it) {
@@ -77,11 +85,15 @@ function itemSummary(it) {
     return `${fmtNumber(p.lengthMm)} × ${fmtNumber(p.heightMm)} mm, ${g.posts} poteaux, entraxe ${fmtNumber(g.spacingMm, 1)}${q}`;
   }
   if (r.type === 'gate') {
-    return `passage ${fmtNumber(p.openingMm)}, vantail ${fmtNumber(g.leafWidthMm)} × ${fmtNumber(p.heightMm)}, garde au sol ${fmtNumber(p.groundGapMm)}${q}`;
+    return `passage ${fmtNumber(p.openingMm)}, ${p.leaves === 2 ? '2 vantaux' : 'vantail'} ${fmtNumber(g.leafWidthMm)} × ${fmtNumber(p.heightMm)}, garde au sol ${fmtNumber(p.groundGapMm)}${q}`;
   }
   if (r.type === 'door') {
-    return `baie ${fmtNumber(p.bayWidthMm)} × ${fmtNumber(p.bayHeightMm)}, ouvrant ${fmtNumber(g.leafWidthMm)} × ${fmtNumber(g.leafHeightMm)}${q}`;
+    const leaves = p.leaves === 2
+      ? `ouvrants ${fmtNumber(g.leafWidthMm)} et ${fmtNumber(g.secondLeafWidthMm)}`
+      : `ouvrant ${fmtNumber(g.leafWidthMm)}`;
+    return `baie ${fmtNumber(p.bayWidthMm)} × ${fmtNumber(p.bayHeightMm)}, ${leaves} × ${fmtNumber(g.leafHeightMm)}${q}`;
   }
+  if (r.type === 'parts') return `${r.parts.length + r.sheets.length} ligne${r.parts.length + r.sheets.length > 1 ? 's' : ''}${q}`;
   return `${fmtNumber(p.widthMm)} × ${fmtNumber(p.heightMm)} mm${q}`;
 }
 
@@ -96,7 +108,7 @@ export function projectReport(project, { name = '', version = '' } = {}) {
   lines.push(`CHANTIER ${name || 'sans nom'} — ${project.items.length} ouvrage${project.items.length > 1 ? 's' : ''}`);
   for (const it of project.items) {
     lines.push('');
-    const title = `${it.letter} — ${TYPE_TITLE[it.type] ?? it.type}${it.name ? ` « ${it.name} »` : ''}`;
+    const title = `${it.letter} — ${itemTitle(it)}${it.name ? ` « ${it.name} »` : ''}`;
     if (!it.ok) {
       lines.push(`${title} : saisie incomplète (${it.error.message})`);
       continue;
@@ -118,6 +130,8 @@ export function projectReport(project, { name = '', version = '' } = {}) {
       c.newBars.bars.forEach((bar, i) => {
         lines.push(`  barre ${i + 1} : ${cutsLine(bar.cuts, ' + ')} — reste ${fmtNumber(bar.offcutMm)}`);
       });
+    } else if (c.mode === 'cut') {
+      lines.push(`${c.label} : à commander coupé — ${c.parts.map((p) => `${p.qty} × ${fmtNumber(p.lengthMm)} (${p.mark})`).join(', ')}`);
     } else {
       lines.push(`${c.label} : dans les chutes`);
       for (const bin of c.offcuts.bins) {
@@ -138,5 +152,32 @@ export function projectReport(project, { name = '', version = '' } = {}) {
     for (const a of alerts) lines.push(`- ${a}`);
   }
   lines.push('', `FastMetal${version ? ` ${version}` : ''} — calcul indicatif, cotes à vérifier avant fabrication.`);
+  return lines.join('\n');
+}
+
+/**
+ * Le chiffrage en texte, pour préparer un devis (à ne pas envoyer à l'atelier).
+ * @param {object} project résultat de computeProject
+ * @param {object} pricing résultat de computePricing
+ * @param {object} [options] { name, version, titles: { [lettre]: titre } }
+ */
+export function priceReport(project, pricing, { name = '', version = '', titles = {} } = {}) {
+  const t = pricing.totals;
+  const lines = [`CHIFFRAGE ${name || 'sans nom'}`];
+  for (const it of pricing.items) {
+    const h = pricing.labor.find((x) => x.item === it.letter)?.hours ?? 0;
+    const pi = project.items.find((x) => x.letter === it.letter);
+    lines.push(`${it.letter} — ${titles[it.letter] ?? itemTitle(pi ?? it)}${it.name ? ` « ${it.name} »` : ''} : ${fmtEur(it.ht)} HT${it.perMeter != null ? ` (${fmtEur(it.perMeter)} le mètre)` : ''}, ${fmtNumber(h, 1)} h`);
+  }
+  lines.push('', 'DÉTAIL');
+  for (const m of pricing.material) lines.push(`${m.label} : ${fmtNumber(m.kg, 1)} kg × coef. ${fmtNumber(m.coef, 2)} = ${fmtEur(m.amount)}`);
+  for (const sh of pricing.sheets) lines.push(`Tôle ${sh.mark} : ${fmtNumber(sh.kg, 1)} kg = ${fmtEur(sh.amount)}`);
+  for (const b of pricing.bought) lines.push(`${b.qty} × ${b.label} : ${b.unitPrice == null ? 'prix à saisir' : fmtEur(b.amount)}`);
+  lines.push(`Matière ${fmtEur(t.material)} · achats ${fmtEur(t.bought)} · main-d'œuvre ${fmtNumber(t.hours, 1)} h ${fmtEur(t.labor)}`);
+  for (const e of pricing.extras) lines.push(`${e.label} : ${fmtEur(e.amount)}`);
+  lines.push(`Coût de revient ${fmtEur(t.cost)} · marge ${fmtEur(t.margin)}`);
+  lines.push('', `TOTAL ${fmtEur(t.ht)} HT · TVA ${fmtNumber(t.vatPct)} % ${fmtEur(t.vat)} · ${fmtEur(t.ttc)} TTC`);
+  if (!pricing.complete) lines.push('Chiffrage incomplet : des prix ou des heures manquent.');
+  lines.push('', `FastMetal${version ? ` ${version}` : ''} — estimation, hors traitement de surface, fixations et pose sauf lignes ajoutées.`);
   return lines.join('\n');
 }

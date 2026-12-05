@@ -168,6 +168,36 @@ export function angleArea(legA, legB, thickness, rootRadius, toeRadius) {
   return thickness * (legA + legB - thickness) + (1 - Math.PI / 4) * (rootRadius ** 2 - 2 * toeRadius ** 2);
 }
 
+/**
+ * Profilé en U à ailes inclinées (UPN), h × b, âme tw, aile tf, congé r1, arrondi d'aile r2.
+ * Formule (EN 10365, tableaux de la norme) :
+ *   A = h tw + 2 (b − tw)(tf − p tw / 2) + (1 − π/4)(r1² − r2²) × 2
+ * L'épaisseur d'aile tf est mesurée à b/2 du dos (h ≤ 300) ; la face intérieure
+ * de l'aile est inclinée de p = 8 % : l'aile moyenne vaut tf − p tw / 2.
+ * Au-delà de h = 300, pente 5 % et tf mesurée au milieu de l'aile : aile moyenne = tf.
+ * Les deux congés r1 ajoutent de la matière, les deux arrondis r2 en retirent.
+ */
+export function upnArea(h, b, tw, tf, r1, r2) {
+  for (const [v, n] of [[h, 'la hauteur'], [b, "l'aile"], [tw, "l'âme"], [tf, "l'épaisseur d'aile"]]) assertPositive(v, n);
+  if (typeof r1 !== 'number' || r1 < 0 || typeof r2 !== 'number' || r2 < 0) {
+    throw new RangeError('UPN : les rayons r1 et r2 (tableau EN 10365) sont obligatoires et positifs.');
+  }
+  const meanFlange = h <= 300 ? tf - (0.08 * tw) / 2 : tf;
+  return h * tw + 2 * (b - tw) * meanFlange + 2 * (1 - Math.PI / 4) * (r1 ** 2 - r2 ** 2);
+}
+
+/**
+ * Poutrelle en I ou H à ailes parallèles (IPE, HEA), h × b, âme tw, aile tf, congé r.
+ * Formule (EN 10365) : A = 2 b tf + (h − 2 tf) tw + (4 − π) r²
+ * (quatre congés de rayon r entre âme et ailes).
+ */
+export function iBeamArea(h, b, tw, tf, r) {
+  for (const [v, n] of [[h, 'la hauteur'], [b, "l'aile"], [tw, "l'âme"], [tf, "l'épaisseur d'aile"]]) assertPositive(v, n);
+  if (typeof r !== 'number' || r < 0) throw new RangeError('Poutrelle : le rayon de congé r (tableau EN 10365) est obligatoire.');
+  if (2 * tf >= h) throw new RangeError(`Poutrelle ${h}×${b} impossible : les ailes dépassent la hauteur.`);
+  return 2 * b * tf + (h - 2 * tf) * tw + (4 - Math.PI) * r ** 2;
+}
+
 // ---------------------------------------------------------------------------
 // Passage de l'aire au poids
 // ---------------------------------------------------------------------------
@@ -197,6 +227,8 @@ export function kgPerMeter(areaMm2, density = DENSITY.steel) {
  *   precision_square_tube  { b, t }     tube carré de précision, serrurerie (EN 10305-5)
  *   precision_rect_tube    { b, h, t }  tube rectangulaire de précision, serrurerie (EN 10305-5)
  *   angle        { a, b, t, r1, r2 } cornière (b = a si égale)
+ *   upn          { n, h, b, tw, tf, r1, r2 }  U à ailes inclinées (n : désignation, UPN 100)
+ *   ipe, hea     { n, h, b, tw, tf, r }       poutrelles I et H (n : désignation, HEA 140)
  */
 const AREA_BY_FAMILY = {
   flat_bar: (d) => flatBarArea(d.b, d.t),
@@ -208,6 +240,9 @@ const AREA_BY_FAMILY = {
   precision_square_tube: (d) => precisionRectTubeArea(d.b, d.b, d.t),
   precision_rect_tube: (d) => precisionRectTubeArea(d.b, d.h, d.t),
   angle: (d) => angleArea(d.a, d.b ?? d.a, d.t, d.r1, d.r2),
+  upn: (d) => upnArea(d.h, d.b, d.tw, d.tf, d.r1, d.r2),
+  ipe: (d) => iBeamArea(d.h, d.b, d.tw, d.tf, d.r),
+  hea: (d) => iBeamArea(d.h, d.b, d.tw, d.tf, d.r),
 };
 
 /**

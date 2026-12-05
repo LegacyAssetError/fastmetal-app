@@ -6,6 +6,7 @@ import { computeGuardrail } from './guardrail.js';
 import { computeGate } from './gate.js';
 import { computeDoor } from './door.js';
 import { computeFrame } from './frame.js';
+import { computePartsList } from './parts-list.js';
 
 export const TEMPLATES = Object.freeze({
   guardrail: {
@@ -18,6 +19,7 @@ export const TEMPLATES = Object.freeze({
   gate: { label: 'Portillon', compute: computeGate },
   door: { label: 'Porte', compute: computeDoor },
   frame: { label: 'Cadre', compute: computeFrame },
+  parts: { label: 'Pièces au détail', compute: computePartsList },
 });
 
 export const TEMPLATE_TYPES = Object.freeze(Object.keys(TEMPLATES));

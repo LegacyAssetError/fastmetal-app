@@ -6,19 +6,25 @@
 // views.js et forms.js l'affichage.
 
 import { computeProject } from '../core/project.js';
-import { projectReport } from '../core/report.js';
-import { esc, fmtNumber } from '../core/format.js';
-import { FORMS, decodeVal } from './forms.js';
+import { computePricing } from '../core/pricing.js';
+import { projectReport, priceReport } from '../core/report.js';
+import { esc, fmtNumber, fmtEur } from '../core/format.js';
+import { FORMS, decodeVal, setLibrary } from './forms.js';
 import { renderChantier, renderOuvrage, renderCroquis, renderDebit, itemError } from './views.js';
+import { renderPrix, renderReglages } from './price-views.js';
 import { APP_VERSION } from './version.js';
 import { loadDraft, saveDraft } from '../storage/draft-store.js';
+import { loadSettings, saveSettings } from '../storage/settings-store.js';
 
-const TABS = ['chantier', 'ouvrage', 'croquis', 'debit'];
+const TABS = ['chantier', 'ouvrage', 'croquis', 'debit', 'prix', 'reglages'];
+const SCREENS = { chantier: renderChantier, ouvrage: renderOuvrage, croquis: renderCroquis, debit: renderDebit, prix: renderPrix, reglages: renderReglages };
 
 let library = null;
 let state = loadState();
 let tab = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'chantier';
 let project = null;
+let settings = loadSettings();
+let pricing = null;
 let confirm = null; // suppression ou remise à zéro en attente d'un second appui
 
 // ---------------------------------------------------------------------------
@@ -29,7 +35,7 @@ function newId() {
 }
 
 function emptyState() {
-  return { v: 2, name: '', items: [], sel: null, sources: {} };
+  return { v: 2, name: '', items: [], sel: null, sources: {}, extras: [] };
 }
 
 // La v0.1 gardait un seul garde-corps à plat : on le reprend comme premier ouvrage.
@@ -66,6 +72,9 @@ function cleanSources() {
 function recompute() {
   const items = state.items.map((it) => ({ id: it.id, type: it.type, name: it.name, params: FORMS[it.type].toParams(it.ui) }));
   project = computeProject({ items, library, sources: cleanSources() });
+  const hours = {};
+  project.items.forEach((pi, i) => { hours[pi.letter] = state.items[i].hours ?? 0; });
+  pricing = computePricing({ project, library, settings, hours, extras: state.extras ?? [] });
 }
 
 // ---------------------------------------------------------------------------
@@ -82,6 +91,7 @@ function renderSummary() {
   el.innerHTML = `<span><b>${t.itemCount}</b> ouvrage${t.itemCount > 1 ? 's' : ''}</span>`
     + `<span><b>${t.pieceCount}</b> pièces</span>`
     + `<span><b>${fmtNumber(t.grandTotalKg, 1)}</b> kg</span>`
+    + (t.okCount && !pricing.missing.includes('basePricePerKg') ? `<span><b>${fmtEur(settings.display === 'ttc' ? pricing.totals.ttc : pricing.totals.ht)}</b> ${settings.display === 'ttc' ? 'TTC' : 'HT'}</span>` : '')
     + (t.alertCount ? `<span class="warn-count">${t.alertCount} à vérifier</span>` : '')
     + (todo ? `<span class="warn-count">${todo} à compléter</span>` : '');
 }
@@ -92,15 +102,31 @@ function renderSummary() {
 function render({ focus = false } = {}) {
   recompute();
   renderSummary();
-  const ctx = { state, project, library, item: selected(), confirm };
-  const html = { chantier: renderChantier, ouvrage: renderOuvrage, croquis: renderCroquis, debit: renderDebit }[tab](ctx);
   const screen = document.getElementById('screen');
-  screen.innerHTML = html;
+  screen.innerHTML = screenHtml();
+  const current = tab === 'reglages' ? 'prix' : tab;
   document.querySelectorAll('.tabbar button').forEach((b) => {
-    if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page');
+    if (b.dataset.tab === current) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
   });
   if (focus) screen.focus({ preventScroll: true });
+}
+
+function screenHtml() {
+  return SCREENS[tab]({ state, project, library, item: selected(), confirm, pricing, settings });
+}
+
+// Prix et réglages pendant la frappe : seuls les montants (zones data-live) sont
+// redessinés, pour ne pas perdre le champ en cours ni le bouton qu'on va toucher.
+function liveRefresh() {
+  recompute();
+  renderSummary();
+  const fresh = document.createElement('div');
+  fresh.innerHTML = screenHtml();
+  document.querySelectorAll('#screen [data-live]').forEach((el) => {
+    const next = fresh.querySelector(`[data-live="${el.dataset.live}"]`);
+    if (next && next.innerHTML !== el.innerHTML) el.innerHTML = next.innerHTML;
+  });
 }
 
 function goto(next, { push = true } = {}) {
@@ -133,12 +159,28 @@ function refreshLight() {
       tip.hidden = !soft;
     }
   });
+  const free = document.getElementById('e-free');
+  if (free) free.textContent = err && !err.soft ? err.message : '';
   const title = document.querySelector('.item-title h2');
   if (title) title.textContent = FORMS[item.type].title(item.ui);
 }
 
-async function share() {
-  const text = projectReport(project, { name: state.name, version: APP_VERSION });
+async function share(kind = 'workshop') {
+  const titles = Object.fromEntries(project.items.map((pi, i) => [pi.letter, FORMS[state.items[i].type].title(state.items[i].ui)]));
+  const text = kind === 'price'
+    ? priceReport(project, pricing, { name: state.name, version: APP_VERSION, titles })
+    : projectReport(project, { name: state.name, version: APP_VERSION });
+  if (kind === 'price') {
+    // Le chiffrage n'est pas fait pour être envoyé : on le copie.
+    const msg = document.getElementById('share-msg');
+    try {
+      await navigator.clipboard.writeText(text);
+      if (msg) msg.textContent = 'Chiffrage copié : colle-le dans ton devis ou tes notes.';
+    } catch {
+      if (msg) msg.textContent = 'Copie impossible sur cet appareil.';
+    }
+    return;
+  }
   const msg = document.getElementById('share-msg');
   try {
     if (navigator.share) {
@@ -156,9 +198,9 @@ async function share() {
 // ---------------------------------------------------------------------------
 // Actions
 
-function addItem(type) {
+function addItem(type, preset = '') {
   const id = newId();
-  state.items.push({ id, type, name: '', ui: FORMS[type].defaults() });
+  state.items.push({ id, type, name: '', ui: { ...FORMS[type].defaults(), ...(FORMS[type].presets?.[preset] ?? {}) } });
   state.sel = id;
   saveState();
   goto('ouvrage');
@@ -193,7 +235,37 @@ function onClick(e) {
   switch (act) {
     case 'goto': return goto(val);
     case 'share': return share();
-    case 'add': return addItem(b.dataset.type);
+    case 'sharePrice': return share('price');
+    case 'hours': {
+      const it = state.items.find((x) => x.id === id);
+      if (!it) return;
+      it.hours = Math.max(0, Math.round(((it.hours ?? 0) + Number(b.dataset.delta)) * 2) / 2);
+      break;
+    }
+    case 'addrow': {
+      if (!item) return;
+      const kind = b.dataset.kind;
+      const list = (item.ui[kind] ??= []);
+      const last = list[list.length - 1];
+      list.push(kind === 'rows'
+        ? { profileId: last?.profileId ?? 'flat_bar_40x5', lengthMm: null, qty: 1, label: '' }
+        : { widthMm: null, heightMm: null, thicknessMm: last?.thicknessMm ?? 8, qty: 1, label: '' });
+      break;
+    }
+    case 'delrow': if (item) item.ui[b.dataset.kind].splice(Number(b.dataset.i), 1); break;
+    case 'addextra': (state.extras ??= []).push({ label: val, amount: null }); break;
+    case 'delextra': state.extras.splice(Number(b.dataset.i), 1); break;
+    case 'setting': {
+      const k = b.dataset.key;
+      // Changer la façon de dire la marge garde la même marge : 25 % ↔ × 1,25.
+      if (k === 'marginMode' && val !== settings.marginMode && typeof settings.margin === 'number') {
+        settings.margin = val === 'coef' ? Math.round((1 + settings.margin / 100) * 1000) / 1000 : Math.round((settings.margin - 1) * 1000) / 10;
+      }
+      settings[k] = k === 'vatPct' ? Number(val) : val;
+      saveSettings(settings);
+      break;
+    }
+    case 'add': return addItem(b.dataset.type, b.dataset.preset);
     case 'open': state.sel = id; saveState(); return goto('ouvrage');
     case 'sketch': state.sel = id; saveState(); return goto('croquis');
     case 'select': state.sel = id; break;
@@ -232,6 +304,14 @@ function onClick(e) {
   render();
 }
 
+// Saisie numérique tolérante : « 1,40 » comme « 1.40 » ; vide = rien.
+function readNumber(text) {
+  const t = String(text).trim().replace(',', '.');
+  if (t === '') return null;
+  const n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+
 function onInput(e) {
   const t = e.target;
   const item = selected();
@@ -245,6 +325,43 @@ function onInput(e) {
   } else if (t.matches('input[data-project="name"]')) {
     state.name = t.value;
     saveState();
+  } else if (t.matches('[data-row], [data-plate]') && item) {
+    const kind = t.dataset.row !== undefined ? 'rows' : 'plates';
+    const row = item.ui[kind]?.[Number(t.dataset.row ?? t.dataset.plate)];
+    if (!row) return;
+    const k = t.dataset.k;
+    row[k] = k === 'label' || k === 'profileId' ? t.value : readNumber(t.value);
+    if (k === 'qty' && row.qty != null) row.qty = Math.floor(row.qty);
+    saveState();
+    refreshLight();
+  } else if (t.matches('input[data-hours]')) {
+    const it = state.items.find((x) => x.id === t.dataset.hours);
+    if (it) it.hours = readNumber(t.value);
+    saveState();
+    liveRefresh();
+  } else if (t.matches('input[data-extra]')) {
+    const row = state.extras?.[Number(t.dataset.extra)];
+    if (!row) return;
+    row[t.dataset.k] = t.dataset.k === 'amount' ? readNumber(t.value) : t.value;
+    saveState();
+    liveRefresh();
+  } else if (t.matches('input[data-setting]')) {
+    settings[t.dataset.setting] = readNumber(t.value);
+    if (t.dataset.setting === 'sheetCoef' && !(settings.sheetCoef > 0)) settings.sheetCoef = 1;
+    saveSettings(settings);
+    liveRefresh();
+  } else if (t.matches('input[data-bprice]')) {
+    const v = readNumber(t.value);
+    if (v === null) delete settings.boughtPrices[t.dataset.bprice];
+    else settings.boughtPrices[t.dataset.bprice] = v;
+    saveSettings(settings);
+    liveRefresh();
+  } else if (t.matches('input[data-coef]')) {
+    const v = readNumber(t.value);
+    if (v === null || v <= 0) delete settings.coefOverrides[t.dataset.coef];
+    else settings.coefOverrides[t.dataset.coef] = v;
+    saveSettings(settings);
+    liveRefresh();
   }
 }
 
@@ -281,6 +398,7 @@ async function start() {
     const res = await fetch('data/profiles.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     library = await res.json();
+    setLibrary(library);
   } catch (e) {
     document.getElementById('screen').innerHTML = `<p class="fatal">Bibliothèque de profils introuvable (${esc(e.message)}). Recharge la page avec du réseau une première fois.</p>`;
     return;

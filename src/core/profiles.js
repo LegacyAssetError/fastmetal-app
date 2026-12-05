@@ -21,6 +21,9 @@ export const FAMILIES = Object.freeze([
   'precision_square_tube',
   'precision_rect_tube',
   'angle',
+  'upn',
+  'ipe',
+  'hea',
 ]);
 
 // Format des identifiants : famille_cotes, cotes séparées par « x »,
@@ -38,6 +41,7 @@ const ID_PATTERN = /^[a-z_]+_\d+(\.\d+)?(x\d+(\.\d+)?)*$/;
  *   tube carré b × b × t         → square_tube_40x40x2 (les deux côtés écrits)
  *   tube rect b × h × t          → rect_tube_60x40x3
  *   cornière a × b × t           → angle_40x40x4 (les rayons n'y figurent pas)
+ *   UPN, IPE, HEA                → upn_100, ipe_120, hea_140 (désignation commerciale)
  */
 export function profileId(family, dims) {
   const parts = idDimensions(family, dims);
@@ -55,6 +59,9 @@ function idDimensions(family, d) {
     case 'rect_tube':
     case 'precision_rect_tube': return [d.b, d.h, d.t];
     case 'angle': return [d.a, d.b ?? d.a, d.t];
+    case 'upn':
+    case 'ipe':
+    case 'hea': return [d.n];
     default:
       throw new RangeError(`Famille de profil inconnue : « ${family} ».`);
   }
@@ -70,6 +77,7 @@ function idDimensions(family, d) {
  *                              un peu trop forte, du côté prudent pour la peinture)
  *   cornière       2(a + b)   (faces extérieures a + b, faces intérieures
  *                              (a − t) + (b − t), et les deux bouts d'aile t)
+ *   UPN, IPE, HEA  2h + 4b − 2tw (contour à angles vifs, congés ignorés)
  * Géométrie simple, sans norme.
  */
 export function outerPerimeter(family, d) {
@@ -83,6 +91,9 @@ export function outerPerimeter(family, d) {
     case 'rect_tube':
     case 'precision_rect_tube': return 2 * (d.b + d.h);
     case 'angle': return 2 * (d.a + (d.b ?? d.a));
+    case 'upn':
+    case 'ipe':
+    case 'hea': return 2 * d.h + 4 * d.b - 2 * d.tw;
     default:
       throw new RangeError(`Famille de profil inconnue : « ${family} ».`);
   }

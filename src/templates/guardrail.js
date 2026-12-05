@@ -378,7 +378,7 @@ function computeRails(p, library) {
   parts.push(platePart);
 
   const bought = elbow
-    ? [{ mark: 'CD1', label: `Coude à souder 90°, Ø${fmt(D)}, rayon ${fmt(R)}`, spec: { angleDeg: 90, diameterMm: D, radiusMm: R }, qty: 2 }]
+    ? [{ mark: 'CD1', key: `elbow90_${D}_${R}`, label: `Coude à souder 90°, Ø${fmt(D)}, rayon ${fmt(R)}`, spec: { angleDeg: 90, diameterMm: D, radiusMm: R }, qty: 2 }]
     : [];
 
   const checks = [];

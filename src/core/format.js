@@ -39,6 +39,11 @@ export function fmtPct(x) {
   return `${fmtNumber(x, 0)}${THIN}%`;
 }
 
+/** Montant en euros, toujours 2 décimales : « 1 234,50 € ». */
+export function fmtEur(x) {
+  return `${fmtNumber(x, 2)}${THIN}€`;
+}
+
 /** Échappe un texte pour l'insérer dans du HTML. */
 export function esc(text) {
   return String(text)

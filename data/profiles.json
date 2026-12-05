@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-05",
+  "version": "2026-12-06",
   "density": {
     "steel": 7.85,
     "stainless": 7.9
@@ -24,8 +24,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_20x5",
@@ -46,8 +46,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_20x6",
@@ -68,8 +68,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_20x8",
@@ -90,8 +90,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_25x4",
@@ -112,8 +112,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_25x5",
@@ -134,8 +134,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_25x6",
@@ -156,8 +156,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_25x8",
@@ -178,8 +178,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_30x4",
@@ -200,8 +200,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_30x5",
@@ -222,8 +222,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_30x6",
@@ -244,8 +244,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_30x8",
@@ -266,8 +266,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_40x4",
@@ -288,8 +288,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_40x5",
@@ -310,8 +310,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_40x6",
@@ -332,8 +332,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_40x8",
@@ -354,8 +354,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_50x4",
@@ -376,8 +376,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_50x5",
@@ -398,8 +398,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_50x6",
@@ -420,8 +420,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_50x8",
@@ -442,8 +442,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_60x4",
@@ -464,8 +464,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_60x5",
@@ -486,8 +486,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_60x6",
@@ -508,8 +508,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_60x8",
@@ -530,8 +530,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_80x4",
@@ -552,8 +552,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_80x5",
@@ -574,8 +574,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_80x6",
@@ -596,8 +596,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_80x8",
@@ -618,8 +618,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_100x4",
@@ -640,8 +640,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_100x5",
@@ -662,8 +662,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_100x6",
@@ -684,8 +684,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_100x8",
@@ -706,8 +706,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_150x4",
@@ -728,8 +728,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_150x5",
@@ -750,8 +750,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_150x6",
@@ -772,8 +772,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "flat_bar_150x8",
@@ -794,8 +794,8 @@
         12000
       ],
       "norm": "EN 10058",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1,
+      "priceReliability": 3
     },
     {
       "id": "square_bar_10",
@@ -815,8 +815,8 @@
         12000
       ],
       "norm": "EN 10059",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.15,
+      "priceReliability": 2
     },
     {
       "id": "square_bar_12",
@@ -836,8 +836,8 @@
         12000
       ],
       "norm": "EN 10059",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.15,
+      "priceReliability": 2
     },
     {
       "id": "square_bar_14",
@@ -857,8 +857,8 @@
         12000
       ],
       "norm": "EN 10059",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.15,
+      "priceReliability": 2
     },
     {
       "id": "square_bar_16",
@@ -878,8 +878,8 @@
         12000
       ],
       "norm": "EN 10059",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.15,
+      "priceReliability": 2
     },
     {
       "id": "round_bar_8",
@@ -899,8 +899,8 @@
         12000
       ],
       "norm": "EN 10060",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "round_bar_10",
@@ -920,8 +920,8 @@
         12000
       ],
       "norm": "EN 10060",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "round_bar_12",
@@ -941,8 +941,8 @@
         12000
       ],
       "norm": "EN 10060",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "round_bar_14",
@@ -962,8 +962,8 @@
         12000
       ],
       "norm": "EN 10060",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "round_bar_16",
@@ -983,8 +983,8 @@
         12000
       ],
       "norm": "EN 10060",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "round_bar_20",
@@ -1004,8 +1004,8 @@
         12000
       ],
       "norm": "EN 10060",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "round_tube_20x2",
@@ -1026,8 +1026,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.36,
+      "priceReliability": 3
     },
     {
       "id": "round_tube_26.9x2",
@@ -1048,8 +1048,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.36,
+      "priceReliability": 3
     },
     {
       "id": "round_tube_33.7x2",
@@ -1070,8 +1070,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.36,
+      "priceReliability": 3
     },
     {
       "id": "round_tube_42.4x2",
@@ -1092,8 +1092,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.36,
+      "priceReliability": 3
     },
     {
       "id": "round_tube_48.3x2",
@@ -1114,8 +1114,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.36,
+      "priceReliability": 3
     },
     {
       "id": "round_tube_60.3x3",
@@ -1136,8 +1136,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.36,
+      "priceReliability": 3
     },
     {
       "id": "square_tube_20x20x2",
@@ -1158,8 +1158,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 2
     },
     {
       "id": "square_tube_20x20x3",
@@ -1180,8 +1180,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 2
     },
     {
       "id": "square_tube_25x25x2",
@@ -1202,8 +1202,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 2
     },
     {
       "id": "square_tube_25x25x3",
@@ -1224,8 +1224,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 2
     },
     {
       "id": "square_tube_30x30x2",
@@ -1246,8 +1246,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 2
     },
     {
       "id": "square_tube_30x30x3",
@@ -1268,8 +1268,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 2
     },
     {
       "id": "square_tube_35x35x2",
@@ -1290,8 +1290,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 2
     },
     {
       "id": "square_tube_35x35x3",
@@ -1312,8 +1312,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 2
     },
     {
       "id": "square_tube_40x40x2",
@@ -1334,8 +1334,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 2
     },
     {
       "id": "square_tube_40x40x3",
@@ -1356,8 +1356,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 2
     },
     {
       "id": "square_tube_50x50x2",
@@ -1378,8 +1378,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 2
     },
     {
       "id": "square_tube_50x50x3",
@@ -1400,8 +1400,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 2
     },
     {
       "id": "square_tube_60x60x2",
@@ -1422,8 +1422,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 2
     },
     {
       "id": "square_tube_60x60x3",
@@ -1444,8 +1444,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 2
     },
     {
       "id": "square_tube_80x80x2",
@@ -1466,8 +1466,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 2
     },
     {
       "id": "square_tube_80x80x3",
@@ -1488,8 +1488,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 2
     },
     {
       "id": "rect_tube_40x20x2",
@@ -1511,8 +1511,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 1
     },
     {
       "id": "rect_tube_40x20x3",
@@ -1534,8 +1534,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 1
     },
     {
       "id": "rect_tube_50x30x2",
@@ -1557,8 +1557,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 1
     },
     {
       "id": "rect_tube_50x30x3",
@@ -1580,8 +1580,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 1
     },
     {
       "id": "rect_tube_60x30x2",
@@ -1603,8 +1603,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 1
     },
     {
       "id": "rect_tube_60x30x3",
@@ -1626,8 +1626,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 1
     },
     {
       "id": "rect_tube_60x40x2",
@@ -1649,8 +1649,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 1
     },
     {
       "id": "rect_tube_60x40x3",
@@ -1672,8 +1672,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 1
     },
     {
       "id": "rect_tube_80x40x2",
@@ -1695,8 +1695,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 1
     },
     {
       "id": "rect_tube_80x40x3",
@@ -1718,8 +1718,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 1
     },
     {
       "id": "rect_tube_100x40x2",
@@ -1741,8 +1741,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 1
     },
     {
       "id": "rect_tube_100x40x3",
@@ -1764,8 +1764,8 @@
         12000
       ],
       "norm": "EN 10219",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.26,
+      "priceReliability": 1
     },
     {
       "id": "precision_square_tube_20x20x1.5",
@@ -1786,8 +1786,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.32,
+      "priceReliability": 3
     },
     {
       "id": "precision_square_tube_20x20x2",
@@ -1808,8 +1808,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.32,
+      "priceReliability": 3
     },
     {
       "id": "precision_square_tube_25x25x1.5",
@@ -1830,8 +1830,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.32,
+      "priceReliability": 3
     },
     {
       "id": "precision_square_tube_25x25x2",
@@ -1852,8 +1852,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.32,
+      "priceReliability": 3
     },
     {
       "id": "precision_square_tube_30x30x1.5",
@@ -1874,8 +1874,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.32,
+      "priceReliability": 3
     },
     {
       "id": "precision_square_tube_30x30x2",
@@ -1896,8 +1896,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.32,
+      "priceReliability": 3
     },
     {
       "id": "precision_square_tube_35x35x1.5",
@@ -1918,8 +1918,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.32,
+      "priceReliability": 3
     },
     {
       "id": "precision_square_tube_35x35x2",
@@ -1940,8 +1940,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.32,
+      "priceReliability": 3
     },
     {
       "id": "precision_square_tube_40x40x1.5",
@@ -1962,8 +1962,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.32,
+      "priceReliability": 3
     },
     {
       "id": "precision_square_tube_40x40x2",
@@ -1984,8 +1984,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.32,
+      "priceReliability": 3
     },
     {
       "id": "precision_square_tube_50x50x1.5",
@@ -2006,8 +2006,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.32,
+      "priceReliability": 3
     },
     {
       "id": "precision_square_tube_50x50x2",
@@ -2028,8 +2028,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.32,
+      "priceReliability": 3
     },
     {
       "id": "precision_rect_tube_30x20x1.5",
@@ -2051,8 +2051,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.29,
+      "priceReliability": 3
     },
     {
       "id": "precision_rect_tube_30x20x2",
@@ -2074,8 +2074,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.29,
+      "priceReliability": 3
     },
     {
       "id": "precision_rect_tube_40x20x1.5",
@@ -2097,8 +2097,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.29,
+      "priceReliability": 3
     },
     {
       "id": "precision_rect_tube_40x20x2",
@@ -2120,8 +2120,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.29,
+      "priceReliability": 3
     },
     {
       "id": "precision_rect_tube_40x27x1.5",
@@ -2143,8 +2143,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.29,
+      "priceReliability": 3
     },
     {
       "id": "precision_rect_tube_40x27x2",
@@ -2166,8 +2166,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.29,
+      "priceReliability": 3
     },
     {
       "id": "precision_rect_tube_50x20x1.5",
@@ -2189,8 +2189,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.29,
+      "priceReliability": 3
     },
     {
       "id": "precision_rect_tube_50x20x2",
@@ -2212,8 +2212,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.29,
+      "priceReliability": 3
     },
     {
       "id": "precision_rect_tube_50x30x1.5",
@@ -2235,8 +2235,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.29,
+      "priceReliability": 3
     },
     {
       "id": "precision_rect_tube_50x30x2",
@@ -2258,8 +2258,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.29,
+      "priceReliability": 3
     },
     {
       "id": "precision_rect_tube_60x30x1.5",
@@ -2281,8 +2281,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.29,
+      "priceReliability": 3
     },
     {
       "id": "precision_rect_tube_60x30x2",
@@ -2304,8 +2304,8 @@
         12000
       ],
       "norm": "EN 10305-5",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.29,
+      "priceReliability": 3
     },
     {
       "id": "angle_20x20x3",
@@ -2329,8 +2329,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_25x25x3",
@@ -2354,8 +2354,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_25x25x4",
@@ -2379,8 +2379,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_30x30x3",
@@ -2404,8 +2404,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_30x30x4",
@@ -2429,8 +2429,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_35x35x4",
@@ -2454,8 +2454,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_40x40x4",
@@ -2479,8 +2479,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_40x40x5",
@@ -2504,8 +2504,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_45x45x4.5",
@@ -2529,8 +2529,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_45x45x5",
@@ -2554,8 +2554,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_50x50x4",
@@ -2579,8 +2579,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_50x50x5",
@@ -2604,8 +2604,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_50x50x6",
@@ -2629,8 +2629,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_60x60x5",
@@ -2654,8 +2654,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_60x60x6",
@@ -2679,8 +2679,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_60x60x8",
@@ -2704,8 +2704,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_65x65x7",
@@ -2729,8 +2729,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_70x70x6",
@@ -2754,8 +2754,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_70x70x7",
@@ -2779,8 +2779,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_75x75x6",
@@ -2804,8 +2804,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_75x75x8",
@@ -2829,8 +2829,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_80x80x8",
@@ -2854,8 +2854,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_80x80x10",
@@ -2879,8 +2879,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_90x90x7",
@@ -2904,8 +2904,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_90x90x8",
@@ -2929,8 +2929,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_90x90x9",
@@ -2954,8 +2954,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_90x90x10",
@@ -2979,8 +2979,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_100x100x8",
@@ -3004,8 +3004,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_100x100x10",
@@ -3029,8 +3029,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_100x100x12",
@@ -3054,8 +3054,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_120x120x8",
@@ -3079,8 +3079,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_120x120x10",
@@ -3104,8 +3104,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_120x120x12",
@@ -3129,8 +3129,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_120x120x15",
@@ -3154,8 +3154,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_130x130x12",
@@ -3179,8 +3179,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_150x150x10",
@@ -3204,8 +3204,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_150x150x12",
@@ -3229,8 +3229,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_150x150x15",
@@ -3254,8 +3254,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_150x150x18",
@@ -3279,8 +3279,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_160x160x15",
@@ -3304,8 +3304,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_180x180x16",
@@ -3329,8 +3329,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_180x180x18",
@@ -3354,8 +3354,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_200x200x16",
@@ -3379,8 +3379,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_200x200x18",
@@ -3404,8 +3404,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_200x200x20",
@@ -3429,8 +3429,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_200x200x24",
@@ -3454,8 +3454,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_250x250x28",
@@ -3479,8 +3479,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_250x250x35",
@@ -3504,8 +3504,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 0.98,
+      "priceReliability": 3
     },
     {
       "id": "angle_30x20x3",
@@ -3529,8 +3529,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_30x20x4",
@@ -3554,8 +3554,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_40x20x4",
@@ -3579,8 +3579,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_40x25x4",
@@ -3604,8 +3604,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_45x30x4",
@@ -3629,8 +3629,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_50x30x5",
@@ -3654,8 +3654,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_60x30x5",
@@ -3679,8 +3679,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_60x40x5",
@@ -3704,8 +3704,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_60x40x6",
@@ -3729,8 +3729,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_65x50x5",
@@ -3754,8 +3754,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_70x50x6",
@@ -3779,8 +3779,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_75x50x6",
@@ -3804,8 +3804,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_75x50x8",
@@ -3829,8 +3829,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_80x40x6",
@@ -3854,8 +3854,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_80x40x8",
@@ -3879,8 +3879,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_80x60x7",
@@ -3904,8 +3904,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_100x50x6",
@@ -3929,8 +3929,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_100x50x8",
@@ -3954,8 +3954,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_100x65x7",
@@ -3979,8 +3979,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_100x65x8",
@@ -4004,8 +4004,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_100x65x10",
@@ -4029,8 +4029,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_100x75x8",
@@ -4054,8 +4054,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_100x75x10",
@@ -4079,8 +4079,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_100x75x12",
@@ -4104,8 +4104,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_120x80x8",
@@ -4129,8 +4129,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_120x80x10",
@@ -4154,8 +4154,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_120x80x12",
@@ -4179,8 +4179,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_125x75x8",
@@ -4204,8 +4204,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_125x75x10",
@@ -4229,8 +4229,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_125x75x12",
@@ -4254,8 +4254,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_135x65x8",
@@ -4279,8 +4279,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_135x65x10",
@@ -4304,8 +4304,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_150x75x9",
@@ -4329,8 +4329,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_150x75x10",
@@ -4354,8 +4354,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_150x75x12",
@@ -4379,8 +4379,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_150x75x15",
@@ -4404,8 +4404,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_150x90x10",
@@ -4429,8 +4429,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_150x90x12",
@@ -4454,8 +4454,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_150x90x15",
@@ -4479,8 +4479,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_150x100x10",
@@ -4504,8 +4504,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_150x100x12",
@@ -4529,8 +4529,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_200x100x10",
@@ -4554,8 +4554,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_200x100x12",
@@ -4579,8 +4579,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_200x100x15",
@@ -4604,8 +4604,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_200x150x12",
@@ -4629,8 +4629,8 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
     },
     {
       "id": "angle_200x150x15",
@@ -4654,8 +4654,877 @@
         12000
       ],
       "norm": "EN 10056-1",
-      "priceCoef": null,
-      "priceReliability": null
+      "priceCoef": 1.22,
+      "priceReliability": 2
+    },
+    {
+      "id": "upn_50",
+      "family": "upn",
+      "material": "S235",
+      "dims": {
+        "n": 50,
+        "h": 50,
+        "b": 38,
+        "tw": 5,
+        "tf": 7,
+        "r1": 7,
+        "r2": 3.5
+      },
+      "label": {
+        "fr": "UPN 50"
+      },
+      "kgPerM": 5.609399894673756,
+      "areaMm2": 714.5732349902875,
+      "perimeterMm": 242,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.95,
+      "priceReliability": 3
+    },
+    {
+      "id": "upn_65",
+      "family": "upn",
+      "material": "S235",
+      "dims": {
+        "n": 65,
+        "h": 65,
+        "b": 42,
+        "tw": 5.5,
+        "tf": 7.5,
+        "r1": 7.5,
+        "r2": 4
+      },
+      "label": {
+        "fr": "UPN 65"
+      },
+      "kgPerM": 7.113791265595067,
+      "areaMm2": 906.2154478465054,
+      "perimeterMm": 287,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.95,
+      "priceReliability": 3
+    },
+    {
+      "id": "upn_80",
+      "family": "upn",
+      "material": "S235",
+      "dims": {
+        "n": 80,
+        "h": 80,
+        "b": 45,
+        "tw": 6,
+        "tf": 8,
+        "r1": 8,
+        "r2": 4
+      },
+      "label": {
+        "fr": "UPN 80"
+      },
+      "kgPerM": 8.681171944063683,
+      "areaMm2": 1105.881776313845,
+      "perimeterMm": 328,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.95,
+      "priceReliability": 3
+    },
+    {
+      "id": "upn_100",
+      "family": "upn",
+      "material": "S235",
+      "dims": {
+        "n": 100,
+        "h": 100,
+        "b": 50,
+        "tw": 6,
+        "tf": 8.5,
+        "r1": 8.5,
+        "r2": 4.5
+      },
+      "label": {
+        "fr": "UPN 100"
+      },
+      "kgPerM": 10.591208939402325,
+      "areaMm2": 1349.1985910066655,
+      "perimeterMm": 388,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.95,
+      "priceReliability": 3
+    },
+    {
+      "id": "upn_120",
+      "family": "upn",
+      "material": "S235",
+      "dims": {
+        "n": 120,
+        "h": 120,
+        "b": 55,
+        "tw": 7,
+        "tf": 9,
+        "r1": 9,
+        "r2": 4.5
+      },
+      "label": {
+        "fr": "UPN 120"
+      },
+      "kgPerM": 13.3700738667056,
+      "areaMm2": 1703.1941231472101,
+      "perimeterMm": 446,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.95,
+      "priceReliability": 3
+    },
+    {
+      "id": "upn_140",
+      "family": "upn",
+      "material": "S235",
+      "dims": {
+        "n": 140,
+        "h": 140,
+        "b": 60,
+        "tw": 7,
+        "tf": 10,
+        "r1": 10,
+        "r2": 5
+      },
+      "label": {
+        "fr": "UPN 140"
+      },
+      "kgPerM": 16.033705662599505,
+      "areaMm2": 2042.5102754903828,
+      "perimeterMm": 506,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.95,
+      "priceReliability": 3
+    },
+    {
+      "id": "upn_160",
+      "family": "upn",
+      "material": "S235",
+      "dims": {
+        "n": 160,
+        "h": 160,
+        "b": 65,
+        "tw": 7.5,
+        "tf": 10.5,
+        "r1": 10.5,
+        "r2": 5.5
+      },
+      "label": {
+        "fr": "UPN 160"
+      },
+      "kgPerM": 18.8975899067728,
+      "areaMm2": 2407.3362938564082,
+      "perimeterMm": 565,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.95,
+      "priceReliability": 3
+    },
+    {
+      "id": "upn_180",
+      "family": "upn",
+      "material": "S235",
+      "dims": {
+        "n": 180,
+        "h": 180,
+        "b": 70,
+        "tw": 8,
+        "tf": 11,
+        "r1": 11,
+        "r2": 5.5
+      },
+      "label": {
+        "fr": "UPN 180"
+      },
+      "kgPerM": 22.005671331745393,
+      "areaMm2": 2803.2702333433626,
+      "perimeterMm": 624,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.95,
+      "priceReliability": 3
+    },
+    {
+      "id": "upn_200",
+      "family": "upn",
+      "material": "S235",
+      "dims": {
+        "n": 200,
+        "h": 200,
+        "b": 75,
+        "tw": 8.5,
+        "tf": 11.5,
+        "r1": 11.5,
+        "r2": 6
+      },
+      "label": {
+        "fr": "UPN 200"
+      },
+      "kgPerM": 25.320888200336025,
+      "areaMm2": 3225.5908535459907,
+      "perimeterMm": 683,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.95,
+      "priceReliability": 3
+    },
+    {
+      "id": "upn_220",
+      "family": "upn",
+      "material": "S235",
+      "dims": {
+        "n": 220,
+        "h": 220,
+        "b": 80,
+        "tw": 9,
+        "tf": 12.5,
+        "r1": 12.5,
+        "r2": 6.5
+      },
+      "label": {
+        "fr": "UPN 220"
+      },
+      "kgPerM": 29.459552367151247,
+      "areaMm2": 3752.8092187453817,
+      "perimeterMm": 742,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.95,
+      "priceReliability": 3
+    },
+    {
+      "id": "upn_240",
+      "family": "upn",
+      "material": "S235",
+      "dims": {
+        "n": 240,
+        "h": 240,
+        "b": 85,
+        "tw": 9.5,
+        "tf": 13,
+        "r1": 13,
+        "r2": 6.5
+      },
+      "label": {
+        "fr": "UPN 240"
+      },
+      "kgPerM": 33.28416928979316,
+      "areaMm2": 4240.021565578747,
+      "perimeterMm": 801,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.95,
+      "priceReliability": 3
+    },
+    {
+      "id": "ipe_80",
+      "family": "ipe",
+      "material": "S235",
+      "dims": {
+        "n": 80,
+        "h": 80,
+        "b": 46,
+        "tw": 3.8,
+        "tf": 5.2,
+        "r": 5
+      },
+      "label": {
+        "fr": "IPE 80"
+      },
+      "kgPerM": 6.000070441733003,
+      "areaMm2": 764.3401836602552,
+      "perimeterMm": 336.4,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.98,
+      "priceReliability": 3
+    },
+    {
+      "id": "ipe_100",
+      "family": "ipe",
+      "material": "S235",
+      "dims": {
+        "n": 100,
+        "h": 100,
+        "b": 55,
+        "tw": 4.1,
+        "tf": 5.7,
+        "r": 7
+      },
+      "label": {
+        "fr": "IPE 100"
+      },
+      "kgPerM": 8.103727385796686,
+      "areaMm2": 1032.3219599741,
+      "perimeterMm": 411.8,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.98,
+      "priceReliability": 3
+    },
+    {
+      "id": "ipe_120",
+      "family": "ipe",
+      "material": "S235",
+      "dims": {
+        "n": 120,
+        "h": 120,
+        "b": 64,
+        "tw": 4.4,
+        "tf": 6.3,
+        "r": 7
+      },
+      "label": {
+        "fr": "IPE 120"
+      },
+      "kgPerM": 10.370022385796684,
+      "areaMm2": 1321.0219599741001,
+      "perimeterMm": 487.2,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.98,
+      "priceReliability": 3
+    },
+    {
+      "id": "ipe_140",
+      "family": "ipe",
+      "material": "S235",
+      "dims": {
+        "n": 140,
+        "h": 140,
+        "b": 73,
+        "tw": 4.7,
+        "tf": 6.9,
+        "r": 7
+      },
+      "label": {
+        "fr": "IPE 140"
+      },
+      "kgPerM": 12.894425385796685,
+      "areaMm2": 1642.6019599741,
+      "perimeterMm": 562.6,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.98,
+      "priceReliability": 3
+    },
+    {
+      "id": "ipe_160",
+      "family": "ipe",
+      "material": "S235",
+      "dims": {
+        "n": 160,
+        "h": 160,
+        "b": 82,
+        "tw": 5,
+        "tf": 7.4,
+        "r": 9
+      },
+      "label": {
+        "fr": "IPE 160"
+      },
+      "kgPerM": 15.77167831121493,
+      "areaMm2": 2009.130995059227,
+      "perimeterMm": 638,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.98,
+      "priceReliability": 3
+    },
+    {
+      "id": "ipe_180",
+      "family": "ipe",
+      "material": "S235",
+      "dims": {
+        "n": 180,
+        "h": 180,
+        "b": 91,
+        "tw": 5.3,
+        "tf": 8,
+        "r": 9
+      },
+      "label": {
+        "fr": "IPE 180"
+      },
+      "kgPerM": 18.798638311214926,
+      "areaMm2": 2394.7309950592266,
+      "perimeterMm": 713.4,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.98,
+      "priceReliability": 3
+    },
+    {
+      "id": "ipe_200",
+      "family": "ipe",
+      "material": "S235",
+      "dims": {
+        "n": 200,
+        "h": 200,
+        "b": 100,
+        "tw": 5.6,
+        "tf": 8.5,
+        "r": 12
+      },
+      "label": {
+        "fr": "IPE 200"
+      },
+      "kgPerM": 22.3600236643821,
+      "areaMm2": 2848.41065788307,
+      "perimeterMm": 788.8,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.98,
+      "priceReliability": 3
+    },
+    {
+      "id": "ipe_220",
+      "family": "ipe",
+      "material": "S235",
+      "dims": {
+        "n": 220,
+        "h": 220,
+        "b": 110,
+        "tw": 5.9,
+        "tf": 9.2,
+        "r": 12
+      },
+      "label": {
+        "fr": "IPE 220"
+      },
+      "kgPerM": 26.195847664382093,
+      "areaMm2": 3337.0506578830696,
+      "perimeterMm": 868.2,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.98,
+      "priceReliability": 3
+    },
+    {
+      "id": "ipe_240",
+      "family": "ipe",
+      "material": "S235",
+      "dims": {
+        "n": 240,
+        "h": 240,
+        "b": 120,
+        "tw": 6.2,
+        "tf": 9.8,
+        "r": 15
+      },
+      "label": {
+        "fr": "IPE 240"
+      },
+      "kgPerM": 30.706229975597022,
+      "areaMm2": 3911.6216529422964,
+      "perimeterMm": 947.6,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.98,
+      "priceReliability": 3
+    },
+    {
+      "id": "ipe_270",
+      "family": "ipe",
+      "material": "S235",
+      "dims": {
+        "n": 270,
+        "h": 270,
+        "b": 135,
+        "tw": 6.6,
+        "tf": 10.2,
+        "r": 15
+      },
+      "label": {
+        "fr": "IPE 270"
+      },
+      "kgPerM": 36.066837975597025,
+      "areaMm2": 4594.5016529422965,
+      "perimeterMm": 1066.8,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.98,
+      "priceReliability": 3
+    },
+    {
+      "id": "ipe_300",
+      "family": "ipe",
+      "material": "S235",
+      "dims": {
+        "n": 300,
+        "h": 300,
+        "b": 150,
+        "tw": 7.1,
+        "tf": 10.7,
+        "r": 15
+      },
+      "label": {
+        "fr": "IPE 300"
+      },
+      "kgPerM": 42.24243297559703,
+      "areaMm2": 5381.201652942297,
+      "perimeterMm": 1185.8,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 0.98,
+      "priceReliability": 3
+    },
+    {
+      "id": "hea_100",
+      "family": "hea",
+      "material": "S235",
+      "dims": {
+        "n": 100,
+        "h": 96,
+        "b": 100,
+        "tw": 5,
+        "tf": 8,
+        "r": 12
+      },
+      "label": {
+        "fr": "HEA 100"
+      },
+      "kgPerM": 16.6703436643821,
+      "areaMm2": 2123.61065788307,
+      "perimeterMm": 582,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 1.04,
+      "priceReliability": 3
+    },
+    {
+      "id": "hea_120",
+      "family": "hea",
+      "material": "S235",
+      "dims": {
+        "n": 120,
+        "h": 114,
+        "b": 120,
+        "tw": 5,
+        "tf": 8,
+        "r": 12
+      },
+      "label": {
+        "fr": "HEA 120"
+      },
+      "kgPerM": 19.888843664382097,
+      "areaMm2": 2533.61065788307,
+      "perimeterMm": 698,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 1.04,
+      "priceReliability": 3
+    },
+    {
+      "id": "hea_140",
+      "family": "hea",
+      "material": "S235",
+      "dims": {
+        "n": 140,
+        "h": 133,
+        "b": 140,
+        "tw": 5.5,
+        "tf": 8.5,
+        "r": 12
+      },
+      "label": {
+        "fr": "HEA 140"
+      },
+      "kgPerM": 24.6616436643821,
+      "areaMm2": 3141.61065788307,
+      "perimeterMm": 815,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 1.04,
+      "priceReliability": 3
+    },
+    {
+      "id": "hea_160",
+      "family": "hea",
+      "material": "S235",
+      "dims": {
+        "n": 160,
+        "h": 152,
+        "b": 160,
+        "tw": 6,
+        "tf": 9,
+        "r": 15
+      },
+      "label": {
+        "fr": "HEA 160"
+      },
+      "kgPerM": 30.43556197559703,
+      "areaMm2": 3877.141652942297,
+      "perimeterMm": 932,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 1.04,
+      "priceReliability": 3
+    },
+    {
+      "id": "hea_180",
+      "family": "hea",
+      "material": "S235",
+      "dims": {
+        "n": 180,
+        "h": 171,
+        "b": 180,
+        "tw": 6,
+        "tf": 9.5,
+        "r": 15
+      },
+      "label": {
+        "fr": "HEA 180"
+      },
+      "kgPerM": 35.52236197559703,
+      "areaMm2": 4525.141652942297,
+      "perimeterMm": 1050,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 1.04,
+      "priceReliability": 3
+    },
+    {
+      "id": "hea_200",
+      "family": "hea",
+      "material": "S235",
+      "dims": {
+        "n": 200,
+        "h": 190,
+        "b": 200,
+        "tw": 6.5,
+        "tf": 10,
+        "r": 18
+      },
+      "label": {
+        "fr": "HEA 200"
+      },
+      "kgPerM": 42.257523244859726,
+      "areaMm2": 5383.123980236907,
+      "perimeterMm": 1167,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 1.04,
+      "priceReliability": 3
+    },
+    {
+      "id": "hea_220",
+      "family": "hea",
+      "material": "S235",
+      "dims": {
+        "n": 220,
+        "h": 210,
+        "b": 220,
+        "tw": 7,
+        "tf": 11,
+        "r": 18
+      },
+      "label": {
+        "fr": "HEA 220"
+      },
+      "kgPerM": 50.507873244859724,
+      "areaMm2": 6434.123980236907,
+      "perimeterMm": 1286,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 1.04,
+      "priceReliability": 3
+    },
+    {
+      "id": "hea_240",
+      "family": "hea",
+      "material": "S235",
+      "dims": {
+        "n": 240,
+        "h": 230,
+        "b": 240,
+        "tw": 7.5,
+        "tf": 12,
+        "r": 21
+      },
+      "label": {
+        "fr": "HEA 240"
+      },
+      "kgPerM": 60.31592747217017,
+      "areaMm2": 7683.557639766901,
+      "perimeterMm": 1405,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 1.04,
+      "priceReliability": 3
+    },
+    {
+      "id": "hea_260",
+      "family": "hea",
+      "material": "S235",
+      "dims": {
+        "n": 260,
+        "h": 250,
+        "b": 260,
+        "tw": 7.5,
+        "tf": 12.5,
+        "r": 24
+      },
+      "label": {
+        "fr": "HEA 260"
+      },
+      "kgPerM": 68.15324965752839,
+      "areaMm2": 8681.94263153228,
+      "perimeterMm": 1525,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 1.04,
+      "priceReliability": 3
+    },
+    {
+      "id": "hea_280",
+      "family": "hea",
+      "material": "S235",
+      "dims": {
+        "n": 280,
+        "h": 270,
+        "b": 280,
+        "tw": 8,
+        "tf": 13,
+        "r": 24
+      },
+      "label": {
+        "fr": "HEA 280"
+      },
+      "kgPerM": 76.3525746575284,
+      "areaMm2": 9726.44263153228,
+      "perimeterMm": 1644,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 1.04,
+      "priceReliability": 3
+    },
+    {
+      "id": "hea_300",
+      "family": "hea",
+      "material": "S235",
+      "dims": {
+        "n": 300,
+        "h": 290,
+        "b": 300,
+        "tw": 8.5,
+        "tf": 14,
+        "r": 27
+      },
+      "label": {
+        "fr": "HEA 300"
+      },
+      "kgPerM": 88.33431480093435,
+      "areaMm2": 11252.77895553304,
+      "perimeterMm": 1763,
+      "stockLengthsMm": [
+        6000,
+        12000
+      ],
+      "norm": "EN 10365",
+      "priceCoef": 1.04,
+      "priceReliability": 3
     }
   ]
 }
