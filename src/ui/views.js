@@ -149,9 +149,9 @@ function partsTable(project, pi, library) {
 
 const LEGEND = {
   guardrail: [['--steel', 'tubes et lisses'], ['--fill', 'plinthe, barreaux'], ['--elbow', 'coudes (achetés)'], ['--plate', 'platines'], ['--check', 'joint de main courante'], ['--action', 'cote de coupe']],
-  gate: [['--steel', 'cadre, poteaux'], ['--fill', 'barreaux, lisses'], ['--sheet', 'tôle'], ['--hw', 'quincaillerie (achetée)'], ['--plate', 'platines']],
-  door: [['--steel', 'dormant, ouvrant'], ['--fill', 'barreaux, battement'], ['--sheet', 'tôle'], ['--hw', 'quincaillerie (achetée)'], ['--wall', 'maçonnerie']],
-  frame: [['--steel', 'cadre'], ['--fill', 'barreaux, lisses'], ['--sheet', 'tôle']],
+  gate: [['--steel', 'cadre, poteaux'], ['--fill', 'barreaux, lisses'], ['--sheet', 'tôle'], ['--hw', 'quincaillerie (achetée)'], ['--plate', 'platines'], ['--action', 'cote de coupe']],
+  door: [['--steel', 'dormant, ouvrant'], ['--fill', 'barreaux, battement'], ['--sheet', 'tôle'], ['--hw', 'quincaillerie (achetée)'], ['--wall', 'maçonnerie'], ['--action', 'cote de coupe']],
+  frame: [['--steel', 'cadre'], ['--fill', 'barreaux, lisses'], ['--sheet', 'tôle'], ['--action', 'cote de coupe']],
 };
 const legend = (type) => `<div class="legend">${LEGEND[type].map(([c, t]) => `<span style="--c:var(${c})">${t}</span>`).join('')}</div>`;
 

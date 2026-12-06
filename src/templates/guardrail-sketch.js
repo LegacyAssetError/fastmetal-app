@@ -12,7 +12,7 @@
 //     traçage des barreaux, et une bulle de repère sur chaque pièce.
 
 import { fmtNumber } from '../core/format.js';
-import { canvas, fmt1, r1 } from './sketch-kit.js';
+import { canvas, fmt1, r1, fitFs } from './sketch-kit.js';
 
 // Pièce de la liste d'après le début de son repère (« SL » → SL1).
 function partOf(guardrail, prefix) {
@@ -96,8 +96,11 @@ export function guardrailOverview(guardrail) {
   const g = guardrail.geometry;
   const L = g.lengthMm;
   const H = g.heightMm;
-  const fs = Math.max(1500, L) / 15;
-  const c = canvas({ x0: -fs * 2.7, x1: L + fs * 0.8, y0: -fs * 2.6, y1: H + fs * 4.4, fs });
+  const fs = fitFs({ w: Math.max(1500, L), h: H, mx: 3.5, my: 7 });
+  // Ouvrage long et bas : bulles des poteaux sous le sol, hauteur écrite à plat.
+  const k = Math.min(1, (H * 0.22) / fs);
+  const low = k < 0.6;
+  const c = canvas({ x0: -fs * (low ? 5.7 : 2.7), x1: L + fs * 0.8, y0: -fs * (low ? 4.4 : 2.6), y1: H + fs * 4.8, fs });
 
   c.floor(-fs * 1.2, L + fs * 0.8);
   drawPosts(c, g);
@@ -119,27 +122,32 @@ export function guardrailOverview(guardrail) {
   // Rangée 2 : chaîne des entraxes, d'un axe de poteau extrême à l'autre.
   const yE = H + fs * 3;
   const axes = g.postAxesMm;
-  c.line(axes[0], yE, axes[axes.length - 1], yE, 'sk-dim');
+  c.line(axes[0], yE, axes[axes.length - 1], yE, 'sk-dim', c.sw * 0.7);
   for (const ax of axes) c.tick(ax, yE, 'sk-dim');
   const one = fmt1(g.spacingMm);
   if (c.width(one, fs * 0.85) < g.spacingMm * 0.95) {
     for (let t = 0; t < g.spans; t++) c.text((axes[t] + axes[t + 1]) / 2, yE + fs * 0.3, one, { size: fs * 0.85 });
   } else {
-    c.text(L / 2, yE + fs * 0.3, `${g.spans} × ${one} entre axes`, { size: fs * 0.85 });
+    c.text(L / 2, yE + fs * 0.75, `${g.spans} × ${one} entre axes`, { size: fs * 0.85 });
   }
 
-  c.hdim(0, L, -fs * 1.6, `L = ${fmtNumber(L)}`, { size: fs, force: true });
-  // Ouvrage long et bas : le texte de hauteur et les bulles se règlent sur la hauteur dessinée.
+  c.hdim(0, L, -fs * (low ? 3.3 : 1.6), `L = ${fmtNumber(L)}`, { size: fs, force: true });
   const hLabel = `H = ${fmtNumber(H)}`;
-  c.vdim(0, H, -fs * 1.4, hLabel, { size: Math.min(fs, (H * 0.95) / (hLabel.length * 0.56)), force: true });
-  const k = Math.min(1, (H * 0.22) / fs);
+  if (low) {
+    c.vdim(0, H, -fs * 1.4, null);
+    c.text(-fs * 1.9, H / 2 - fs * 0.3, hLabel, { anchor: 'end', size: fs * 0.8 });
+  } else {
+    c.vdim(0, H, -fs * 1.4, hLabel, { size: Math.min(fs, (H * 0.95) / (hLabel.length * 0.56)), force: true });
+  }
 
   // Repères des poteaux : bulles à mi-hauteur. Ouvrage long : les extrémités et un poteau courant.
   const endMark = g.fill === 'rails' && g.corner === 'elbow' && axes.length > 2 ? 'P2' : 'P1';
+  const shown = g.spacingMm < fs * 1.8 ? 2 : 1; // poteau courant repéré, assez loin de l'extrémité
   axes.forEach((ax, i) => {
     const end = i === 0 || i === axes.length - 1;
-    if (axes.length > 6 && !end && i !== 1) return;
-    c.bubble(ax, H * 0.5, end ? endMark : 'P1', null, null, k);
+    if (axes.length > 6 && !end && i !== shown) return;
+    if (low) c.bubble(ax, -fs * 1.4, end ? endMark : 'P1', ax, 0);
+    else c.bubble(ax, H * 0.5, end ? endMark : 'P1', null, null, k);
   });
 
   const what = g.fill === 'balusters'
@@ -167,10 +175,14 @@ function railsDetail(guardrail) {
   const ax1 = g.postAxesMm[1];
   const last = g.postAxesMm.length === 2;
   const cutAt = last ? g.lengthMm : ax1 + P / 2 + P * 2.5; // vue coupée un peu après le 2e poteau
-  const fs = Math.max(cutAt, 900) / 17;
+  const nAx = Math.max(1, g.subRails?.axesMm.length ?? 0);
+  const fs = fitFs({ w: Math.max(cutAt, 900), h: H, mx: 9.6 + 1.5 * (nAx - 1), my: 6.2 });
   // Une cote d'axe par sous-lisse, côte à côte : la place à droite grandit avec leur nombre.
   const nAxes = Math.max(1, g.subRails?.axesMm.length ?? 0);
-  const c = canvas({ x0: -fs * 3.4, x1: cutAt + fs * (6.2 + 1.5 * (nAxes - 1)), y0: -fs * 3.6, y1: H + fs * 2.6, fs });
+  // La mention « gueule de loup » en tête du 2e poteau doit tenir à droite.
+  const p1Mouth = (guardrail.fishmouths ?? []).some((f) => f.mark === 'P1');
+  const x1 = Math.max(cutAt + fs * (6.2 + 1.5 * (nAxes - 1)), p1Mouth ? ax1 + fs * 8.9 : -Infinity);
+  const c = canvas({ x0: -fs * 3.4, x1, y0: -fs * 3.6, y1: H + fs * 2.6, fs });
 
   c.floor(-fs * 2, cutAt + fs * 0.5);
   drawPosts(c, g, ax1);
@@ -192,10 +204,10 @@ function railsDetail(guardrail) {
   for (const a of sub?.axesMm ?? []) levels.push(a - sub.diameterMm / 2, a + sub.diameterMm / 2);
   levels.push(top, H);
   for (let i = 0; i < levels.length - 1; i++) {
-    c.vdim(levels[i], levels[i + 1], xc, fmt1(levels[i + 1] - levels[i]), { size: fs * 0.75 });
+    c.vdim(levels[i], levels[i + 1], xc, fmt1(levels[i + 1] - levels[i]), { size: fs * 0.75, ext: cutAt + fs * 0.15 });
   }
   const xa = xc + fs * 2;
-  (sub?.axesMm ?? []).forEach((a, i) => c.vdim(0, a, xa + i * fs * 1.5, `axe ${fmt1(a)}`, { cls: 'sk-dim-soft', size: fs * 0.75 }));
+  (sub?.axesMm ?? []).forEach((a, i) => c.vdim(0, a, xa + i * fs * 1.5, `axe ${fmt1(a)}`, { cls: 'sk-dim-aux', size: fs * 0.75 }));
   c.vdim(0, H, xa + fs * (2 + 1.5 * (nAxes - 1)), `H = ${fmtNumber(H)}`, { size: fs * 0.85, force: true });
 
   // Poteau d'extrémité (longueur de coupe) et platine, à gauche.
@@ -204,32 +216,40 @@ function railsDetail(guardrail) {
   c.vdim(g.plate.thicknessMm, yTopEnd, -fs * 1.1, `${endPost.mark} ${fmtNumber(endPost.lengthMm)}`, { size: fs * 0.8, force: true });
 
   // Sous le sol : entraxe, puis longueur libre entre poteaux.
-  c.hdim(P / 2, ax1, -fs * 1.3, `entraxe ${fmt1(g.spacingMm)}`, { size: fs * 0.8, force: true });
-  c.hdim(nu0, nu1, -fs * 2.7, `entre poteaux ${fmt1(nu1 - nu0)}`, { cls: 'sk-dim-soft', size: fs * 0.8, force: true });
+  c.hdim(P / 2, ax1, -fs * 1.3, `entraxe ${fmt1(g.spacingMm)}`, { size: fs * 0.8, force: true, ext: -fs * 0.2 });
+  c.hdim(nu0, nu1, -fs * 2.7, `entre poteaux ${fmt1(nu1 - nu0)}`, { cls: 'sk-dim-aux', size: fs * 0.8, force: true });
 
   // Vides, au milieu de la travée.
   const edges = [g.clearSpaceMm.bottomMm];
   for (const a of sub?.axesMm ?? []) edges.push(a - sub.diameterMm / 2, a + sub.diameterMm / 2);
   edges.push(top);
   const xm = (nu0 + nu1) / 2;
-  // Sous la première sous-lisse en tube, la mention « gueule de loup » occupe la droite :
-  // le vide du bas passe à gauche.
-  const slMouth = (guardrail.fishmouths ?? []).some((f) => f.mark === 'SL1');
-  for (let i = 0; i < edges.length; i += 2) {
-    const x = slMouth && i === 0 ? xm - fs * 3 : xm + fs * 1.6;
-    c.text(x, (edges[i] + edges[i + 1]) / 2 - fs * 0.25, `vide ${fmt1(edges[i + 1] - edges[i])}`, { cls: 'sk-gap', size: fs * 0.7 });
-  }
+  // Zones déjà prises par les bulles et leurs textes : les « vide » s'écrivent ailleurs.
+  const busy = [];
+  const take = (x0, x1, y0, y1) => busy.push({ x0, x1, y0, y1 });
+  const takeBubble = (x, y, r = fs * 0.85) => take(x - r, x + r, y - r, y + r);
+  const takeText = (x, y, t, size, anchor = 'start') => {
+    const w = c.width(t, size);
+    const x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+    take(x0, x0 + w, y - size * 0.25, y + size * 0.85);
+  };
 
   // Bulles de repère, avec la longueur de coupe à côté quand elle n'est pas déjà cotée.
   const yMid = yTopEnd * 0.45;
   c.bubble(P + fs * 1.3, yMid, endPost.mark, P, yMid);
+  takeBubble(P + fs * 1.3, yMid);
   const p1 = partOf(guardrail, 'P1');
   if (!last && p1 !== endPost) {
     // Bulle P1 et sa longueur : loin de la pastille « gueule de loup » de la sous-lisse.
     const slPastille = sub && (guardrail.fishmouths ?? []).some((f) => f.mark === 'SL1') ? sub.axesMm[0] - fs * 1.7 : null;
-    const yP = [0.3, 0.15, 0.55, 0.7].map((k) => H * k).find((y) => slPastille === null || Math.abs(y - fs * 0.85 - slPastille) > fs * 3.2) ?? H * 0.3;
+    // Première hauteur assez loin de la pastille, sinon la plus éloignée.
+    const far = (y) => (slPastille === null ? Infinity : Math.abs(y - fs * 0.85 - slPastille));
+    const cands = [0.3, 0.15, 0.55, 0.7, 0.85].map((k) => H * k);
+    const yP = cands.find((y) => far(y) > fs * 3.2) ?? cands.reduce((a, b) => (far(b) > far(a) ? b : a));
     c.bubble(nu1 - fs * 1.3, yP, 'P1', nu1, yP);
-    c.text(nu1 - fs * 1.3, yP - fs * 1.7, fmtNumber(p1.lengthMm), { cls: 'sk-dim-text', size: fs * 0.7 });
+    c.text(nu1 - fs * 1.3, yP - fs * 1.7, fmtNumber(p1.lengthMm), { cls: 'sk-dim-text', size: fs * 0.85 });
+    takeBubble(nu1 - fs * 1.3, yP);
+    takeText(nu1 - fs * 1.3, yP - fs * 1.7, fmtNumber(p1.lengthMm), fs * 0.85, 'middle');
   }
   const mc = partOf(guardrail, 'MC');
   c.bubble(xm - fs * 2.6, H + fs * 1.4, mc.mark, xm - fs * 2.6, H);
@@ -237,13 +257,17 @@ function railsDetail(guardrail) {
     const a = sub.axesMm[0];
     const sl = partOf(guardrail, 'SL');
     c.bubble(xm - fs * 3.2, a + fs * 1.4, sl.mark, xm - fs * 3.2, a);
-    c.text(xm - fs * 2, a + fs * 1.15, `coupe ${fmtNumber(sl.lengthMm)}`, { cls: 'sk-dim-text', anchor: 'start', size: fs * 0.7 });
+    c.text(xm - fs * 2, a + fs * 1.15, `coupe ${fmtNumber(sl.lengthMm)}`, { cls: 'sk-dim-text', anchor: 'start', size: fs * 0.85 });
+    takeBubble(xm - fs * 3.2, a + fs * 1.4);
+    takeText(xm - fs * 2, a + fs * 1.15, `coupe ${fmtNumber(sl.lengthMm)}`, fs * 0.85);
   }
   if (plinth) {
     const pt = partOf(guardrail, 'PT');
     const yp = plinth.bottomMm + plinth.heightMm / 2;
     c.bubble(xm - fs * 3.2, yp, pt.mark);
-    c.text(xm - fs * 2, yp - fs * 0.25, `coupe ${fmtNumber(pt.lengthMm)}`, { cls: 'sk-dim-text', anchor: 'start', size: fs * 0.7 });
+    c.text(xm - fs * 2, yp - fs * 0.25, `coupe ${fmtNumber(pt.lengthMm)}`, { cls: 'sk-dim-text', anchor: 'start', size: fs * 0.85 });
+    takeBubble(xm - fs * 3.2, yp);
+    takeText(xm - fs * 2, yp - fs * 0.25, `coupe ${fmtNumber(pt.lengthMm)}`, fs * 0.85);
   }
   c.bubble(-fs * 2.3, g.plate.thicknessMm + fs * 1.2, 'PL1', P / 2 - g.plate.lengthMm / 2, g.plate.thicknessMm / 2);
   // Gueules de loup : pastille à toucher pour ouvrir le développé.
@@ -252,6 +276,27 @@ function railsDetail(guardrail) {
     if (f.mark === 'SL1' && sub) {
       const a = sub.axesMm[0];
       c.pastille(nu1 - fs * 1.4, a - fs * 1.7, 'SL1', nu1, a, { anchor: 'end' });
+      takeBubble(nu1 - fs * 1.4, a - fs * 1.7, fs * 1.1);
+      takeText(nu1 - fs * 2.75, a - fs * 1.95, 'gueule de loup', fs * 0.72, 'end');
+    }
+  }
+  // Vides : au milieu de la travée si la place est libre, sinon à côté ; rien s'il n'y a
+  // pas de place (les vides sont égaux, et cotés dans la chaîne de droite).
+  for (let i = 0; i < edges.length; i += 2) {
+    const t = `vide ${fmt1(edges[i + 1] - edges[i])}`;
+    const size = fs * 0.7;
+    const w = c.width(t, size);
+    const ym = (edges[i] + edges[i + 1]) / 2 - fs * 0.25;
+    const lo = edges[i] + fs * 0.15;
+    const hi = edges[i + 1] - size - fs * 0.1;
+    const free = (x, y) => y >= lo && y <= hi && x - w / 2 >= nu0 + fs * 0.2 && x + w / 2 <= nu1 - fs * 0.2
+      && !busy.some((b) => x - w / 2 < b.x1 && b.x0 < x + w / 2 && y - size * 0.25 < b.y1 && b.y0 < y + size * 0.85);
+    const cands = [];
+    for (const dy of [0, 0.7, -0.7, 1.4, -1.4]) for (const dx of [1.6, 0, 3.2, -1.6, 4.8, -3.2]) cands.push([xm + fs * dx, ym + fs * dy]);
+    const spot = cands.find(([x, y]) => free(x, y));
+    if (spot) {
+      c.text(spot[0], spot[1], t, { cls: 'sk-gap', size });
+      takeText(spot[0], spot[1], t, size, 'middle');
     }
   }
   if (g.corner === 'elbow') {
@@ -273,7 +318,7 @@ function balustersDetail(guardrail) {
   const ax1 = g.postAxesMm[1];
   const last = g.postAxesMm.length === 2;
   const cutAt = last ? g.lengthMm : ax1 + P / 2 + 120;
-  const fs = Math.max(cutAt, 900) / 17;
+  const fs = fitFs({ w: Math.max(cutAt, 900), h: H, mx: 7.2, my: 9 });
   const c = canvas({ x0: -fs * 3.2, x1: cutAt + fs * 4, y0: -fs * 6.4, y1: H + fs * 2.6, fs });
 
   c.floor(-fs * 2, cutAt + fs * 0.5);
@@ -289,7 +334,7 @@ function balustersDetail(guardrail) {
   const xc = cutAt + fs * 1.4;
   const levels = [0, br.bottomMm, yb, yb + b.lengthMm, H];
   for (let i = 0; i < levels.length - 1; i++) {
-    c.vdim(levels[i], levels[i + 1], xc, fmtNumber(levels[i + 1] - levels[i]), { size: fs * 0.75 });
+    c.vdim(levels[i], levels[i + 1], xc, fmtNumber(levels[i + 1] - levels[i]), { size: fs * 0.75, ext: cutAt + fs * 0.15 });
   }
   c.vdim(0, H, xc + fs * 2, `H = ${fmtNumber(H)}`, { size: fs * 0.85, force: true });
   const p1 = partOf(guardrail, 'P1');
@@ -300,7 +345,7 @@ function balustersDetail(guardrail) {
   c.hdim(P / 2, ax1, -fs * 1.3, `entraxe ${fmt1(g.spacingMm)}`, { size: fs * 0.8, force: true });
   c.hdim(nu0, nu0 + br.lengthMm, -fs * 2.7, `LB1 ${fmtNumber(br.lengthMm)}`, { cls: 'sk-dim-soft', size: fs * 0.8, force: true });
   const yt = -fs * 3.6;
-  c.line(nu0, yt, nu0 + br.lengthMm, yt, 'sk-dim-soft');
+  c.line(nu0, yt, nu0 + br.lengthMm, yt, 'sk-dim-soft', c.sw * 0.7);
   c.tick(nu0, yt, 'sk-dim-soft');
   for (const m of b.marksMm) {
     c.tick(nu0 + m, yt, 'sk-dim-soft');
@@ -315,7 +360,7 @@ function balustersDetail(guardrail) {
   if (b.perSpan > 0) {
     const xb = nu0 + b.marksMm[Math.floor(b.perSpan / 2)] + b.widthMm / 2;
     c.bubble(xb, yb + b.lengthMm * 0.55, 'B1');
-    c.text(xb, yb + b.lengthMm * 0.55 - fs * 1.7, fmtNumber(partOf(guardrail, 'B1').lengthMm), { cls: 'sk-dim-text', size: fs * 0.7 });
+    c.text(xb, yb + b.lengthMm * 0.55 - fs * 1.7, fmtNumber(partOf(guardrail, 'B1').lengthMm), { cls: 'sk-dim-text', size: fs * 0.85 });
   }
   c.bubble(-fs * 2.3, g.plate.thicknessMm + fs * 1.2, 'PL1', P / 2 - g.plate.lengthMm / 2, g.plate.thicknessMm / 2);
   return c.svg('Travée type cotée');

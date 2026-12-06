@@ -8,7 +8,7 @@
 //   - la vue d'ensemble, pour la pose : passage ou baie, jeux, poteaux, dormant,
 //     quincaillerie.
 
-import { canvas, fmt1 } from './sketch-kit.js';
+import { canvas, fmt1, fitFs } from './sketch-kit.js';
 
 const findPart = (result, mark) => result.parts.find((p) => p.mark === mark);
 
@@ -26,7 +26,7 @@ function placer(c) {
       const r = fs * (mark.length > 2 ? 0.95 : 0.8);
       boxes.push({ x0: x - r, x1: x + r + textW, y0: y - r, y1: y + r });
     },
-    put(x, y, mark, toX, toY, { text = null, size = fs * 0.7, xMin = -Infinity, xMax = Infinity, yMin = -Infinity, yMax = Infinity } = {}) {
+    put(x, y, mark, toX, toY, { text = null, size = fs * 0.85, xMin = -Infinity, xMax = Infinity, yMin = -Infinity, yMax = Infinity } = {}) {
       const r = fs * (mark.length > 2 ? 0.95 : 0.8);
       const gap = fs * (mark.length > 2 ? 1.25 : 1.1);
       const tw = text ? gap - r + c.width(text, size) : 0;
@@ -76,12 +76,12 @@ function frameChains(c, g, ox, oy, W, H, xc, yc, extraLevels = []) {
   const small = (v) => Math.abs(v - w) < 0.5 && c.width(fmt1(v), c.fs * 0.75) > v;
   for (let i = 0; i < levels.length - 1; i++) {
     const v = levels[i + 1] - levels[i];
-    c.vdim(levels[i], levels[i + 1], xc, small(v) ? null : fmt1(v), { size: c.fs * 0.75 });
+    c.vdim(levels[i], levels[i + 1], xc, small(v) ? null : fmt1(v), { size: c.fs * 0.75, ext: ox + W + c.fs * 0.15 });
   }
   const xs = [...new Set([ox, ox + w, ...g.frame.stileXsMm.flatMap((x) => [ox + x, ox + x + w]), ox + W - w, ox + W])].sort((a, b) => a - b);
   for (let i = 0; i < xs.length - 1; i++) {
     const v = xs[i + 1] - xs[i];
-    c.hdim(xs[i], xs[i + 1], yc, small(v) ? null : fmt1(v), { size: c.fs * 0.75 });
+    c.hdim(xs[i], xs[i + 1], yc, small(v) ? null : fmt1(v), { size: c.fs * 0.75, ext: oy - c.fs * 0.15 });
   }
 }
 
@@ -143,8 +143,8 @@ function frameBubbles(c, result, g, W, H, prefix = '', colX = null, rowY = null)
       const x = Math.max(it.x, next + r);
       const gap = fs * (it.mark.length > 2 ? 1.25 : 1.1);
       c.bubble(x, rowY, it.mark, it.toX ?? it.x, it.toY ?? it.y);
-      c.text(x + gap, rowY - fs * 0.25, it.text, { cls: 'sk-dim-text', anchor: 'start', size: fs * 0.7 });
-      next = x + gap + c.width(it.text, fs * 0.7) + fs * 0.5;
+      c.text(x + gap, rowY - fs * 0.25, it.text, { cls: 'sk-dim-text', anchor: 'start', size: fs * 0.85 });
+      next = x + gap + c.width(it.text, fs * 0.85) + fs * 0.5;
     }
     return;
   }
@@ -177,7 +177,7 @@ function frameBubbles(c, result, g, W, H, prefix = '', colX = null, rowY = null)
       c.text(colX, y - fs * 1.6, `${fmt1(to.widthMm)} × ${fmt1(to.heightMm)}`, { cls: 'sk-dim-text', size: fs * 0.6 });
       c.text(colX, y - fs * 2.3, `ép. ${fmt1(to.thicknessMm)}`, { cls: 'sk-dim-text', size: fs * 0.6 });
     } else {
-      c.text(colX, y - fs * 1.6, it.text, { cls: 'sk-dim-text', size: fs * 0.7 });
+      c.text(colX, y - fs * 1.65, it.text, { cls: 'sk-dim-text', size: fs * 0.8 });
     }
   });
 }
@@ -199,14 +199,14 @@ function tracing(c, g, yt, xt) {
   ];
   if (g.frame.openings.length > 1) lines.push('même traçage dans chaque ouverture');
   if (b.orientation === 'h') {
-    c.line(xt, o.y, xt, o.y + o.h, 'sk-dim-soft');
+    c.line(xt, o.y, xt, o.y + o.h, 'sk-dim-soft', c.sw * 0.7);
     c.tick(xt, o.y, 'sk-dim-soft');
     for (const m of b.xsMm) {
       c.tick(xt, o.y + m, 'sk-dim-soft');
       if (written) c.text(xt - fs * 0.35, o.y + m - fs * 0.25, fmt1(m), { cls: 'sk-dim-text', anchor: 'end', size: fs * 0.7 });
     }
   } else {
-    c.line(o.x, yt, o.x + o.w, yt, 'sk-dim-soft');
+    c.line(o.x, yt, o.x + o.w, yt, 'sk-dim-soft', c.sw * 0.7);
     c.tick(o.x, yt, 'sk-dim-soft');
     for (const m of b.xsMm) {
       c.tick(o.x + m, yt, 'sk-dim-soft');
@@ -223,7 +223,7 @@ function tracing(c, g, yt, xt) {
 function leafDetail(result, lf, { prefix = '', label }) {
   const W = lf.widthMm;
   const H = lf.heightMm;
-  const fs = Math.max(W, H, 700) / 16;
+  const fs = fitFs({ w: Math.max(W, 500), h: Math.max(H, 500), mx: 6.5, my: 6.5 });
   const b = lf.bars && lf.bars.count > 0 ? lf.bars : null;
   const vBars = b && b.orientation !== 'h';
   const hBars = b && b.orientation === 'h';
@@ -236,7 +236,7 @@ function leafDetail(result, lf, { prefix = '', label }) {
   const left = narrow ? -colX + fs * 2.1 : hBars ? fs * 4.2 : fs * 1.2;
   const notes = b ? (lf.frame.openings.length > 1 ? 3 : 2) : 0;
   const bottom = (vBars ? fs * 6.6 : b ? fs * 3.6 : fs * 3.2) + notes * fs * 0.9 + (narrow ? fs * 1.2 : 0);
-  const c = canvas({ x0: -left, x1: W + fs * 4.6 + (flat ? fs * 7 : 0), y0: -bottom, y1: H + fs * (flat ? 2.8 : 1.2), fs });
+  const c = canvas({ x0: -left, x1: W + fs * 4.6 + (flat ? fs * 9 : 0), y0: -bottom, y1: H + fs * (flat ? 2.8 : 1.2), fs });
   c.outside = true;
   drawFrame(c, lf, 0, 0, W, H);
   frameChains(c, lf, 0, 0, W, H, W + fs * 1.4, -fs * 1.3);
@@ -264,7 +264,7 @@ function gateOverview(result) {
   const top = gg + H;
   const L = g.leafWidthMm;
   const double = g.leaves === 2;
-  const fs = Math.max(O + 2 * pw, top, 700) / 16;
+  const fs = fitFs({ w: Math.max(O + 2 * pw, 700), h: top, mx: 8.1, my: 4.6 });
   const c = canvas({ x0: -pw - fs * 3.3, x1: O + pw + fs * 4.8, y0: -fs * 3.2, y1: top + fs * 1.4, fs });
   c.outside = true;
   c.floor(-pw - fs * 1.5, O + pw + fs * 1);
@@ -287,21 +287,21 @@ function gateOverview(result) {
 
   // Hauteurs : garde au sol, vantail, dessus.
   const xc = O + pw + fs * 1.4;
-  c.vdim(0, gg, xc, fmt1(gg), { size: fs * 0.75 });
-  c.vdim(gg, top, xc, fmt1(H), { size: fs * 0.75 });
-  c.vdim(0, top, O + pw + fs * 3.4, fmt1(top), { cls: 'sk-dim-soft', size: fs * 0.85, force: true });
+  c.vdim(0, gg, xc, fmt1(gg), { size: fs * 0.75, ext: O + pw + fs * 0.15 });
+  c.vdim(gg, top, xc, fmt1(H), { size: fs * 0.75, ext: O + pw + fs * 0.15 });
+  c.vdim(0, top, O + pw + fs * 3.4, `hors tout ${fmt1(top)}`, { cls: 'sk-dim-aux', size: fs * 0.8, force: true });
   // Largeurs : passage, puis jeux et vantaux.
   c.hdim(0, O, -fs * 1.4, `passage ${fmt1(O)}`, { size: fs * 0.85, force: true });
   const yj = -fs * 2.6;
-  c.hdim(0, ox, yj, fmt1(g.hingeGapMm), { cls: 'sk-dim-soft', size: fs * 0.7 });
+  c.hdim(0, ox, yj, fmt1(g.hingeGapMm), { cls: 'sk-dim-aux', size: fs * 0.7 });
   if (double) {
-    c.hdim(ox + L, ox2, yj, fmt1(g.centerGapMm), { cls: 'sk-dim-soft', size: fs * 0.7 });
-    c.hdim(ox2 + L, O, yj, fmt1(g.hingeGapMm), { cls: 'sk-dim-soft', size: fs * 0.7 });
-    c.text(ox + L / 2, yj + fs * 0.2, `vantail ${fmt1(L)}`, { cls: 'sk-dim-text', size: fs * 0.7 });
-    c.text(ox2 + L / 2, yj + fs * 0.2, `vantail ${fmt1(L)}`, { cls: 'sk-dim-text', size: fs * 0.7 });
+    c.hdim(ox + L, ox2, yj, fmt1(g.centerGapMm), { cls: 'sk-dim-aux', size: fs * 0.7 });
+    c.hdim(ox2 + L, O, yj, fmt1(g.hingeGapMm), { cls: 'sk-dim-aux', size: fs * 0.7 });
+    c.text(ox + L / 2, yj + fs * 0.2, `vantail ${fmt1(L)}`, { cls: 'sk-aux-text', size: fs * 0.7 });
+    c.text(ox2 + L / 2, yj + fs * 0.2, `vantail ${fmt1(L)}`, { cls: 'sk-aux-text', size: fs * 0.7 });
   } else {
-    c.hdim(ox + L, O, yj, fmt1(g.latchGapMm), { cls: 'sk-dim-soft', size: fs * 0.7 });
-    c.text(O / 2, yj + fs * 0.2, `vantail ${fmt1(L)}`, { cls: 'sk-dim-text', size: fs * 0.7 });
+    c.hdim(ox + L, O, yj, fmt1(g.latchGapMm), { cls: 'sk-dim-aux', size: fs * 0.7 });
+    c.text(O / 2, yj + fs * 0.2, `vantail ${fmt1(L)}`, { cls: 'sk-aux-text', size: fs * 0.7 });
   }
   if (g.posts) {
     const p1 = findPart(result, 'P1');
@@ -309,8 +309,8 @@ function gateOverview(result) {
   }
   const pl = placer(c);
   if (g.posts) {
-    c.bubble(-pw - fs * 2.2, fs * 1.4, 'PL1', -pw / 2 - g.posts.plate.lengthMm / 2, g.posts.plate.thicknessMm / 2);
-    pl.reserve(-pw - fs * 2.2, fs * 1.4, 'PL1');
+    c.bubble(-pw - fs * 2.2, -fs * 1.0, 'PL1', -pw / 2 - g.posts.plate.lengthMm / 2, g.posts.plate.thicknessMm / 2);
+    pl.reserve(-pw - fs * 2.2, -fs * 1.0, 'PL1');
     pl.put(-pw / 2, top * 0.7, 'P1', -pw / 2, top * 0.7, { xMax: O });
   }
   pl.put(ox + w + fs * 1.4, gg + H * 0.15 + fs * 1.3, 'GO1', ox, gg + H * 0.15);
@@ -331,7 +331,7 @@ function doorOverview(result) {
   const dH = g.dormant.heightMm;
   const LH = g.leafHeightMm;
   const double = g.leaves === 2;
-  const fs = Math.max(BW, BH, 700) / 16;
+  const fs = fitFs({ w: Math.max(BW, 700), h: BH, mx: 8.6, my: 8 });
   const c = canvas({ x0: -fs * 3.4, x1: BW + fs * 5.2, y0: -fs * 5.6, y1: BH + fs * 2.4, fs });
   c.outside = true;
   // Maçonnerie (tableaux et linteau)
@@ -365,18 +365,18 @@ function doorOverview(result) {
   // Hauteurs : jeu bas, ouvrant, jusqu'au dormant, jeu de pose ; puis la baie.
   const xc = BW + fs * 2;
   const levels = [0, oy, oy + LH, dH, BH];
-  for (let i = 0; i < levels.length - 1; i++) c.vdim(levels[i], levels[i + 1], xc, fmt1(levels[i + 1] - levels[i]), { size: fs * 0.75 });
+  for (let i = 0; i < levels.length - 1; i++) c.vdim(levels[i], levels[i + 1], xc, fmt1(levels[i + 1] - levels[i]), { size: fs * 0.75, ext: BW + fs * 1.35 });
   c.vdim(0, BH, BW + fs * 4.1, `baie ${fmt1(BH)}`, { size: fs * 0.8, force: true });
   // Largeurs : ouvrants, dormant, baie, jeu de pose.
-  c.hdim(ox, ox + m.widthMm, -fs * 1.4, fmt1(m.widthMm), { cls: 'sk-dim-soft', size: fs * 0.75, force: true });
-  if (double) c.hdim(s2.x, s2.x + s2.widthMm, -fs * 1.4, fmt1(s2.widthMm), { cls: 'sk-dim-soft', size: fs * 0.75, force: true });
-  c.hdim(lay, lay + dW, -fs * 2.8, `dormant ${fmt1(dW)}`, { cls: 'sk-dim-soft', size: fs * 0.8, force: true });
+  c.hdim(ox, ox + m.widthMm, -fs * 1.4, fmt1(m.widthMm), { cls: 'sk-dim-aux', size: fs * 0.75, force: true });
+  if (double) c.hdim(s2.x, s2.x + s2.widthMm, -fs * 1.4, fmt1(s2.widthMm), { cls: 'sk-dim-aux', size: fs * 0.75, force: true });
+  c.hdim(lay, lay + dW, -fs * 2.8, `dormant ${fmt1(dW)}`, { cls: 'sk-dim-aux', size: fs * 0.8, force: true });
   c.hdim(0, BW, -fs * 4.2, `baie ${fmt1(BW)}`, { size: fs * 0.8, force: true });
-  c.hdim(0, lay, -fs * 5.3, fmt1(lay), { cls: 'sk-dim-soft', size: fs * 0.65 });
+  c.hdim(0, lay, -fs * 5.3, `jeu de pose ${fmt1(lay)}`, { cls: 'sk-dim-aux', size: fs * 0.7 });
   c.vdim(0, dH, -fs * 1.8, `D1 ${fmt1(findPart(result, 'D1').lengthMm)}`, { size: fs * 0.8, force: true });
 
   c.bubble(lay + dW * 0.62, dH + fs * 1.3, 'D2', lay + dW * 0.62, dH - a / 2);
-  c.text(lay + dW * 0.62 + fs * 1.1, dH + fs * 1.05, fmt1(findPart(result, 'D2').lengthMm), { cls: 'sk-dim-text', anchor: 'start', size: fs * 0.7 });
+  c.text(lay + dW * 0.62 + fs * 1.1, dH + fs * 1.05, fmt1(findPart(result, 'D2').lengthMm), { cls: 'sk-dim-text', anchor: 'start', size: fs * 0.85 });
   const pl = placer(c);
   pl.reserve(lay + dW * 0.62, dH + fs * 1.3, 'D2', c.width(fmt1(findPart(result, 'D2').lengthMm), fs * 0.7) + fs * 0.4);
   pl.put(lay + a / 2, dH * 0.5, 'D1', lay + a / 2, dH * 0.5);
