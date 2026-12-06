@@ -99,7 +99,8 @@ export function canvas({ x0, x1, y0, y1, fs }) {
     },
     // Pastille « gueule de loup » : rond plein à toucher, qui ouvre le développé
     // (data-act lu par l'écran). Trait vers l'assemblage, mention écrite à côté.
-    pastille(x, y, key, toX, toY, { label = 'gueule de loup', anchor = 'start' } = {}) {
+    // sub : seconde ligne (la profondeur du creux), au-dessus ou en dessous de la mention.
+    pastille(x, y, key, toX, toY, { label = 'gueule de loup', anchor = 'start', sub = null, subAbove = false } = {}) {
       const r = fs * 1.05;
       c.line(x, y, toX, toY, 'sk-fm-leader', sw * 1.2);
       out.push(`<g class="sk-fm" data-act="fishmouth" data-val="${key}" role="button" tabindex="0" aria-label="Développé de la gueule de loup ${key}">`
@@ -108,6 +109,7 @@ export function canvas({ x0, x1, y0, y1, fs }) {
         + `<text x="${X(x)}" y="${Y(y - fs * 0.33)}" font-size="${r1(fs * 0.85)}" text-anchor="middle" class="sk-fm-text">GL</text></g>`);
       const dx = anchor === 'start' ? r + fs * 0.3 : -(r + fs * 0.3);
       c.text(x + dx, y - fs * 0.25, label, { cls: 'sk-fm-label', anchor, size: fs * 0.72 });
+      if (sub) c.text(x + dx, y + (subAbove ? fs * 0.7 : -fs * 1.2), sub, { cls: 'sk-fm-key', anchor, size: fs * 0.85 });
     },
     floor(xa, xb) {
       out.push(`<line class="sk-floor" x1="${X(xa)}" y1="${Y(0)}" x2="${X(xb)}" y2="${Y(0)}" stroke-width="${r1(sw)}" stroke-dasharray="${r1(fs / 2)} ${r1(fs / 4)}"/>`);

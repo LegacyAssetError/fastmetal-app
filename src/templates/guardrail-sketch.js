@@ -13,6 +13,10 @@
 
 import { fmtNumber } from '../core/format.js';
 import { canvas, fmt1, r1, fitFs } from './sketch-kit.js';
+import { fishmouth, halfMm } from '../core/fishmouth.js';
+
+// Profondeur du creux d'une gueule de loup : la cote utile à la meuleuse.
+const creuxOf = (f) => `creux ${fmt1(halfMm(fishmouth({ branchDiameterMm: f.branchDiameterMm, mainDiameterMm: f.mainDiameterMm }).depthMaxMm))}`;
 
 // Pièce de la liste d'après le début de son repère (« SL » → SL1).
 function partOf(guardrail, prefix) {
@@ -190,7 +194,8 @@ function railsDetailDraw(guardrail, dx) {
   // La mention « gueule de loup » en tête du 2e poteau doit tenir à droite.
   const p1Mouth = (guardrail.fishmouths ?? []).some((f) => f.mark === 'P1');
   const x1 = Math.max(cutAt + fs * (6.6 + 1.5 * (nAxes - 1)) + dx, p1Mouth ? ax1 + fs * 8.9 : -Infinity);
-  const c = canvas({ x0: -fs * 3.4, x1, y0: -fs * 3.6, y1: H + fs * 2.6, fs });
+  // Place au-dessus pour « creux … » sur la mention de la tête de poteau.
+  const c = canvas({ x0: -fs * 3.4, x1, y0: -fs * 3.6, y1: H + fs * (p1Mouth ? 3.4 : 2.6), fs });
 
   c.floor(-fs * 2, cutAt + fs * 0.5);
   drawPosts(c, g, ax1);
@@ -263,6 +268,7 @@ function railsDetailDraw(guardrail, dx) {
     takeText(xm - fs * 2, yp - fs * 0.25, `coupe ${fmtNumber(pt.lengthMm)}`, fs * 0.85);
   }
   c.bubble(-fs * 2.3, g.plate.thicknessMm + fs * 1.2, 'PL1', P / 2 - g.plate.lengthMm / 2, g.plate.thicknessMm / 2);
+  let elbowLabel = null; // rayon du coude, écrit après les pastilles (il a plus de places possibles)
   if (g.corner === 'elbow') {
     const R = g.elbowRadiusMm;
     const cx = P / 2 + R;
@@ -271,6 +277,39 @@ function railsDetailDraw(guardrail, dx) {
     const my = cy + R * Math.SQRT1_2;
     c.bubble(mx - fs * 1.6, my + fs * 1.6, 'CD1', mx, my);
     takeBubble(mx - fs * 1.6, my + fs * 1.6);
+    elbowLabel = { mx, my, R };
+  }
+  // Gueules de loup : pastille à toucher pour ouvrir le développé.
+  for (const f of guardrail.fishmouths ?? []) {
+    if (f.mark === 'P1') c.pastille(ax1 + fs * 1.5, H + fs * 1.5, 'P1', ax1, H - P * 0.6, { sub: creuxOf(f), subAbove: true });
+    if (f.mark === 'SL1' && sub) {
+      // Sous la sous-lisse, ou au-dessus si la plinthe ou une rangée de texte prend la place.
+      // Côté du 2e poteau d'abord (mention à gauche), sinon côté du 1er (mention à droite) :
+      // la sous-lisse a une gueule de loup à chaque bout.
+      const a = sub.axesMm[0];
+      const lw = c.width('gueule de loup', fs * 0.72);
+      // Mention sur deux lignes : « gueule de loup », puis « creux … » dessous.
+      const boxOf = ({ x, y, end }) => (end
+        ? { x0: x - fs * 1.35 - lw, x1: x + fs * 1.1, y0: y - fs * 1.45, y1: y + fs * 1.1 }
+        : { x0: x - fs * 1.1, x1: x + fs * 1.35 + lw, y0: y - fs * 1.45, y1: y + fs * 1.1 });
+      const free = (bx) => bx.y0 > fs * 0.2 && bx.y1 < H - P && bx.x0 > nu0 && bx.x1 < nu1 && !busy.some((b) => bx.x0 < b.x1 && b.x0 < bx.x1 && bx.y0 < b.y1 && b.y0 < bx.y1);
+      const cands = [];
+      const dys = [-1.7, 1.7, -2.5, 2.5, 3.3, 4.1, -3.3, 4.9, -4.1];
+      for (const dy of dys) cands.push({ x: nu1 - fs * 1.4, y: a + fs * dy, end: true, to: nu1 });
+      for (const dy of dys) cands.push({ x: nu0 + fs * 1.4, y: a + fs * dy, end: false, to: nu0 });
+      // Plus loin du poteau, si les deux bouts sont encombrés.
+      for (const dy of dys) cands.push({ x: nu1 - fs * 3.2, y: a + fs * dy, end: true, to: nu1 });
+      // Aucune place libre (travée très courte) : celle qui recouvre le moins.
+      const overlap = (bx) => busy.reduce((sum, b) => sum + Math.max(0, Math.min(bx.x1, b.x1) - Math.max(bx.x0, b.x0)) * Math.max(0, Math.min(bx.y1, b.y1) - Math.max(bx.y0, b.y0)), 0)
+        + (bx.x0 < nu0 || bx.x1 > nu1 || bx.y0 < 0 ? 1e12 : 0);
+      const spot = cands.find((k) => free(boxOf(k))) ?? cands.reduce((u, v) => (overlap(boxOf(v)) < overlap(boxOf(u)) ? v : u));
+      c.pastille(spot.x, spot.y, 'SL1', spot.to, a, { anchor: spot.end ? 'end' : 'start', sub: creuxOf(f) });
+      const bx = boxOf(spot);
+      take(bx.x0, bx.x1, bx.y0, bx.y1);
+    }
+  }
+  if (elbowLabel) {
+    const { mx, my, R } = elbowLabel;
     // Rayon du coude : sous le coude, sinon à droite de la bulle CD1, à la première place libre.
     const rt = `R ${fmtNumber(R)}`;
     const rw = c.width(rt, fs * 0.85);
@@ -279,31 +318,6 @@ function railsDetailDraw(guardrail, dx) {
     const [rx, ry] = spots.find(freeAt) ?? spots[0];
     c.text(rx, ry, rt, { cls: 'sk-dim-text', anchor: 'start', size: fs * 0.85 });
     takeText(rx, ry, rt, fs * 0.85);
-  }
-  // Gueules de loup : pastille à toucher pour ouvrir le développé.
-  for (const f of guardrail.fishmouths ?? []) {
-    if (f.mark === 'P1') c.pastille(ax1 + fs * 1.5, H + fs * 1.5, 'P1', ax1, H - P * 0.6);
-    if (f.mark === 'SL1' && sub) {
-      // Sous la sous-lisse, ou au-dessus si la plinthe ou une rangée de texte prend la place.
-      // Côté du 2e poteau d'abord (mention à gauche), sinon côté du 1er (mention à droite) :
-      // la sous-lisse a une gueule de loup à chaque bout.
-      const a = sub.axesMm[0];
-      const lw = c.width('gueule de loup', fs * 0.72);
-      const boxOf = ({ x, y, end }) => (end
-        ? { x0: x - fs * 1.35 - lw, x1: x + fs * 1.1, y0: y - fs * 1.1, y1: y + fs * 1.1 }
-        : { x0: x - fs * 1.1, x1: x + fs * 1.35 + lw, y0: y - fs * 1.1, y1: y + fs * 1.1 });
-      const free = (bx) => bx.y0 > fs * 0.2 && bx.y1 < H - P && bx.x0 > nu0 && bx.x1 < nu1 && !busy.some((b) => bx.x0 < b.x1 && b.x0 < bx.x1 && bx.y0 < b.y1 && b.y0 < bx.y1);
-      const cands = [];
-      for (const dy of [-1.7, 1.7, -2.5, 2.5, 3.3, 4.1, -3.3]) cands.push({ x: nu1 - fs * 1.4, y: a + fs * dy, end: true, to: nu1 });
-      for (const dy of [-1.7, 1.7, -2.5, 2.5, 3.3, 4.1, -3.3]) cands.push({ x: nu0 + fs * 1.4, y: a + fs * dy, end: false, to: nu0 });
-      // Aucune place libre (travée très courte) : celle qui recouvre le moins.
-      const overlap = (bx) => busy.reduce((sum, b) => sum + Math.max(0, Math.min(bx.x1, b.x1) - Math.max(bx.x0, b.x0)) * Math.max(0, Math.min(bx.y1, b.y1) - Math.max(bx.y0, b.y0)), 0)
-        + (bx.x0 < nu0 || bx.x1 > nu1 || bx.y0 < 0 ? 1e12 : 0);
-      const spot = cands.find((k) => free(boxOf(k))) ?? cands.reduce((u, v) => (overlap(boxOf(v)) < overlap(boxOf(u)) ? v : u));
-      c.pastille(spot.x, spot.y, 'SL1', spot.to, a, { anchor: spot.end ? 'end' : 'start' });
-      const bx = boxOf(spot);
-      take(bx.x0, bx.x1, bx.y0, bx.y1);
-    }
   }
   // Bulle du poteau d'extrémité : vers le milieu de sa hauteur, à la première place libre.
   {

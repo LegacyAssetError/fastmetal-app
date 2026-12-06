@@ -127,7 +127,7 @@ export function projectReport(project, { name = '', version = '' } = {}) {
       const fm = fishmouth({ branchDiameterMm: f.branchDiameterMm, mainDiameterMm: f.mainDiameterMm });
       const mark = project.items.length > 1 ? `${it.letter}-${f.mark}` : f.mark;
       const q = quarterDepths(fm).map((d) => fmtNumber(halfMm(d))).join(' / ');
-      lines.push(`Gueule de loup ${mark} (Ø${fmtNumber(f.branchDiameterMm)} sur Ø${fmtNumber(f.mainDiameterMm)}) : tour ${fmtNumber(halfMm(fm.circumferenceMm))} en ${fm.divisions} repères de ${fmtNumber(Math.round(fm.stepMm * 10) / 10)} ; profondeurs sous le trait, de la pointe au creux : ${q}, puis en miroir`);
+      lines.push(`Gueule de loup ${mark} (Ø${fmtNumber(f.branchDiameterMm)} sur Ø${fmtNumber(f.mainDiameterMm)}) : creux ${fmtNumber(halfMm(fm.depthMaxMm))} mm sous le trait (à la meuleuse) ; tracé précis : tour ${fmtNumber(halfMm(fm.circumferenceMm))} en ${fm.divisions} repères de ${fmtNumber(Math.round(fm.stepMm * 10) / 10)} ; profondeurs sous le trait, de la pointe au creux : ${q}, puis en miroir`);
     }
   }
 

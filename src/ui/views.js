@@ -219,14 +219,25 @@ function fishmouthSection(r, item, state) {
     const part = r.parts.find((p) => p.mark === f.mark);
     const open = state.fm === `${item.id}:${f.mark}`;
     const count = (part?.qty ?? 0) * f.endsPerPiece;
+    const fm = fishmouth({ branchDiameterMm: f.branchDiameterMm, mainDiameterMm: f.mainDiameterMm });
+    const both = f.endsPerPiece === 2;
     let html = `<div class="fm-row" id="fm-${f.mark}">
-      <p><strong>${f.mark}</strong> ${esc(part?.label ?? '')}<br><span class="hint">Tube Ø${fmtNumber(f.branchDiameterMm)} sur Ø${fmtNumber(f.mainDiameterMm)} · ${count} à tracer</span></p>
+      <p><strong>${f.mark}</strong> ${esc(part?.label ?? '')} · <strong class="fm-key">creux ${mm(fm.depthMaxMm)} mm</strong><br><span class="hint">Tube Ø${fmtNumber(f.branchDiameterMm)} sur Ø${fmtNumber(f.mainDiameterMm)} · ${count} à faire</span></p>
       ${btn('fishmouth', open ? 'Fermer le développé' : 'Voir le développé', { cls: open ? 'btn' : 'btn primary', extra: ` data-val="${f.mark}"` })}`;
     if (open) {
-      const fm = fishmouth({ branchDiameterMm: f.branchDiameterMm, mainDiameterMm: f.mainDiameterMm });
       const q = quarterDepths(fm).map(mm).join(' · ');
-      const both = f.endsPerPiece === 2;
-      html += `<div class="sketch-wrap">${fishmouthSketch(fm)}</div>
+      // À la meuleuse, sans gabarit : une seule cote, la profondeur du creux.
+      html += `<div class="fm-quick">
+          <p class="fm-quick-title">À la meuleuse <b>creux ${mm(fm.depthMaxMm)} mm</b></p>
+          <ol>
+            <li>Trait de coupe tout autour du tube${both ? ', à chaque bout' : ''} : ${fmtNumber(f.cutLengthMm)}${both ? ' de pointe à pointe' : ', cote à la pointe'}.</li>
+            <li>Pointes au trait, devant et derrière.</li>
+            <li>Creux de <b>${mm(fm.depthMaxMm)} mm</b> sous le trait, ${esc(f.valleys)} (l'arrondi du creux suit le tube d'appui, Ø${fmtNumber(f.mainDiameterMm)}).</li>
+            <li>Meule en arrondi, de chaque pointe jusqu'au fond du creux, et présente sur le tube.</li>
+          </ol>
+        </div>
+        <div class="sketch-wrap">${fishmouthSketch(fm)}</div>
+        <p class="fm-sub">Tracé précis, au mètre ou avec une bande de papier :</p>
         <ol class="fm-steps">
           <li>Trace le trait de coupe tout autour du tube${both ? ', à chaque bout' : ''} : longueur ${fmtNumber(f.cutLengthMm)}${both ? ' de pointe à pointe' : ', cote à la pointe'}.</li>
           <li>Partage le tour en ${fm.divisions} : un repère tous les <strong>${fmtNumber(Math.round(fm.stepMm * 10) / 10)} mm</strong> au mètre ruban, ou une bande de papier de ${mm(fm.circumferenceMm)} mm pliée en ${fm.divisions}.</li>

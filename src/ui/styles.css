@@ -151,10 +151,17 @@ button:focus-visible { outline: 3px solid var(--check); outline-offset: 2px; }
 .sk-fm-text { fill: #fff; font-family: system-ui, sans-serif; font-weight: 800; pointer-events: none; }
 .sk-fm-leader { stroke: var(--check); }
 .sk-fm-label { fill: var(--check); font-family: system-ui, sans-serif; font-weight: 700; }
+.sk-fm-key { fill: var(--check); font-family: system-ui, sans-serif; font-weight: 800; }
 .sk-cut { stroke: var(--check); }
 .sk-waste { fill: var(--check-soft); }
 .sk-tube { fill: var(--sheet); }
 .sk-station { stroke: #7d8890; }
+.sk-key { stroke: var(--action); }
+.sk-key-fill { fill: var(--action); }
+.sk-key-text { fill: var(--action); font-family: system-ui, sans-serif; font-weight: 800; }
+.sk-key-soft { stroke: var(--action); opacity: .45; }
+.sk-key-soft-fill { fill: var(--action); opacity: .45; }
+.sk-key-soft-text { fill: var(--action); opacity: .6; font-family: system-ui, sans-serif; font-weight: 600; }
 
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .9rem; color: var(--ink); }
 .legend span::before { content: ""; display: inline-block; width: 16px; height: 16px; margin-right: 6px; border-radius: 3px; border: 1px solid var(--ink); background: var(--c); vertical-align: -3px; }
@@ -265,6 +272,13 @@ label.mini > span { font-size: .85rem; font-weight: 700; color: var(--muted); }
 .fm-row { border-top: 1px solid var(--line); padding: 10px 0; }
 .fm-row > p { margin: 0 0 8px; }
 .fm-steps { padding-left: 1.3em; line-height: 1.45; }
+.fm-key { color: var(--action); white-space: nowrap; }
+.fm-quick { border: 3px solid var(--action); border-radius: 12px; padding: 10px 12px; margin: 8px 0; background: var(--action-soft); }
+.fm-quick-title { font-size: 1.15rem; font-weight: 700; }
+.fm-quick-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.fm-quick-title b { font-size: 1.5rem; color: var(--action); white-space: nowrap; }
+.fm-quick ol { padding-left: 1.3em; margin: 6px 0 0; line-height: 1.45; }
+.fm-sub { font-weight: 700; margin-top: 4px; }
 .fm-steps li { margin: 6px 0; }
 .fm-table td, .fm-table th { text-align: right; }
 .fm-table td:first-child, .fm-table th:first-child { text-align: left; }
