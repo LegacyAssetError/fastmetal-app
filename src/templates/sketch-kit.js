@@ -13,6 +13,7 @@ export function canvas({ x0, x1, y0, y1, fs }) {
   const out = [];
   const c = {
     flat: new Map(), // petites cotes écrites à plat, par abscisse de chaîne
+    flatRight: -Infinity, // bord droit le plus loin atteint par ces petites cotes
     outside: false, // vrai : les cotes trop courtes s'écrivent à côté au lieu de disparaître
     fs,
     sw,
@@ -75,6 +76,7 @@ export function canvas({ x0, x1, y0, y1, fs }) {
         if (prev !== undefined && ty - prev < s * 1.05) ty = prev + s * 1.05;
         c.flat.set(r1(x), ty);
         c.text(x + size * 0.45, ty, label, { cls: textCls, size: s, anchor: 'start' });
+        c.flatRight = Math.max(c.flatRight, x + size * 0.45 + c.width(label, s));
       }
       return true;
     },

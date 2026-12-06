@@ -71,17 +71,19 @@ function frameChains(c, g, ox, oy, W, H, xc, yc, extraLevels = []) {
   const w = g.faceMm;
   const levels = [...new Set([oy, oy + w, ...g.frame.railYsMm.flatMap((y) => [oy + y, oy + y + w]), oy + H - w, oy + H, ...extraLevels])]
     .sort((a, b) => a - b);
-  // Les épaisseurs de profil (w) ne sont écrites que si elles tiennent le long du trait :
-  // écrites à côté, elles se chevauchent avec les petits jeux.
-  const small = (v) => Math.abs(v - w) < 0.5 && c.width(fmt1(v), c.fs * 0.75) > v;
+  // Les épaisseurs de profil (w) trop courtes pour être écrites ne sont pas cotées :
+  // la chaîne donne les ouvertures, le profil est dans la liste sous le croquis.
+  const small = (v) => Math.abs(v - w) < 0.5 && c.width(fmt1(v), c.fs * 0.85) > v;
   for (let i = 0; i < levels.length - 1; i++) {
     const v = levels[i + 1] - levels[i];
-    c.vdim(levels[i], levels[i + 1], xc, small(v) ? null : fmt1(v), { size: c.fs * 0.75, ext: ox + W + c.fs * 0.15 });
+    if (small(v)) continue;
+    c.vdim(levels[i], levels[i + 1], xc, fmt1(v), { size: c.fs * 0.85, ext: ox + W + c.fs * 0.15 });
   }
   const xs = [...new Set([ox, ox + w, ...g.frame.stileXsMm.flatMap((x) => [ox + x, ox + x + w]), ox + W - w, ox + W])].sort((a, b) => a - b);
   for (let i = 0; i < xs.length - 1; i++) {
     const v = xs[i + 1] - xs[i];
-    c.hdim(xs[i], xs[i + 1], yc, small(v) ? null : fmt1(v), { size: c.fs * 0.75, ext: oy - c.fs * 0.15 });
+    if (small(v)) continue;
+    c.hdim(xs[i], xs[i + 1], yc, fmt1(v), { size: c.fs * 0.85, ext: oy - c.fs * 0.15 });
   }
 }
 
@@ -146,6 +148,7 @@ function frameBubbles(c, result, g, W, H, prefix = '', colX = null, rowY = null)
       c.text(x + gap, rowY - fs * 0.25, it.text, { cls: 'sk-dim-text', anchor: 'start', size: fs * 0.85 });
       next = x + gap + c.width(it.text, fs * 0.85) + fs * 0.5;
     }
+    c.rowRight = next;
     return;
   }
   if (colX === null) {
@@ -220,7 +223,16 @@ function tracing(c, g, yt, xt) {
  * Vantail, ouvrant ou cadre seul à grande échelle : tout ce qu'il faut pour le fabriquer.
  * lf : { widthMm, heightMm, frame, bars, sheet, faceMm }
  */
-function leafDetail(result, lf, { prefix = '', label }) {
+function leafDetail(result, lf, opts) {
+  // Premier tracé pour mesurer les petites cotes écrites à plat dans la chaîne,
+  // second tracé avec « H = » juste après elles.
+  const probe = leafDetailDraw(result, lf, opts, 0);
+  const W = lf.widthMm;
+  const need = Math.max(probe.flatRight, probe.rowRight) + probe.fs * 0.9 - (W + probe.fs * 3.9);
+  return need > 0 ? leafDetailDraw(result, lf, opts, need).svg : probe.svg;
+}
+
+function leafDetailDraw(result, lf, { prefix = '', label }, dx) {
   const W = lf.widthMm;
   const H = lf.heightMm;
   const fs = fitFs({ w: Math.max(W, 500), h: Math.max(H, 500), mx: 6.5, my: 6.5 });
@@ -231,16 +243,16 @@ function leafDetail(result, lf, { prefix = '', label }) {
   const narrow = W < fs * 7.5;
   // Cadre très plat (traverse de 4 m sur 300) : bulles en ligne au-dessus.
   const flat = !narrow && H < fs * 7;
-  const rowY = flat ? H + fs * 1.6 : null;
+  const rowY = flat ? H + fs * 2.8 : null; // au-dessus des petites cotes empilées de la chaîne
   const colX = narrow ? (hBars ? -fs * 5.2 : -fs * 1.8) : null;
   const left = narrow ? -colX + fs * 2.1 : hBars ? fs * 4.2 : fs * 1.2;
   const notes = b ? (lf.frame.openings.length > 1 ? 3 : 2) : 0;
   const bottom = (vBars ? fs * 6.6 : b ? fs * 3.6 : fs * 3.2) + notes * fs * 0.9 + (narrow ? fs * 1.2 : 0);
-  const c = canvas({ x0: -left, x1: W + fs * 4.6 + (flat ? fs * 9 : 0), y0: -bottom, y1: H + fs * (flat ? 2.8 : 1.2), fs });
+  const c = canvas({ x0: -left, x1: W + fs * 5 + dx + (flat ? fs * 9 : 0), y0: -bottom, y1: H + fs * (flat ? 4 : 1.2), fs });
   c.outside = true;
   drawFrame(c, lf, 0, 0, W, H);
   frameChains(c, lf, 0, 0, W, H, W + fs * 1.4, -fs * 1.3);
-  c.vdim(0, H, W + fs * 3.4, `H = ${fmt1(H)}`, { size: fs * 0.85, force: true });
+  c.vdim(0, H, W + fs * 3.9 + dx, `H = ${fmt1(H)}`, { size: fs * 0.85, force: true });
   c.hdim(0, W, -fs * 2.6, `L = ${fmt1(W)}`, { size: fs * 0.85, force: true });
   frameBubbles(c, result, lf, W, H, prefix, colX, rowY);
   if (b) {
@@ -251,7 +263,7 @@ function leafDetail(result, lf, { prefix = '', label }) {
     const size = Math.min(fs * 0.72, ...lines.map((t) => room / (t.length * 0.56)));
     lines.forEach((t, i) => c.text(-left + fs * 0.2, y - i * fs * 0.9, t, { cls: 'sk-gap', anchor: 'start', size }));
   }
-  return c.svg(label);
+  return { svg: c.svg(label), flatRight: c.flatRight, rowRight: c.rowRight ?? -Infinity, fs };
 }
 
 /** Vue d'ensemble d'un portillon ou d'un portail à deux vantaux, entre ses poteaux. */
@@ -265,7 +277,7 @@ function gateOverview(result) {
   const L = g.leafWidthMm;
   const double = g.leaves === 2;
   const fs = fitFs({ w: Math.max(O + 2 * pw, 700), h: top, mx: 8.1, my: 4.6 });
-  const c = canvas({ x0: -pw - fs * 3.3, x1: O + pw + fs * 4.8, y0: -fs * 3.2, y1: top + fs * 1.4, fs });
+  const c = canvas({ x0: -pw - fs * 3.3, x1: O + pw + fs * 5.6, y0: -fs * 3.2, y1: top + fs * 1.4, fs });
   c.outside = true;
   c.floor(-pw - fs * 1.5, O + pw + fs * 1);
   if (g.posts) {
@@ -287,21 +299,23 @@ function gateOverview(result) {
 
   // Hauteurs : garde au sol, vantail, dessus.
   const xc = O + pw + fs * 1.4;
-  c.vdim(0, gg, xc, fmt1(gg), { size: fs * 0.75, ext: O + pw + fs * 0.15 });
-  c.vdim(gg, top, xc, fmt1(H), { size: fs * 0.75, ext: O + pw + fs * 0.15 });
-  c.vdim(0, top, O + pw + fs * 3.4, `hors tout ${fmt1(top)}`, { cls: 'sk-dim-aux', size: fs * 0.8, force: true });
+  c.vdim(0, gg, xc, fmt1(gg), { size: fs * 0.85, ext: O + pw + fs * 0.15 });
+  c.vdim(gg, top, xc, fmt1(H), { size: fs * 0.85, ext: O + pw + fs * 0.15 });
+  c.vdim(0, top, O + pw + fs * 4.2, `hors tout ${fmt1(top)}`, { cls: 'sk-dim-aux', size: fs * 0.8, force: true });
   // Largeurs : passage, puis jeux et vantaux.
   c.hdim(0, O, -fs * 1.4, `passage ${fmt1(O)}`, { size: fs * 0.85, force: true });
   const yj = -fs * 2.6;
-  c.hdim(0, ox, yj, fmt1(g.hingeGapMm), { cls: 'sk-dim-aux', size: fs * 0.7 });
+  // Vantail étroit : la largeur seule, sans le mot, pour ne pas toucher les jeux.
+  const leafText = c.width(`vantail ${fmt1(L)}`, fs * 0.8) < L - fs * 1.5 ? `vantail ${fmt1(L)}` : fmt1(L);
+  c.hdim(0, ox, yj, fmt1(g.hingeGapMm), { cls: 'sk-dim-aux', size: fs * 0.8 });
   if (double) {
-    c.hdim(ox + L, ox2, yj, fmt1(g.centerGapMm), { cls: 'sk-dim-aux', size: fs * 0.7 });
-    c.hdim(ox2 + L, O, yj, fmt1(g.hingeGapMm), { cls: 'sk-dim-aux', size: fs * 0.7 });
-    c.text(ox + L / 2, yj + fs * 0.2, `vantail ${fmt1(L)}`, { cls: 'sk-aux-text', size: fs * 0.7 });
-    c.text(ox2 + L / 2, yj + fs * 0.2, `vantail ${fmt1(L)}`, { cls: 'sk-aux-text', size: fs * 0.7 });
+    c.hdim(ox + L, ox2, yj, fmt1(g.centerGapMm), { cls: 'sk-dim-aux', size: fs * 0.8 });
+    c.hdim(ox2 + L, O, yj, fmt1(g.hingeGapMm), { cls: 'sk-dim-aux', size: fs * 0.8 });
+    c.text(ox + L / 2, yj + fs * 0.2, leafText, { cls: 'sk-aux-text', size: fs * 0.8 });
+    c.text(ox2 + L / 2, yj + fs * 0.2, leafText, { cls: 'sk-aux-text', size: fs * 0.8 });
   } else {
-    c.hdim(ox + L, O, yj, fmt1(g.latchGapMm), { cls: 'sk-dim-aux', size: fs * 0.7 });
-    c.text(O / 2, yj + fs * 0.2, `vantail ${fmt1(L)}`, { cls: 'sk-aux-text', size: fs * 0.7 });
+    c.hdim(ox + L, O, yj, fmt1(g.latchGapMm), { cls: 'sk-dim-aux', size: fs * 0.8 });
+    c.text(O / 2, yj + fs * 0.2, leafText, { cls: 'sk-aux-text', size: fs * 0.8 });
   }
   if (g.posts) {
     const p1 = findPart(result, 'P1');
@@ -365,11 +379,11 @@ function doorOverview(result) {
   // Hauteurs : jeu bas, ouvrant, jusqu'au dormant, jeu de pose ; puis la baie.
   const xc = BW + fs * 2;
   const levels = [0, oy, oy + LH, dH, BH];
-  for (let i = 0; i < levels.length - 1; i++) c.vdim(levels[i], levels[i + 1], xc, fmt1(levels[i + 1] - levels[i]), { size: fs * 0.75, ext: BW + fs * 1.35 });
+  for (let i = 0; i < levels.length - 1; i++) c.vdim(levels[i], levels[i + 1], xc, fmt1(levels[i + 1] - levels[i]), { size: fs * 0.85, ext: BW + fs * 1.35 });
   c.vdim(0, BH, BW + fs * 4.1, `baie ${fmt1(BH)}`, { size: fs * 0.8, force: true });
   // Largeurs : ouvrants, dormant, baie, jeu de pose.
-  c.hdim(ox, ox + m.widthMm, -fs * 1.4, fmt1(m.widthMm), { cls: 'sk-dim-aux', size: fs * 0.75, force: true });
-  if (double) c.hdim(s2.x, s2.x + s2.widthMm, -fs * 1.4, fmt1(s2.widthMm), { cls: 'sk-dim-aux', size: fs * 0.75, force: true });
+  c.hdim(ox, ox + m.widthMm, -fs * 1.4, fmt1(m.widthMm), { cls: 'sk-dim-aux', size: fs * 0.85, force: true });
+  if (double) c.hdim(s2.x, s2.x + s2.widthMm, -fs * 1.4, fmt1(s2.widthMm), { cls: 'sk-dim-aux', size: fs * 0.85, force: true });
   c.hdim(lay, lay + dW, -fs * 2.8, `dormant ${fmt1(dW)}`, { cls: 'sk-dim-aux', size: fs * 0.8, force: true });
   c.hdim(0, BW, -fs * 4.2, `baie ${fmt1(BW)}`, { size: fs * 0.8, force: true });
   c.hdim(0, lay, -fs * 5.3, `jeu de pose ${fmt1(lay)}`, { cls: 'sk-dim-aux', size: fs * 0.7 });

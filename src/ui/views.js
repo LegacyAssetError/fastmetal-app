@@ -153,6 +153,16 @@ const LEGEND = {
   door: [['--steel', 'dormant, ouvrant'], ['--fill', 'barreaux, battement'], ['--sheet', 'tôle'], ['--hw', 'quincaillerie (achetée)'], ['--wall', 'maçonnerie'], ['--action', 'cote de coupe']],
   frame: [['--steel', 'cadre'], ['--fill', 'barreaux, lisses'], ['--sheet', 'tôle'], ['--action', 'cote de coupe']],
 };
+// Profils du croquis : quel repère est fait dans quel profil, sans descendre à la liste.
+function profilesLine(r, library) {
+  const label = (id) => library.profiles.find((p) => p.id === id)?.label.fr ?? id;
+  const byProfile = new Map();
+  for (const p of r.parts) byProfile.set(p.profileId, [...(byProfile.get(p.profileId) ?? []), p.mark]);
+  const rows = [...byProfile].map(([id, marks]) => `<li><span class="marks">${marks.join(' ')}</span> ${esc(label(id))}</li>`);
+  const sheets = [...new Set(r.sheets.map((s) => s.thicknessMm))].map((t) => `<li><span class="marks">${r.sheets.filter((s) => s.thicknessMm === t).map((s) => s.mark).join(' ')}</span> Tôle ép. ${fmtNumber(t)}</li>`);
+  return `<ul class="prof-list">${rows.join('')}${sheets.join('')}</ul>`;
+}
+
 const legend = (type) => `<div class="legend">${LEGEND[type].map(([c, t]) => `<span style="--c:var(${c})">${t}</span>`).join('')}</div>`;
 
 export function renderCroquis({ state, project, item, library }) {
@@ -175,7 +185,7 @@ export function renderCroquis({ state, project, item, library }) {
   } else {
     html += menuiserieViews(r).map((v) => `<section>${v.title ? `<h3>${v.title}</h3>` : ''}<div class="sketch-wrap">${v.svg}</div></section>`).join('');
   }
-  if (r.type !== 'parts') html += `${legend(r.type)}<p class="hint">Cotes en mm. Les bulles renvoient à la liste de pièces${multi ? ` (repères précédés de ${pi.letter}- dans le débit)` : ''}. Tourne le téléphone pour agrandir.</p>`;
+  if (r.type !== 'parts') html += `${profilesLine(r, library)}${legend(r.type)}<p class="hint">Cotes en mm. Les bulles renvoient à la liste de pièces${multi ? ` (repères précédés de ${pi.letter}- dans le débit)` : ''}. Tourne le téléphone pour agrandir.</p>`;
   html += fishmouthSection(r, item, state);
   html += `<section><h3>Contrôles</h3>${checksList(r.checks)}</section>`;
   html += `<section><h3>Pièces${r.params.quantity > 1 ? ` (${r.params.quantity} ouvrages)` : ''}</h3>${partsTable(project, pi, library)}</section>`;
