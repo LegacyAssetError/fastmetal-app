@@ -134,6 +134,16 @@ button:focus-visible { outline: 3px solid var(--check); outline-offset: 2px; }
 .sk-mark { fill: var(--action); font-family: system-ui, sans-serif; font-weight: 800; }
 .sk-leader { stroke: var(--action); }
 .sk-break { stroke: var(--muted); stroke-dasharray: 6 4; }
+.sk-fm { cursor: pointer; }
+.sk-fm-hit { fill: transparent; }
+.sk-fm-dot { fill: var(--check); stroke: #fff; }
+.sk-fm-text { fill: #fff; font-family: system-ui, sans-serif; font-weight: 800; pointer-events: none; }
+.sk-fm-leader { stroke: var(--check); }
+.sk-fm-label { fill: var(--check); font-family: system-ui, sans-serif; font-weight: 700; }
+.sk-cut { stroke: var(--check); }
+.sk-waste { fill: var(--check-soft); }
+.sk-tube { fill: var(--sheet); }
+.sk-station { stroke: var(--line); }
 
 .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .8rem; color: var(--muted); }
 .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 2px; background: var(--c); vertical-align: -1px; }
@@ -227,3 +237,12 @@ tr.sum td { font-weight: 800; border-top: 2px solid var(--ink, #000); }
 .free-grid { display: grid; grid-template-columns: 1fr auto 5em; gap: 6px; align-items: center; }
 .free-grid.three { grid-template-columns: 1fr auto 1fr auto 4em; }
 .free-row .del { min-width: 48px; min-height: 48px; border: 0; background: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; }
+
+/* Gueules de loup */
+.fm-row { border-top: 1px solid var(--line); padding: 10px 0; }
+.fm-row > p { margin: 0 0 8px; }
+.fm-steps { padding-left: 1.3em; line-height: 1.45; }
+.fm-steps li { margin: 6px 0; }
+.fm-table td, .fm-table th { text-align: right; }
+.fm-table td:first-child, .fm-table th:first-child { text-align: left; }
+.fm-table tr.fm-tip td, .fm-table tr.fm-valley td { background: var(--soft); }

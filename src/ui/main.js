@@ -217,7 +217,8 @@ function duplicate(id) {
 }
 
 function onClick(e) {
-  const b = e.target.closest('button');
+  // Boutons, et pastilles « gueule de loup » dessinées dans les croquis (SVG).
+  const b = e.target.closest('button, [data-act="fishmouth"]');
   if (!b || b.disabled) return;
   const item = selected();
   if (b.dataset.step && item) {
@@ -269,6 +270,20 @@ function onClick(e) {
     case 'open': state.sel = id; saveState(); return goto('ouvrage');
     case 'sketch': state.sel = id; saveState(); return goto('croquis');
     case 'select': state.sel = id; break;
+    case 'fishmouth': {
+      // Ouvre (ou ferme) le développé sous le croquis, et l'amène à l'écran.
+      const key = `${item?.id}:${val}`;
+      state.fm = state.fm === key ? null : key;
+      saveState();
+      render();
+      const el = state.fm && document.getElementById(`fm-${val}`);
+      if (el) {
+        // Sous le bandeau fixe du haut, pas derrière.
+        const head = document.querySelector('header')?.offsetHeight ?? 0;
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - head - 8, behavior: 'smooth' });
+      }
+      return;
+    }
     case 'dup': duplicate(id); break;
     case 'del':
       if (confirm !== `del:${id}`) { confirm = `del:${id}`; break; }

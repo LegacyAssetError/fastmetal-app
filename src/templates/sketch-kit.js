@@ -78,6 +78,18 @@ export function canvas({ x0, x1, y0, y1, fs }) {
       out.push(`<circle class="sk-bubble" cx="${X(x)}" cy="${Y(y)}" r="${r1(u * (big ? 0.95 : 0.8))}" stroke-width="${r1(sw * k)}"/>`);
       c.text(x, y - u * 0.27, mark, { cls: 'sk-mark', size: u * (big ? 0.68 : 0.8) });
     },
+    // Pastille « gueule de loup » : rond plein à toucher, qui ouvre le développé
+    // (data-act lu par l'écran). Trait vers l'assemblage, mention écrite à côté.
+    pastille(x, y, key, toX, toY, { label = 'gueule de loup', anchor = 'start' } = {}) {
+      const r = fs * 1.05;
+      c.line(x, y, toX, toY, 'sk-fm-leader', sw * 1.2);
+      out.push(`<g class="sk-fm" data-act="fishmouth" data-val="${key}" role="button" tabindex="0" aria-label="Développé de la gueule de loup ${key}">`
+        + `<circle cx="${X(x)}" cy="${Y(y)}" r="${r1(r * 1.9)}" class="sk-fm-hit"/>`
+        + `<circle cx="${X(x)}" cy="${Y(y)}" r="${r1(r)}" class="sk-fm-dot" stroke-width="${r1(sw)}"/>`
+        + `<text x="${X(x)}" y="${Y(y - fs * 0.33)}" font-size="${r1(fs * 0.85)}" text-anchor="middle" class="sk-fm-text">GL</text></g>`);
+      const dx = anchor === 'start' ? r + fs * 0.3 : -(r + fs * 0.3);
+      c.text(x + dx, y - fs * 0.25, label, { cls: 'sk-fm-label', anchor, size: fs * 0.72 });
+    },
     floor(xa, xb) {
       out.push(`<line class="sk-floor" x1="${X(xa)}" y1="${Y(0)}" x2="${X(xb)}" y2="${Y(0)}" stroke-width="${r1(sw)}" stroke-dasharray="${r1(fs / 2)} ${r1(fs / 4)}"/>`);
     },

@@ -4,6 +4,8 @@
 import { fmtNumber, fmtMm, fmtKg, fmtPct, esc, cutsLine } from '../core/format.js';
 import { guardrailOverview, guardrailSpanDetail } from '../templates/guardrail-sketch.js';
 import { menuiserieViews } from '../templates/menuiserie-sketch.js';
+import { fishmouthSketch } from '../templates/fishmouth-sketch.js';
+import { fishmouth, quarterDepths, halfMm } from '../core/fishmouth.js';
 import { FORMS } from './forms.js';
 import { thumb } from './thumbs.js';
 import { APP_VERSION } from './version.js';
@@ -174,10 +176,47 @@ export function renderCroquis({ state, project, item, library }) {
     html += menuiserieViews(r).map((v) => `<section>${v.title ? `<h3>${v.title}</h3>` : ''}<div class="sketch-wrap">${v.svg}</div></section>`).join('');
   }
   if (r.type !== 'parts') html += `${legend(r.type)}<p class="hint">Cotes en mm. Les bulles renvoient à la liste de pièces${multi ? ` (repères précédés de ${pi.letter}- dans le débit)` : ''}. Tourne le téléphone pour agrandir.</p>`;
+  html += fishmouthSection(r, item, state);
   html += `<section><h3>Contrôles</h3>${checksList(r.checks)}</section>`;
   html += `<section><h3>Pièces${r.params.quantity > 1 ? ` (${r.params.quantity} ouvrages)` : ''}</h3>${partsTable(project, pi, library)}</section>`;
   html += `<div class="two-btns">${btn('goto', 'Modifier', { cls: 'btn primary', extra: ' data-val="ouvrage"' })}${btn('goto', 'Débit du chantier', { extra: ' data-val="debit"' })}</div>`;
   return html;
+}
+
+// Gueules de loup : une ligne par pièce concernée, le développé s'ouvre dessous
+// (bouton, ou pastille GL du croquis).
+const mm = (x) => fmtNumber(halfMm(x));
+
+function fishmouthSection(r, item, state) {
+  const list = r.fishmouths ?? [];
+  if (!list.length) return '';
+  const rows = list.map((f) => {
+    const part = r.parts.find((p) => p.mark === f.mark);
+    const open = state.fm === `${item.id}:${f.mark}`;
+    const count = (part?.qty ?? 0) * f.endsPerPiece;
+    let html = `<div class="fm-row" id="fm-${f.mark}">
+      <p><strong>${f.mark}</strong> ${esc(part?.label ?? '')}<br><span class="hint">Tube Ø${fmtNumber(f.branchDiameterMm)} sur Ø${fmtNumber(f.mainDiameterMm)} · ${count} à tracer</span></p>
+      ${btn('fishmouth', open ? 'Fermer le développé' : 'Voir le développé', { cls: open ? 'btn' : 'btn primary', extra: ` data-val="${f.mark}"` })}`;
+    if (open) {
+      const fm = fishmouth({ branchDiameterMm: f.branchDiameterMm, mainDiameterMm: f.mainDiameterMm });
+      const q = quarterDepths(fm).map(mm).join(' · ');
+      const both = f.endsPerPiece === 2;
+      html += `<div class="sketch-wrap">${fishmouthSketch(fm)}</div>
+        <ol class="fm-steps">
+          <li>Trace le trait de coupe tout autour du tube${both ? ', à chaque bout' : ''} : longueur ${fmtNumber(f.cutLengthMm)}${both ? ' de pointe à pointe' : ', cote à la pointe'}.</li>
+          <li>Partage le tour en ${fm.divisions} : un repère tous les <strong>${fmtNumber(Math.round(fm.stepMm * 10) / 10)} mm</strong> au mètre ruban, ou une bande de papier de ${mm(fm.circumferenceMm)} mm pliée en ${fm.divisions}.</li>
+          <li>Repères 0 et ${fm.divisions / 2} : les pointes, devant et derrière. Repères ${fm.divisions / 4} et ${(3 * fm.divisions) / 4} : les creux, ${esc(f.valleys)}.</li>
+          <li>À chaque repère, reporte la profondeur sous le trait, côté pièce. Du repère 0 au ${fm.divisions / 4} : <strong>${q}</strong> ; puis la même chose à l'envers jusqu'au ${fm.divisions / 2}, et pareil sur l'autre moitié.</li>
+          <li>Relie les points avec un réglet souple, puis coupe en suivant le tube d'appui.</li>
+        </ol>
+        <div class="table-wrap"><table class="fm-table"><thead><tr><th>Repère</th><th>Sur le tour</th><th>Profondeur</th></tr></thead><tbody>
+        ${fm.points.slice(0, fm.divisions).map((p) => `<tr${p.kind ? ` class="fm-${p.kind}"` : ''}><td>${p.n}${p.kind ? ` <span class="hint">${p.kind === 'tip' ? 'pointe' : 'creux'}</span>` : ''}</td><td>${mm(p.positionMm)}</td><td><strong>${mm(p.depthMm)}</strong></td></tr>`).join('')}
+        </tbody></table></div>
+        <p class="hint">Tracé sur l'extérieur du tube, axes à 90°, cotes en mm arrondies au demi-millimètre. Profondeur maxi ${mm(fm.depthMaxMm)}.</p>`;
+    }
+    return `${html}</div>`;
+  }).join('');
+  return `<section><h3>Gueules de loup</h3><p class="hint">Touche une pastille GL du croquis, ou un bouton ci-dessous, pour le développé à tracer au mètre.</p>${rows}</section>`;
 }
 
 // ---------------------------------------------------------------------------

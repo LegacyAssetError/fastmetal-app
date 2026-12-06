@@ -278,6 +278,7 @@ function computeBalusters(p, library) {
   return {
     parts,
     bought: [],
+    fishmouths: [],
     geometry: {
       fill: 'balusters',
       lengthMm: L,
@@ -401,9 +402,20 @@ function computeRails(p, library) {
   railJointCheck(checks, handrail);
   plateCheck(checks, p.plateLengthMm, D, L);
 
+  // Gueules de loup à tracer : tube rond qui bute sur un tube rond (src/core/fishmouth.js).
+  // Pointes devant et derrière (hors du plan du garde-corps), creux dans le plan.
+  const fishmouths = [];
+  if (!elbow || layout.posts > 2) {
+    fishmouths.push({ mark: 'P1', where: 'en tête', on: 'main courante', branchDiameterMm: D, mainDiameterMm: D, endsPerPiece: 1, cutLengthMm: Lp, valleys: 'côté travées' });
+  }
+  if (sub && sub.family === 'round_tube') {
+    fishmouths.push({ mark: 'SL1', where: 'aux 2 bouts', on: 'poteau', branchDiameterMm: d, mainDiameterMm: D, endsPerPiece: 2, cutLengthMm: subLength, valleys: 'dessus et dessous' });
+  }
+
   return {
     parts,
     bought,
+    fishmouths,
     geometry: {
       fill: 'rails',
       lengthMm: L,

@@ -168,7 +168,9 @@ function railsDetail(guardrail) {
   const last = g.postAxesMm.length === 2;
   const cutAt = last ? g.lengthMm : ax1 + P / 2 + P * 2.5; // vue coupée un peu après le 2e poteau
   const fs = Math.max(cutAt, 900) / 17;
-  const c = canvas({ x0: -fs * 3.4, x1: cutAt + fs * 6.2, y0: -fs * 3.6, y1: H + fs * 2.6, fs });
+  // Une cote d'axe par sous-lisse, côte à côte : la place à droite grandit avec leur nombre.
+  const nAxes = Math.max(1, g.subRails?.axesMm.length ?? 0);
+  const c = canvas({ x0: -fs * 3.4, x1: cutAt + fs * (6.2 + 1.5 * (nAxes - 1)), y0: -fs * 3.6, y1: H + fs * 2.6, fs });
 
   c.floor(-fs * 2, cutAt + fs * 0.5);
   drawPosts(c, g, ax1);
@@ -193,8 +195,8 @@ function railsDetail(guardrail) {
     c.vdim(levels[i], levels[i + 1], xc, fmt1(levels[i + 1] - levels[i]), { size: fs * 0.75 });
   }
   const xa = xc + fs * 2;
-  for (const a of sub?.axesMm ?? []) c.vdim(0, a, xa, `axe ${fmt1(a)}`, { cls: 'sk-dim-soft', size: fs * 0.75 });
-  c.vdim(0, H, xa + fs * 2, `H = ${fmtNumber(H)}`, { size: fs * 0.85, force: true });
+  (sub?.axesMm ?? []).forEach((a, i) => c.vdim(0, a, xa + i * fs * 1.5, `axe ${fmt1(a)}`, { cls: 'sk-dim-soft', size: fs * 0.75 }));
+  c.vdim(0, H, xa + fs * (2 + 1.5 * (nAxes - 1)), `H = ${fmtNumber(H)}`, { size: fs * 0.85, force: true });
 
   // Poteau d'extrémité (longueur de coupe) et platine, à gauche.
   const endPost = partOf(guardrail, g.corner === 'elbow' && g.posts > 2 ? 'P2' : 'P1');
@@ -210,8 +212,12 @@ function railsDetail(guardrail) {
   for (const a of sub?.axesMm ?? []) edges.push(a - sub.diameterMm / 2, a + sub.diameterMm / 2);
   edges.push(top);
   const xm = (nu0 + nu1) / 2;
+  // Sous la première sous-lisse en tube, la mention « gueule de loup » occupe la droite :
+  // le vide du bas passe à gauche.
+  const slMouth = (guardrail.fishmouths ?? []).some((f) => f.mark === 'SL1');
   for (let i = 0; i < edges.length; i += 2) {
-    c.text(xm + fs * 1.6, (edges[i] + edges[i + 1]) / 2 - fs * 0.25, `vide ${fmt1(edges[i + 1] - edges[i])}`, { cls: 'sk-gap', size: fs * 0.7 });
+    const x = slMouth && i === 0 ? xm - fs * 3 : xm + fs * 1.6;
+    c.text(x, (edges[i] + edges[i + 1]) / 2 - fs * 0.25, `vide ${fmt1(edges[i + 1] - edges[i])}`, { cls: 'sk-gap', size: fs * 0.7 });
   }
 
   // Bulles de repère, avec la longueur de coupe à côté quand elle n'est pas déjà cotée.
@@ -219,8 +225,11 @@ function railsDetail(guardrail) {
   c.bubble(P + fs * 1.3, yMid, endPost.mark, P, yMid);
   const p1 = partOf(guardrail, 'P1');
   if (!last && p1 !== endPost) {
-    c.bubble(nu1 - fs * 1.3, H * 0.3, 'P1', nu1, H * 0.3);
-    c.text(nu1 - fs * 1.3, H * 0.3 - fs * 1.7, fmtNumber(p1.lengthMm), { cls: 'sk-dim-text', size: fs * 0.7 });
+    // Bulle P1 et sa longueur : loin de la pastille « gueule de loup » de la sous-lisse.
+    const slPastille = sub && (guardrail.fishmouths ?? []).some((f) => f.mark === 'SL1') ? sub.axesMm[0] - fs * 1.7 : null;
+    const yP = [0.3, 0.15, 0.55, 0.7].map((k) => H * k).find((y) => slPastille === null || Math.abs(y - fs * 0.85 - slPastille) > fs * 3.2) ?? H * 0.3;
+    c.bubble(nu1 - fs * 1.3, yP, 'P1', nu1, yP);
+    c.text(nu1 - fs * 1.3, yP - fs * 1.7, fmtNumber(p1.lengthMm), { cls: 'sk-dim-text', size: fs * 0.7 });
   }
   const mc = partOf(guardrail, 'MC');
   c.bubble(xm - fs * 2.6, H + fs * 1.4, mc.mark, xm - fs * 2.6, H);
@@ -237,6 +246,14 @@ function railsDetail(guardrail) {
     c.text(xm - fs * 2, yp - fs * 0.25, `coupe ${fmtNumber(pt.lengthMm)}`, { cls: 'sk-dim-text', anchor: 'start', size: fs * 0.7 });
   }
   c.bubble(-fs * 2.3, g.plate.thicknessMm + fs * 1.2, 'PL1', P / 2 - g.plate.lengthMm / 2, g.plate.thicknessMm / 2);
+  // Gueules de loup : pastille à toucher pour ouvrir le développé.
+  for (const f of guardrail.fishmouths ?? []) {
+    if (f.mark === 'P1') c.pastille(ax1 + fs * 1.5, H + fs * 1.5, 'P1', ax1, H - P * 0.6);
+    if (f.mark === 'SL1' && sub) {
+      const a = sub.axesMm[0];
+      c.pastille(nu1 - fs * 1.4, a - fs * 1.7, 'SL1', nu1, a, { anchor: 'end' });
+    }
+  }
   if (g.corner === 'elbow') {
     const R = g.elbowRadiusMm;
     const cx = P / 2 + R;

@@ -5,6 +5,7 @@
 // Pas de prix ni de marge : l'atelier n'en a pas besoin (ECRANS.md, « Partage »).
 
 import { fmtNumber, fmtEur, cutsLine } from './format.js';
+import { fishmouth, quarterDepths, halfMm } from './fishmouth.js';
 
 const MODEL = { industrial: 'industriel', building: 'bâtiment', custom: 'composé' };
 
@@ -121,6 +122,13 @@ export function projectReport(project, { name = '', version = '' } = {}) {
       lines.push(`${s.mark} — ${s.qty} × tôle ${fmtNumber(s.widthMm)} × ${fmtNumber(s.heightMm)} × ${fmtNumber(s.thicknessMm)} mm`);
     }
     for (const b of project.bought.filter((x) => x.item === it.letter)) lines.push(`${b.mark} — ${b.qty} × ${b.label} (achat)`);
+    // Gueules de loup : de quoi tracer au mètre sans ouvrir l'appli.
+    for (const f of it.result.fishmouths ?? []) {
+      const fm = fishmouth({ branchDiameterMm: f.branchDiameterMm, mainDiameterMm: f.mainDiameterMm });
+      const mark = project.items.length > 1 ? `${it.letter}-${f.mark}` : f.mark;
+      const q = quarterDepths(fm).map((d) => fmtNumber(halfMm(d))).join(' / ');
+      lines.push(`Gueule de loup ${mark} (Ø${fmtNumber(f.branchDiameterMm)} sur Ø${fmtNumber(f.mainDiameterMm)}) : tour ${fmtNumber(halfMm(fm.circumferenceMm))} en ${fm.divisions} repères de ${fmtNumber(Math.round(fm.stepMm * 10) / 10)} ; profondeurs sous le trait, de la pointe au creux : ${q}, puis en miroir`);
+    }
   }
 
   lines.push('', 'DÉBIT (barres de 6 m, trait 3, affranchissement 5)');
