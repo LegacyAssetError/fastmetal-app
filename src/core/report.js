@@ -172,6 +172,9 @@ export function projectReport(project, { name = '', version = '' } = {}) {
 export function priceReport(project, pricing, { name = '', version = '', titles = {} } = {}) {
   const t = pricing.totals;
   const lines = [`CHIFFRAGE ${name || 'sans nom'}`];
+  // Les montants par ouvrage sont une répartition : leur somme peut différer du total de
+  // quelques centimes, et les lignes libres n'y sont pas.
+  if (pricing.items.length > 1) lines.push('Répartition indicative par ouvrage (hors lignes libres) :');
   for (const it of pricing.items) {
     const h = pricing.labor.find((x) => x.item === it.letter)?.hours ?? 0;
     const pi = project.items.find((x) => x.letter === it.letter);

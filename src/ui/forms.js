@@ -46,7 +46,7 @@ function numberField(ui, key, label, err, { unit = 'mm', step = null, placeholde
     : '';
   return `<div class="field">
     <label for="f-${key}">${label}</label>
-    <div class="row"><input id="f-${key}" data-field="${key}" type="number" inputmode="decimal" min="${min}" step="any"
+    <div class="row"><input id="f-${key}" data-field="${key}" type="number" inputmode="decimal" enterkeyhint="next" min="${min}" step="any"
       value="${v ?? ''}" placeholder="${placeholder}" aria-invalid="${hard ? 'true' : 'false'}" aria-describedby="e-${key}">
       ${unit ? `<span class="unit">${unit}</span>` : ''}${stepBtns}</div>
     <div class="error" id="e-${key}" role="alert">${esc(hard)}</div><p class="hint" id="t-${key}"${tip ? '' : ' hidden'}>${esc(tip)}</p>
@@ -147,6 +147,7 @@ const guardrail = {
     invalid_length: 'lengthMm', length_too_long: 'lengthMm', length_too_short: 'lengthMm', handrail_split: 'maxSpacingMm',
     invalid_height: 'heightMm', height_too_low: 'heightMm', baluster_too_short: 'heightMm',
     invalid_spacing: 'maxSpacingMm', invalid_quantity: 'quantity', invalid_elbow: 'elbowRadiusMm',
+    part_too_long: 'heightMm', part_too_short: 'lengthMm',
   },
   render(ui, err) {
     let html = tiles('Modèle', 'model', ui.model, [
@@ -393,7 +394,9 @@ export function setLibrary(library) {
 }
 const profileSelect = (i, current) => `<select data-row="${i}" data-k="profileId" aria-label="Profil de la pièce ${i + 1}">${profileOptions.replace(`value="${current}"`, `value="${current}" selected`)}</select>`;
 
-const rowInput = (kind, i, k, v, label, { text = false, width = '' } = {}) => `<input type="${text ? 'text' : 'number'}" ${text ? '' : 'inputmode="numeric" min="0"'} data-${kind}="${i}" data-k="${k}" value="${esc(v ?? '')}" placeholder="${label}" aria-label="${label} ${i + 1}"${width ? ` style="width:${width}"` : ''}>`;
+// Champ d'une ligne libre avec son libellé fixe au-dessus (l'exemple seul disparaît à la saisie).
+const labeled = (title, input) => `<label class="mini"><span>${title}</span>${input}</label>`;
+const rowInput = (kind, i, k, v, label, { text = false, width = '' } = {}) => `<input type="${text ? 'text' : 'number'}" ${text ? 'enterkeyhint="next"' : 'inputmode="numeric" min="0" enterkeyhint="next"'} data-${kind}="${i}" data-k="${k}" value="${esc(v ?? '')}" placeholder="${label}" aria-label="${label} ${i + 1}"${width ? ` style="width:${width}"` : ''}>`;
 
 const parts = {
   label: 'Pièces au détail',
@@ -401,7 +404,13 @@ const parts = {
   mainField: 'rows',
   mainTip: 'Ajoute une pièce : profil, longueur de coupe, nombre.',
   defaults: () => ({ rows: [{ profileId: 'flat_bar_40x5', lengthMm: null, qty: 1, label: '' }], plates: [], quantity: 1 }),
-  toParams: (ui) => ({ rows: ui.rows ?? [], plates: ui.plates ?? [], quantity: ui.quantity ?? undefined }),
+  // Lignes encore vides : ignorées (elles n'invalident pas les autres) ; chaque ligne garde
+  // son numéro d'écran (n) pour que les repères R1, R2… ne changent pas.
+  toParams: (ui) => ({
+    rows: (ui.rows ?? []).map((r, i) => ({ ...r, n: i + 1 })).filter((r) => r.lengthMm != null),
+    plates: (ui.plates ?? []).map((t, i) => ({ ...t, n: i + 1 })).filter((t) => t.widthMm != null || t.heightMm != null),
+    quantity: ui.quantity ?? undefined,
+  }),
   title: (ui) => `Pièces au détail${ui.rows?.length ? ` (${ui.rows.length + (ui.plates?.length ?? 0)})` : ''}`,
   fieldOfCode: { invalid_quantity: 'quantity' },
   missingMain: (ui) => !(ui.rows ?? []).some((r) => r.lengthMm != null) && !(ui.plates ?? []).some((t) => t.widthMm != null),
@@ -411,14 +420,14 @@ const parts = {
     let html = `<section><h2>Pièces droites</h2>${rows.map((r, i) => `<div class="card free-row">
         <div class="card-head"><b>R${i + 1}</b><button type="button" class="del" data-act="delrow" data-kind="rows" data-i="${i}" aria-label="Retirer la pièce ${i + 1}">✕</button></div>
         ${profileSelect(i, r.profileId)}
-        <div class="free-grid">${rowInput('row', i, 'lengthMm', r.lengthMm, 'longueur mm')}<span>×</span>${rowInput('row', i, 'qty', r.qty, 'nb')}</div>
+        <div class="free-grid">${labeled('Longueur mm', rowInput('row', i, 'lengthMm', r.lengthMm, 'ex. 850'))}<span>×</span>${labeled('Nombre', rowInput('row', i, 'qty', r.qty, 'nb'))}</div>
         ${rowInput('row', i, 'label', r.label, 'désignation (facultatif)', { text: true })}
       </div>`).join('')}
       <button type="button" class="btn" data-act="addrow" data-kind="rows">+ Ajouter une pièce</button></section>`;
     html += `<section><h2>Tôles</h2>${plates.map((t, i) => `<div class="card free-row">
         <div class="card-head"><b>TL${i + 1}</b><button type="button" class="del" data-act="delrow" data-kind="plates" data-i="${i}" aria-label="Retirer la tôle ${i + 1}">✕</button></div>
-        <div class="free-grid three">${rowInput('plate', i, 'widthMm', t.widthMm, 'largeur')}<span>×</span>${rowInput('plate', i, 'heightMm', t.heightMm, 'hauteur')}<span>ép.</span>${rowInput('plate', i, 'thicknessMm', t.thicknessMm, 'ép.')}</div>
-        <div class="free-grid">${rowInput('plate', i, 'qty', t.qty, 'nb')}<span>pièce(s)</span></div>
+        <div class="free-grid">${labeled('Largeur mm', rowInput('plate', i, 'widthMm', t.widthMm, 'ex. 200'))}<span>×</span>${labeled('Hauteur mm', rowInput('plate', i, 'heightMm', t.heightMm, 'ex. 200'))}</div>
+        <div class="free-grid">${labeled('Épaisseur mm', rowInput('plate', i, 'thicknessMm', t.thicknessMm, 'ex. 8'))}<span>×</span>${labeled('Nombre', rowInput('plate', i, 'qty', t.qty, 'nb'))}</div>
         ${rowInput('plate', i, 'label', t.label, 'désignation (facultatif)', { text: true })}
       </div>`).join('')}
       <button type="button" class="btn" data-act="addrow" data-kind="plates">+ Ajouter une tôle</button>

@@ -5,7 +5,7 @@
 
 import {
   TemplateError, check, requirePositive, profile, faceWidth, sheet, fmt,
-  weldedFrame, balusterLayout, groupByLength, checkPieceLengths, piece, JOINT_LABEL,
+  weldedFrame, balusterLayout, groupByLength, checkPieceLengths, piece, JOINT_LABEL, checkQuantity,
 } from './common.js';
 
 const TUBES = ['square_tube', 'rect_tube', 'precision_square_tube', 'precision_rect_tube'];
@@ -89,7 +89,7 @@ export function computeFrame(params, library) {
   const p = { ...FRAME_DEFAULTS, ...stripUndefined(params) };
   requirePositive(p.widthMm, 'widthMm', 'Largeur');
   requirePositive(p.heightMm, 'heightMm', 'Hauteur');
-  if (!(Number.isInteger(p.quantity) && p.quantity > 0)) throw new TemplateError('invalid_quantity', `Nombre invalide : « ${p.quantity} ».`, 'quantity');
+  checkQuantity(p.quantity);
   const frameProf = profile(library, p.profileId, FRAME_FAMILIES, 'Cadre', 'profileId');
   const beam = BEAMS.includes(frameProf.family);
   if (beam && !['edge', 'flat'].includes(p.orientation)) throw new TemplateError('invalid_orientation', `Sens du profil inconnu : « ${p.orientation} ».`);

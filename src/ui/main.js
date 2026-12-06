@@ -42,7 +42,17 @@ function emptyState() {
 function loadState() {
   const saved = loadDraft();
   if (!saved) return emptyState();
-  if (saved.v === 2) return { ...emptyState(), ...saved };
+  if (saved.v === 2) {
+    // Chantier mémorisé relu avec méfiance : un ouvrage de type inconnu ou abîmé est écarté.
+    const s = { ...emptyState(), ...saved };
+    s.items = (Array.isArray(s.items) ? s.items : []).filter((it) => it && FORMS[it.type] && it.ui && typeof it.ui === 'object');
+    if (!s.sources || typeof s.sources !== 'object') s.sources = {};
+    if (!Array.isArray(s.extras)) s.extras = [];
+    if (!s.items.some((it) => it.id === s.sel)) s.sel = s.items[0]?.id ?? null;
+    return s;
+  }
+  // Chantier enregistré par une version plus récente : on repart d'un chantier vide.
+  if (typeof saved.v === 'number' && saved.v > 2) return emptyState();
   const { sources = {}, ...ui } = saved;
   const s = emptyState();
   if (ui.lengthMm) {
@@ -91,7 +101,7 @@ function renderSummary() {
   el.innerHTML = `<span><b>${t.itemCount}</b> ouvrage${t.itemCount > 1 ? 's' : ''}</span>`
     + `<span><b>${t.pieceCount}</b> pièces</span>`
     + `<span><b>${fmtNumber(t.grandTotalKg, 1)}</b> kg</span>`
-    + (t.okCount && !pricing.missing.includes('basePricePerKg') ? `<span><b>${fmtEur(settings.display === 'ttc' ? pricing.totals.ttc : pricing.totals.ht)}</b> ${settings.display === 'ttc' ? 'TTC' : 'HT'}</span>` : '')
+    + (t.okCount && !pricing.missing.includes('basePricePerKg') ? `<span><b>${fmtEur(settings.display === 'ttc' ? pricing.totals.ttc : pricing.totals.ht)}</b> ${settings.display === 'ttc' ? 'TTC' : 'HT'}${pricing.missing.length ? ' <span class="warn-count">incomplet</span>' : ''}</span>` : '')
     + (t.alertCount ? `<span class="warn-count">${t.alertCount} à vérifier</span>` : '')
     + (todo ? `<span class="warn-count">${todo} à compléter</span>` : '');
 }
@@ -99,11 +109,29 @@ function renderSummary() {
 // ---------------------------------------------------------------------------
 // Rendu et navigation
 
+// Filet : une erreur de calcul imprévue affiche un message et un moyen d'en sortir,
+// jamais un écran blanc.
+function showFailure(e) {
+  console.error(e);
+  document.getElementById('summary').innerHTML = '<span class="warn-count">Calcul impossible</span>';
+  document.getElementById('screen').innerHTML = `<section><p class="miss">Le calcul de ce chantier a échoué : ${esc(e?.message ?? String(e))}</p>
+    <p class="hint">Reviens à la saisie et corrige la dernière cote, ou efface le chantier.</p>
+    <div class="two-btns"><button type="button" class="btn primary" data-act="goto" data-val="ouvrage">Revoir la saisie</button>
+    <button type="button" class="btn orange" data-act="reset">${confirm === 'reset' ? 'Confirmer : tout effacer' : 'Effacer ce chantier'}</button></div></section>`;
+}
+
 function render({ focus = false } = {}) {
-  recompute();
-  renderSummary();
   const screen = document.getElementById('screen');
-  screen.innerHTML = screenHtml();
+  try {
+    recompute();
+    renderSummary();
+    screen.innerHTML = screenHtml();
+  } catch (e) {
+    // L'écran Ouvrage reste utilisable pour corriger la cote fautive.
+    if (tab === 'ouvrage') {
+      try { screen.innerHTML = screenHtml(); } catch { showFailure(e); }
+    } else showFailure(e);
+  }
   const current = tab === 'reglages' ? 'prix' : tab;
   document.querySelectorAll('.tabbar button').forEach((b) => {
     if (b.dataset.tab === current) b.setAttribute('aria-current', 'page');
@@ -119,7 +147,7 @@ function screenHtml() {
 // Prix et réglages pendant la frappe : seuls les montants (zones data-live) sont
 // redessinés, pour ne pas perdre le champ en cours ni le bouton qu'on va toucher.
 function liveRefresh() {
-  recompute();
+  try { recompute(); } catch { render(); return; }
   renderSummary();
   const fresh = document.createElement('div');
   fresh.innerHTML = screenHtml();
@@ -141,7 +169,7 @@ function goto(next, { push = true } = {}) {
 
 // Pendant la frappe : messages sous les champs et bandeau, sans redessiner le formulaire.
 function refreshLight() {
-  recompute();
+  try { recompute(); } catch { render(); return; }
   renderSummary();
   const item = selected();
   if (!item) return;
@@ -165,6 +193,38 @@ function refreshLight() {
   if (title) title.textContent = FORMS[item.type].title(item.ui);
 }
 
+// Retour visible sur le bouton lui-même pendant deux secondes.
+function flashButton(id, text) {
+  const b = document.getElementById(id);
+  if (!b) return;
+  const old = b.textContent;
+  b.textContent = text;
+  setTimeout(() => { if (b.isConnected) b.textContent = old; }, 2000);
+}
+
+// Croquis agrandi : plein écran, tourné d'un quart de tour quand le téléphone est en portrait.
+function openZoom(svg) {
+  const layer = document.createElement('div');
+  layer.className = `zoom-layer${window.innerHeight > window.innerWidth ? ' turned' : ''}`;
+  layer.setAttribute('role', 'dialog');
+  layer.setAttribute('aria-label', 'Croquis agrandi, touche pour fermer');
+  layer.innerHTML = `<button type="button" class="btn zoom-close">Fermer</button>${svg.outerHTML}`;
+  layer.addEventListener('click', () => layer.remove());
+  document.body.appendChild(layer);
+}
+
+// Le bouton touché reste sous le doigt après un nouveau rendu (pas de saut d'écran).
+function anchorOf(b) {
+  const keys = ['act', 'id', 'val', 'key', 'delta', 'profile', 'i', 'kind', 'step'];
+  const sel = keys.filter((k) => b.dataset[k] !== undefined).map((k) => `[data-${k}="${CSS.escape(b.dataset[k])}"]`).join('');
+  return sel ? { sel: `#screen button${sel}`, top: b.getBoundingClientRect().top } : null;
+}
+function keepAnchor(anchor) {
+  if (!anchor) return;
+  const el = document.querySelector(anchor.sel);
+  if (el) window.scrollBy(0, el.getBoundingClientRect().top - anchor.top);
+}
+
 async function share(kind = 'workshop') {
   const titles = Object.fromEntries(project.items.map((pi, i) => [pi.letter, FORMS[state.items[i].type].title(state.items[i].ui)]));
   const text = kind === 'price'
@@ -175,7 +235,7 @@ async function share(kind = 'workshop') {
     const msg = document.getElementById('share-msg');
     try {
       await navigator.clipboard.writeText(text);
-      if (msg) msg.textContent = 'Chiffrage copié : colle-le dans ton devis ou tes notes.';
+      if (msg) { msg.textContent = 'Chiffrage copié : colle-le dans ton devis ou tes notes.'; msg.className = 'fine'; }
     } catch {
       if (msg) msg.textContent = 'Copie impossible sur cet appareil.';
     }
@@ -188,7 +248,8 @@ async function share(kind = 'workshop') {
       return;
     }
     await navigator.clipboard.writeText(text);
-    if (msg) msg.textContent = 'Texte copié : colle-le dans ton message.';
+    if (msg) { msg.textContent = 'Texte copié : colle-le dans ton message.'; msg.className = 'fine'; }
+    flashButton('share-btn', 'Copié ✓');
   } catch (e) {
     if (e?.name === 'AbortError') return; // partage annulé
     if (msg) msg.textContent = 'Partage impossible sur cet appareil.';
@@ -204,6 +265,9 @@ function addItem(type, preset = '') {
   state.sel = id;
   saveState();
   goto('ouvrage');
+  // Le curseur dans la cote principale : on tape tout de suite.
+  const main = document.getElementById(`f-${FORMS[type].mainField}`) ?? document.querySelector('#screen input[data-row][data-k="lengthMm"]');
+  main?.focus();
 }
 
 function duplicate(id) {
@@ -219,8 +283,14 @@ function duplicate(id) {
 function onClick(e) {
   // Boutons, et pastilles « gueule de loup » dessinées dans les croquis (SVG).
   const b = e.target.closest('button, [data-act="fishmouth"]');
-  if (!b || b.disabled) return;
+  if (!b) {
+    const svg = e.target.closest('.sketch-wrap')?.querySelector('svg');
+    if (svg) openZoom(svg);
+    return;
+  }
+  if (b.disabled) return;
   const item = selected();
+  const anchor = anchorOf(b);
   if (b.dataset.step && item) {
     const key = b.dataset.step;
     const min = Number(b.dataset.min ?? 0);
@@ -228,6 +298,7 @@ function onClick(e) {
     item.ui[key] = Math.max(min, base + Number(b.dataset.delta));
     saveState();
     render();
+    keepAnchor(anchor);
     return;
   }
   const { act, val, id } = b.dataset;
@@ -270,6 +341,12 @@ function onClick(e) {
     case 'open': state.sel = id; saveState(); return goto('ouvrage');
     case 'sketch': state.sel = id; saveState(); return goto('croquis');
     case 'select': state.sel = id; break;
+    case 'toSketch': {
+      const wrap = document.querySelector('#screen .sketch-wrap');
+      const head = document.querySelector('header')?.offsetHeight ?? 0;
+      if (wrap) window.scrollTo({ top: wrap.getBoundingClientRect().top + window.scrollY - head - 8, behavior: 'smooth' });
+      return;
+    }
     case 'fishmouth': {
       // Ouvre (ou ferme) le développé sous le croquis, et l'amène à l'écran.
       const key = `${item?.id}:${val}`;
@@ -317,11 +394,26 @@ function onClick(e) {
   }
   saveState();
   render();
+  keepAnchor(anchor);
+  focusNew(act, b);
+}
+
+// Après un ajout, le curseur va dans le champ à remplir.
+function focusNew(act, b) {
+  const pick = {
+    addrow: () => [...document.querySelectorAll(`#screen input[data-${b.dataset.kind === 'plates' ? 'plate' : 'row'}][data-k="${b.dataset.kind === 'plates' ? 'widthMm' : 'lengthMm'}"]`)].pop(),
+    addoff: () => [...document.querySelectorAll(`#screen input[data-off="${CSS.escape(b.dataset.profile)}"][data-k="lengthMm"]`)].pop(),
+    addextra: () => [...document.querySelectorAll('#screen input[data-extra][data-k="amount"]')].pop(),
+    mode: () => (b.dataset.val === 'offcuts' ? document.querySelector(`#screen input[data-off="${CSS.escape(b.dataset.profile)}"][data-k="lengthMm"]`) : null),
+  }[act];
+  const el = pick?.();
+  if (el && el.value === '') el.focus();
 }
 
 // Saisie numérique tolérante : « 1,40 » comme « 1.40 » ; vide = rien.
 function readNumber(text) {
-  const t = String(text).trim().replace(',', '.');
+  // Espaces de milliers (« 1 200 », espaces fines comprises) retirés ; virgule décimale acceptée.
+  const t = String(text).trim().replace(/[\s\u202f\u00a0]/g, '').replace(',', '.');
   if (t === '') return null;
   const n = Number(t);
   return Number.isFinite(n) ? n : null;
@@ -406,6 +498,17 @@ function bindEvents() {
   screen.addEventListener('click', onClick);
   screen.addEventListener('input', onInput);
   screen.addEventListener('change', onChange);
+  // Touche Entrée du clavier : champ suivant, ou fermeture du clavier au dernier.
+  screen.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+    e.preventDefault();
+    const fields = [...screen.querySelectorAll('input:not([type="hidden"]):not([disabled])')].filter((x) => x.offsetParent !== null);
+    const next = fields[fields.indexOf(e.target) + 1];
+    if (next) next.focus();
+    else e.target.blur();
+  });
+  // Bouton Retour : ferme d'abord un croquis agrandi.
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelector('.zoom-layer')?.remove(); });
 }
 
 async function start() {
@@ -434,7 +537,12 @@ async function start() {
       reloading = true;
       location.reload();
     });
-    navigator.serviceWorker.register('sw.js').catch(() => { /* l'appli marche quand même, en ligne */ });
+    navigator.serviceWorker.register('sw.js')
+      .then((reg) => {
+        // Appli laissée ouverte : chercher une mise à jour quand on y revient.
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+      })
+      .catch(() => { /* l'appli marche quand même, en ligne */ });
   }
 }
 

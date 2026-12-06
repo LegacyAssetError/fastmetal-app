@@ -25,6 +25,8 @@ const MISSING_TEXT = {
   hourlyRate: 'ton taux horaire',
   hours: "les heures de chaque ouvrage",
   boughtPrices: 'le prix des pièces achetées',
+  offcuts: "des pièces qui ne passent pas dans tes chutes (leur matière n'est pas comptée)",
+  margin: 'une marge valable (coefficient entre 1 et 5, ou pourcentage de 0 à 400)',
 };
 
 // ---------------------------------------------------------------------------
@@ -51,10 +53,13 @@ export function renderPrix({ state, project, pricing, settings }) {
   const money = (x) => (noBase ? '—' : fmtEur(x));
   const big = ttc ? t.ttc : t.ht;
   const todo = pricing.missing.filter((m) => m !== 'basePricePerKg').map((m) => MISSING_TEXT[m]);
-  html += noBase ? '<section data-live="total"><p class="hint">Le prix s’affiche dès que ton prix du fer plat est saisi.</p></section>' : `<section data-live="total"><div class="total price"><span>Prix estimé du chantier</span><b>${fmtEur(big)} ${ttc ? 'TTC' : 'HT'}</b>
+  html += noBase ? '<section data-live="total"><p class="hint">Le prix s’affiche dès que ton prix du fer plat est saisi.</p></section>' : `<section data-live="total"><div class="total price"><span>${todo.length ? 'Prix incomplet' : 'Prix estimé du chantier'}</span><b>${fmtEur(big)} ${ttc ? 'TTC' : 'HT'}</b>
       <span>${ttc ? `dont TVA ${fmtNumber(t.vatPct)} % : ${fmtEur(t.vat)} · HT ${fmtEur(t.ht)}` : `TTC ${fmtEur(t.ttc)} (TVA ${fmtNumber(t.vatPct)} %)`}</span>
       ${todo.length ? `<span class="bad">Il manque ${todo.join(', ')}.</span>` : ''}</div>
     <p class="hint">Estimation matière, pièces achetées et main-d'œuvre${pricing.extras.length ? ', avec les lignes ajoutées' : ''}. Hors traitement de surface, fixations et pose, sauf s'ils sont ajoutés en lignes libres.</p></section>`;
+  // Réglages et copie juste sous le prix, sans descendre toute la page.
+  html += `<div class="two-btns">${btn('goto', 'Mes réglages', { cls: 'btn primary', extra: ' data-val="reglages"' })}${btn('sharePrice', 'Copier le chiffrage')}</div>
+    <p class="hint" id="share-msg">Le chiffrage détaillé en texte, pour ton devis. Le texte envoyé à l'atelier, lui, reste sans prix.</p>`;
 
   // Heures et part de chaque ouvrage.
   html += '<section><h2>Heures par ouvrage</h2>';
@@ -102,7 +107,9 @@ export function renderPrix({ state, project, pricing, settings }) {
   const rows = pricing.material.map((m) => `<tr><td>${esc(m.label)}<br><small>${fmtKg(m.kg)} · coef. ${fmtNumber(m.coef, 2)} ${stars(m.reliability)}</small></td><td class="num">${fmtEur(m.amount)}</td></tr>`).join('')
     + pricing.sheets.map((s) => `<tr><td>Tôle ${esc(s.mark)}<br><small>${fmtKg(s.kg)} · coef. ${fmtNumber(s.coef, 2)}</small></td><td class="num">${fmtEur(s.amount)}</td></tr>`).join('');
   const marginLabel = settings.marginMode === 'coef' ? `× ${fmtNumber(t.marginFactor, 2)}` : `${fmtNumber((t.marginFactor - 1) * 100, 1)} %`;
-  html += noBase ? '<section data-live="detail"></section>' : `<section data-live="detail"><h2>Détail</h2><div class="table-wrap"><table><tbody>
+  // Détail replié : il se met à jour à l'intérieur sans refermer le bloc.
+  html += `<section><details class="fine-settings"><summary>Détail du calcul</summary><div data-live="detail">`;
+  html += noBase ? '' : `<div class="table-wrap"><table><tbody>
       ${rows}
       <tr class="sub"><td>Matière</td><td class="num">${fmtEur(t.material)}</td></tr>
       <tr class="sub"><td>Pièces achetées</td><td class="num">${fmtEur(t.bought)}</td></tr>
@@ -114,10 +121,8 @@ export function renderPrix({ state, project, pricing, settings }) {
       <tr class="sub"><td>TVA ${fmtNumber(t.vatPct)} %</td><td class="num">${fmtEur(t.vat)}</td></tr>
       <tr class="sum"><td>Prix TTC</td><td class="num">${fmtEur(t.ttc)}</td></tr>
     </tbody></table></div>
-    <p class="hint">Matière comptée en barres entières achetées (ou en chutes prises). Coefficients par famille : fer plat = 1 ; ★★★ fiable, ★ indicatif.</p></section>`;
-
-  html += `<div class="two-btns">${btn('goto', 'Mes réglages', { cls: 'btn primary', extra: ' data-val="reglages"' })}${btn('sharePrice', 'Copier le chiffrage')}</div>
-    <p class="hint" id="share-msg">Le chiffrage détaillé en texte, pour ton devis. Le texte envoyé à l'atelier, lui, reste sans prix.</p>`;
+    <p class="hint">Matière comptée en barres entières achetées (ou en chutes prises). Coefficients par famille : fer plat = 1 ; ★★★ fiable, ★ indicatif.</p>`;
+  html += '</div></details></section>';
   return html;
 }
 

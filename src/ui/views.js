@@ -78,7 +78,7 @@ export function renderChantier({ state, project, confirm }) {
   </div></section>`;
 
   if (items.length) {
-    html += shareBlock();
+    html += shareBlock(project);
     const resetting = confirm === 'reset';
     html += `<section>${btn('reset', resetting ? 'Confirmer : tout effacer' : 'Nouveau chantier', { cls: resetting ? 'btn orange' : 'btn ghost' })}
       ${resetting ? '<p class="hint">Les ouvrages de ce chantier seront effacés de ce téléphone.</p>' : ''}</section>`;
@@ -105,11 +105,13 @@ export function renderOuvrage({ state, project, item }) {
   const pi = project.items[idx];
   const err = itemError(item, pi);
   const form = FORMS[item.type];
-  let html = itemTitle(item, pi);
-  html += `<div class="field"><label for="f-itemname">Nom ou repère sur le plan</label>
-    <div class="row"><input id="f-itemname" data-itemname="1" type="text" value="${esc(item.name ?? '')}" placeholder="ex. accès cour, local chaudière"></div></div>`;
+  // Boutons A, B, C : passer d'un ouvrage à l'autre sans repasser par le chantier.
+  let html = chips(state, project, item) + itemTitle(item, pi);
   html += form.render(item.ui, err);
   if (err && !err.soft && !err.field) html += `<p class="miss" role="alert">${esc(err.message)}</p>`;
+  // Repère facultatif : après les cotes, pour que la cote obligatoire arrive en premier.
+  html += `<div class="field"><label for="f-itemname">Nom ou repère sur le plan <small>(facultatif)</small></label>
+    <div class="row"><input id="f-itemname" data-itemname="1" type="text" value="${esc(item.name ?? '')}" placeholder="ex. accès cour, local chaudière"></div></div>`;
   html += `<div class="two-btns">${btn('goto', 'Voir le croquis', { cls: 'btn primary', extra: ' data-val="croquis"' })}
     ${btn('goto', 'Retour au chantier', { extra: ' data-val="chantier"' })}</div>`;
   return html;
@@ -163,7 +165,20 @@ function profilesLine(r, library) {
   return `<ul class="prof-list">${rows.join('')}${sheets.join('')}</ul>`;
 }
 
-const legend = (type) => `<div class="legend">${LEGEND[type].map(([c, t]) => `<span style="--c:var(${c})">${t}</span>`).join('')}</div>`;
+// Légende : seulement ce qui est dessiné sur ce croquis.
+function legend(r) {
+  const g = r.geometry;
+  const has = {
+    '--fill': r.type === 'guardrail' ? Boolean(g.plinth || g.balusters) : Boolean(g.bars?.count) || (r.type === 'door' && g.leaves === 2),
+    '--sheet': r.sheets.length > 0,
+    '--hw': r.bought.length > 0,
+    '--plate': r.type === 'guardrail' || Boolean(g.posts),
+    '--elbow': r.type === 'guardrail' && g.corner === 'elbow',
+    '--check': r.type === 'guardrail' && (g.handrail?.jointsMm?.length ?? 0) > 0,
+  };
+  const items = LEGEND[r.type].filter(([c]) => has[c] ?? true);
+  return `<div class="legend">${items.map(([c, t]) => `<span style="--c:var(${c})">${t}</span>`).join('')}</div>`;
+}
 
 export function renderCroquis({ state, project, item, library }) {
   if (!item) return noItem();
@@ -185,7 +200,7 @@ export function renderCroquis({ state, project, item, library }) {
   } else {
     html += menuiserieViews(r).map((v) => `<section>${v.title ? `<h3>${v.title}</h3>` : ''}<div class="sketch-wrap">${v.svg}</div></section>`).join('');
   }
-  if (r.type !== 'parts') html += `${profilesLine(r, library)}${legend(r.type)}<p class="hint">Cotes en mm. Les bulles renvoient à la liste de pièces${multi ? ` (repères précédés de ${pi.letter}- dans le débit)` : ''}. Tourne le téléphone pour agrandir.</p>`;
+  if (r.type !== 'parts') html += `${profilesLine(r, library)}${legend(r)}<p class="hint">Cotes en mm. Les bulles renvoient à la liste de pièces${multi ? ` (repères précédés de ${pi.letter}- dans le débit)` : ''}. Touche un croquis pour l'agrandir.</p>`;
   html += fishmouthSection(r, item, state);
   html += `<section><h3>Contrôles</h3>${checksList(r.checks)}</section>`;
   html += `<section><h3>Pièces${r.params.quantity > 1 ? ` (${r.params.quantity} ouvrages)` : ''}</h3>${partsTable(project, pi, library)}</section>`;
@@ -222,7 +237,8 @@ function fishmouthSection(r, item, state) {
         <div class="table-wrap"><table class="fm-table"><thead><tr><th>Repère</th><th>Sur le tour</th><th>Profondeur</th></tr></thead><tbody>
         ${fm.points.slice(0, fm.divisions).map((p) => `<tr${p.kind ? ` class="fm-${p.kind}"` : ''}><td>${p.n}${p.kind ? ` <span class="hint">${p.kind === 'tip' ? 'pointe' : 'creux'}</span>` : ''}</td><td>${mm(p.positionMm)}</td><td><strong>${mm(p.depthMm)}</strong></td></tr>`).join('')}
         </tbody></table></div>
-        <p class="hint">Tracé sur l'extérieur du tube, axes à 90°, cotes en mm arrondies au demi-millimètre. Profondeur maxi ${mm(fm.depthMaxMm)}.</p>`;
+        <p class="hint">Tracé sur l'extérieur du tube, axes à 90°, cotes en mm arrondies au demi-millimètre. Profondeur maxi ${mm(fm.depthMaxMm)}.</p>
+        ${btn('toSketch', 'Retour au croquis')}`;
     }
     return `${html}</div>`;
   }).join('');
@@ -263,7 +279,7 @@ function profileCard(c, state) {
   if (c.mode === 'new') {
     const r = c.newBars;
     const reusable = r.reusableOffcuts.map((o) => `${o.count} × ${fmtNumber(o.lengthMm)}`).join(', ');
-    let body = `<div class="line">${r.barCount} barre${r.barCount > 1 ? 's' : ''} de 6 m · sert à ${fmtPct(c.usagePct)} · chute ${fmtPct(r.wastePct)}</div>
+    let body = `<div class="line">${r.barCount} barre${r.barCount > 1 ? 's' : ''} de 6 m · chute ${fmtPct(r.wastePct)}</div>
       <div class="bars">${r.bars.map((b, i) => `${barStrip(b.cuts, r.stockLengthMm, b.offcutMm, b.offcutUsable)}<div class="bar-list"><b>${i + 1}</b> ${cutList(b.cuts)}</div>`).join('')}</div>`;
     if (reusable) body += `<div class="line">Chutes à garder : ${reusable} mm</div>`;
     if (c.suggestOffcuts) {
@@ -275,7 +291,7 @@ function profileCard(c, state) {
   }
   const src = state.sources[c.profileId] ?? { offcuts: [] };
   const rows = src.offcuts.map((o, i) => `<div class="stockrow">
-      <input type="number" inputmode="numeric" min="0" placeholder="longueur" value="${o.lengthMm ?? ''}" aria-label="Longueur du bout ${i + 1} en mm" data-off="${c.profileId}" data-i="${i}" data-k="lengthMm">
+      <input type="number" inputmode="numeric" min="0" placeholder="mm" value="${o.lengthMm ?? ''}" aria-label="Longueur du bout ${i + 1} en mm" data-off="${c.profileId}" data-i="${i}" data-k="lengthMm">
       <span>mm ×</span>
       <input type="number" inputmode="numeric" min="0" placeholder="nb" value="${o.qty ?? ''}" aria-label="Nombre de bouts ${i + 1}" data-off="${c.profileId}" data-i="${i}" data-k="qty">
       <button type="button" class="del" data-act="deloff" data-profile="${c.profileId}" data-i="${i}" aria-label="Retirer ce bout">✕</button>
@@ -283,7 +299,10 @@ function profileCard(c, state) {
   const r = c.offcuts;
   const placed = r.bins.map((b) => `<span>Bout de ${fmtNumber(b.offcutLengthMm)} : ${cutList(b.cuts)} · reste ${fmtNumber(b.remainingMm)}${b.remainingUsable ? ' (à garder)' : ''}</span>`).join('');
   const missing = r.unplaced.reduce((s, u) => s + u.qty, 0);
-  const verdict = missing
+  const anyLength = src.offcuts.some((o) => o.lengthMm > 0 && o.qty > 0);
+  const verdict = !anyLength
+    ? '<span class="hint">Saisis la longueur de ton bout et combien tu en as.</span>'
+    : missing
     ? `<span class="miss">${missing} pièce${missing > 1 ? 's' : ''} ne passe${missing > 1 ? 'nt' : ''} pas : ajoute un bout ou repasse en barre neuve.</span>`
     : '<span class="fine">Toutes les pièces passent.</span>';
   return `<div class="card">${head}
@@ -294,9 +313,28 @@ function profileCard(c, state) {
   </div>`;
 }
 
-function shareBlock() {
-  return `<section>${btn('share', "Envoyer à l'atelier", { cls: 'btn primary' })}
+// Avant d'envoyer : ce qui manque dans le texte se dit ici, pas après.
+export function shareBlock(project) {
+  const t = project.totals;
+  const todo = t.itemCount - t.okCount;
+  const warn = [];
+  if (todo) warn.push(`${todo} ouvrage${todo > 1 ? 's' : ''} à compléter : absent${todo > 1 ? 's' : ''} du texte.`);
+  if (!t.allPlaced) warn.push('Des pièces ne passent pas dans tes chutes : le texte le signale.');
+  return `<section>${warn.map((w) => `<p class="miss">${w}</p>`).join('')}${btn('share', "Envoyer à l'atelier", { cls: 'btn primary', extra: ' id="share-btn"' })}
     <p class="hint" id="share-msg">Tout le chantier en texte : pièces, plan de coupe, tôles, achats. Par WhatsApp, SMS ou e-mail.</p></section>`;
+}
+
+// Liste d'achat en tête du débit : ce qu'on commande, une ligne par profil.
+function buyList(project) {
+  const rows = project.cutting.map((c) => {
+    const what = c.mode === 'cut' ? `à la coupe : ${c.parts.reduce((s, p) => s + p.qty, 0)} pièces`
+      : c.mode === 'offcuts' ? (c.offcuts.unplaced.length ? `<span class="miss">chutes : ${c.offcuts.unplaced.reduce((n, u) => n + u.qty, 0)} pièce(s) ne passent pas</span>` : 'dans mes chutes')
+        : `${c.newBars.barCount} barre${c.newBars.barCount > 1 ? 's' : ''} de 6 m`;
+    return `<li><span>${esc(c.label)}</span><b>${what}</b></li>`;
+  });
+  const sheets = project.sheets.length ? [`<li><span>Tôles</span><b>${project.sheets.reduce((s, x) => s + x.qty, 0)} pièce${project.sheets.reduce((s, x) => s + x.qty, 0) > 1 ? 's' : ''}</b></li>`] : [];
+  const bought = project.bought.map((b) => `<li><span>${esc(b.label)}</span><b>× ${b.qty}</b></li>`);
+  return `<section><h2>À acheter</h2><ul class="buy-list">${[...rows, ...sheets, ...bought].join('')}</ul></section>`;
 }
 
 export function renderDebit({ state, project }) {
@@ -311,11 +349,13 @@ export function renderDebit({ state, project }) {
   if (t.cutKg > 0) detail.push(`à la coupe : ${fmtKg(t.cutKg)}`);
   if (t.sheetsKg > 0) detail.push(`tôles : ${fmtKg(t.sheetsKg)}`);
   const skipped = t.itemCount - t.okCount;
-  let html = `<section><div class="total"><span>Matière du chantier</span><b>${fmtKg(t.grandTotalKg)}</b>
+  const failed = project.error ? `<p class="miss">Débit impossible : ${esc(project.error.message)} Corrige la cote de l'ouvrage concerné.</p>` : '';
+  let html = `${failed}<section><div class="total"><span>Matière du chantier</span><b>${fmtKg(t.grandTotalKg)}</b>
       <span>${detail.join(' · ')}</span><span>pièces seules ${fmtKg(t.usefulKg + t.sheetsKg)}</span>
       ${t.allPlaced ? '' : '<span class="bad">Des pièces ne passent pas dans tes chutes.</span>'}
       ${skipped ? `<span class="bad">${skipped} ouvrage${skipped > 1 ? 's' : ''} à compléter, hors débit.</span>` : ''}</div>
       <p class="hint">Les pièces de même profil de tous les ouvrages sont coupées dans les mêmes barres. Le prix est dans l'onglet Prix.</p></section>`;
+  html += buyList(project);
   html += `<section><h2>Barres, par profil</h2>${project.cutting.map((c) => profileCard(c, state)).join('')}</section>`;
   if (project.sheets.length) {
     html += `<section><h2>Tôles</h2><div class="card">${project.sheets.map((s) => `<div class="card-head"><span><b>${s.mark}</b> ${fmtNumber(s.widthMm)} × ${fmtNumber(s.heightMm)} × ${fmtNumber(s.thicknessMm)}</span><span>× ${s.qty} · ${fmtKg(s.kg)}</span></div>`).join('')}
@@ -325,5 +365,5 @@ export function renderDebit({ state, project }) {
     html += `<section><h2>Pièces achetées</h2><div class="card">${project.bought.map((b) => `<div class="card-head"><span><b>${b.mark}</b> ${esc(b.label)}</span><b>× ${b.qty}</b></div>`).join('')}
       <div class="line">Hors débit, à commander à la pièce.</div></div></section>`;
   }
-  return html + shareBlock();
+  return html + shareBlock(project);
 }

@@ -15,7 +15,7 @@
 //   - ouvrant : cadre à montants filants, une traverse intermédiaire, tôle une face ;
 //   - paumelles (2 par vantail, 3 au-delà de 1,5 m de haut), serrure et béquille achetées.
 
-import { TemplateError, check, requirePositive, profile, faceWidth, fmt, piece, checkPieceLengths } from './common.js';
+import { TemplateError, check, requirePositive, profile, faceWidth, fmt, piece, checkPieceLengths, checkQuantity } from './common.js';
 import { filledFrame, finish, stripUndefined, timesLeaves, BAR_FAMILIES } from './frame.js';
 
 const TUBES = ['square_tube', 'rect_tube', 'precision_square_tube', 'precision_rect_tube'];
@@ -48,7 +48,7 @@ export function computeDoor(params, library) {
   for (const [k, label] of [['layingGapMm', 'Jeu de pose'], ['leafGapMm', 'Jeu ouvrant'], ['bottomGapMm', 'Jeu sous ouvrant'], ['centerGapMm', 'Jeu central']]) {
     if (!(typeof p[k] === 'number' && p[k] >= 0)) throw new TemplateError(`invalid_${k}`, `${label} invalide : « ${p[k] ?? ''} ».`, k);
   }
-  if (!(Number.isInteger(p.quantity) && p.quantity > 0)) throw new TemplateError('invalid_quantity', `Nombre invalide : « ${p.quantity} ».`, 'quantity');
+  checkQuantity(p.quantity);
   const double = p.leaves === 2;
   if (!double && p.bayWidthMm > 1400) throw new TemplateError('bay_too_wide', `Baie de ${fmt(p.bayWidthMm)} mm : au-delà de 1,4 m, choisis deux vantaux.`, 'bayWidthMm');
   if (double && p.bayWidthMm > 3000) throw new TemplateError('bay_too_wide', `Baie de ${fmt(p.bayWidthMm)} mm : au-delà de 3 m, hors gabarit.`, 'bayWidthMm');
@@ -69,7 +69,7 @@ export function computeDoor(params, library) {
       requirePositive(p.mainLeafMm, 'mainLeafMm', "Largeur de l'ouvrant principal");
       mainW = p.mainLeafMm;
       secondW = useful - mainW;
-      if (secondW < 250) throw new TemplateError('main_leaf_too_wide', `Ouvrant principal de ${fmt(mainW)} mm : il reste ${fmt(secondW)} mm pour le semi-fixe, moins de 250 mm.`, 'mainLeafMm');
+      if (secondW < 250) throw new TemplateError('main_leaf_too_wide', `Ouvrant principal trop large : il faut laisser au moins 250 mm au semi-fixe, soit un ouvrant de ${fmt(Math.floor(useful - 250))} mm au plus.`, 'mainLeafMm');
     }
   }
   if (mainW < 300 || leafH < 500) throw new TemplateError('bay_too_small', `Baie de ${fmt(p.bayWidthMm)} × ${fmt(p.bayHeightMm)} mm : trop petite pour une porte.`, 'bayWidthMm');

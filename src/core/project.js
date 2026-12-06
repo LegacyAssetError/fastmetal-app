@@ -55,12 +55,22 @@ export function computeProject({ items, library, sources = {}, settings = DEFAUL
     for (const s of it.result.sheets) sheets.push({ ...s, mark: prefix(it.letter, s.mark), item: it.letter });
   }
 
-  const { cutting, totals } = computeCutting({ parts, library, sources, settings });
+  // Filet : une pièce qui ne passe pas au débit ne doit pas bloquer tout le chantier.
+  let cutting;
+  let totals;
+  let error = null;
+  try {
+    ({ cutting, totals } = computeCutting({ parts, library, sources, settings }));
+  } catch (e) {
+    if (!e?.code) throw e;
+    error = { code: e.code, message: e.message };
+    ({ cutting, totals } = computeCutting({ parts: [], library, sources: {}, settings }));
+  }
   totals.sheetsKg = sheets.reduce((s, x) => s + x.kg, 0);
   totals.grandTotalKg = totals.totalKg + totals.sheetsKg;
   totals.itemCount = outItems.length;
   totals.okCount = outItems.filter((x) => x.ok).length;
   totals.pieceCount = parts.reduce((s, p) => s + p.qty, 0);
   totals.alertCount = outItems.filter((x) => x.ok).reduce((s, x) => s + x.result.checks.filter((c) => c.level === 'alert').length, 0);
-  return { items: outItems, parts, bought, sheets, cutting, totals };
+  return { items: outItems, parts, bought, sheets, cutting, totals, error };
 }

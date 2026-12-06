@@ -48,7 +48,8 @@ export const halfMm = (x) => Math.round(x * 2) / 2;
 export function fishmouth({ branchDiameterMm, mainDiameterMm, divisions = autoDivisions(branchDiameterMm) }) {
   const d = branchDiameterMm;
   const D = mainDiameterMm;
-  if (!(d > 0) || !(D > 0)) throw new FishmouthError('invalid_diameter', 'Diamètres invalides.');
+  const ok = (x) => typeof x === 'number' && Number.isFinite(x) && x > 0;
+  if (!ok(d) || !ok(D)) throw new FishmouthError('invalid_diameter', 'Diamètres invalides.');
   if (d > D + 1e-9) {
     throw new FishmouthError('branch_too_big', `Tube de Ø${d} sur Ø${D} : le tube coupé est plus gros que son appui, pas de gueule de loup simple.`);
   }

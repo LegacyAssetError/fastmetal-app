@@ -11,7 +11,7 @@
 //     (le dessus des poteaux arrive au dessus du vantail), soudés sur platine ;
 //   - quincaillerie (gonds, serrure, verrou, butée) en pièces achetées.
 
-import { TemplateError, check, requirePositive, profile, faceWidth, fmt, piece, checkPieceLengths } from './common.js';
+import { TemplateError, check, requirePositive, profile, faceWidth, fmt, piece, checkPieceLengths, checkQuantity } from './common.js';
 import { filledFrame, finish, stripUndefined, timesLeaves, BAR_FAMILIES } from './frame.js';
 
 const TUBES = ['square_tube', 'rect_tube', 'precision_square_tube', 'precision_rect_tube'];
@@ -47,7 +47,7 @@ export function computeGate(params, library) {
   for (const [k, label] of [['groundGapMm', 'Garde au sol'], ['hingeGapMm', 'Jeu côté gonds'], ['latchGapMm', 'Jeu côté serrure'], ['centerGapMm', 'Jeu central']]) {
     if (!(typeof p[k] === 'number' && p[k] >= 0)) throw new TemplateError(`invalid_${k}`, `${label} invalide : « ${p[k] ?? ''} ».`, k);
   }
-  if (!(Number.isInteger(p.quantity) && p.quantity > 0)) throw new TemplateError('invalid_quantity', `Nombre invalide : « ${p.quantity} ».`, 'quantity');
+  checkQuantity(p.quantity);
   const double = p.leaves === 2;
   const leafW = double ? (p.openingMm - 2 * p.hingeGapMm - p.centerGapMm) / 2 : p.openingMm - p.hingeGapMm - p.latchGapMm;
   if (leafW < 200) throw new TemplateError('opening_too_small', `Passage de ${fmt(p.openingMm)} mm : vantail de moins de 200 mm.`, 'openingMm');

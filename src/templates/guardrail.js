@@ -96,6 +96,12 @@ export function computeGuardrail(params, library) {
   if (!USES.includes(p.use)) throw new GuardrailError('invalid_use', `Usage inconnu : « ${p.use} ».`);
   checkCommon(p);
   const result = model === 'building' ? computeBalusters(p, library) : computeRails(p, library);
+  // Chaque pièce doit tenir dans une barre de 6 m et avoir une longueur : une hauteur
+  // tapée avec un zéro de trop ne doit pas aller jusqu'au débit.
+  for (const part of result.parts) {
+    if (!(part.lengthMm > 0)) throw new GuardrailError('part_too_short', `${part.mark} (${part.label}) : longueur nulle ou négative, la longueur totale est trop petite.`);
+    if (part.lengthMm > MAX_PIECE_MM) throw new GuardrailError('part_too_long', `${part.mark} (${part.label}) : ${fmt(part.lengthMm)} mm, plus long qu'une barre de 6 m. Vérifie la hauteur (en mm).`);
+  }
   // Plusieurs ouvrages identiques : quantités multipliées, débit sur l'ensemble.
   for (const part of [...result.parts, ...result.bought]) part.qty *= p.quantity;
   return { model, use: p.use, params: p, ...result };
@@ -120,8 +126,10 @@ function checkCommon(p) {
   if (!positive(p.heightMm)) throw new GuardrailError('invalid_height', `Hauteur invalide : « ${p.heightMm} ».`);
   if (!positive(p.maxSpacingMm)) throw new GuardrailError('invalid_spacing', `Entraxe maxi invalide : « ${p.maxSpacingMm} ».`);
   if (!(Number.isInteger(p.quantity) && p.quantity > 0)) {
-    throw new GuardrailError('invalid_quantity', `Nombre d'ouvrages invalide : « ${p.quantity} ».`);
+    throw new GuardrailError('invalid_quantity', `Nombre d'ouvrages : saisis un nombre entier, 1 ou plus (« ${p.quantity ?? ''} » ne convient pas).`);
   }
+  // Au-delà, presque toujours une cote tapée dans le mauvais champ (et un calcul de plusieurs secondes).
+  if (p.quantity > 200) throw new GuardrailError('invalid_quantity', `${p.quantity} ouvrages identiques : plus de 200, vérifie la saisie.`);
   if (!positive(p.plateLengthMm)) throw new GuardrailError('invalid_plate', `Platine invalide : « ${p.plateLengthMm} ».`);
 }
 
@@ -246,12 +254,13 @@ function computeBalusters(p, library) {
   const H = p.heightMm;
   const layout = layoutPosts(L, p.maxSpacingMm, pw);
   const Lt = down(layout.spacingMm - pw);
-  const Lb = H - hmc - p.bottomGapMm - hlb;
+  // Cotes de coupe au mm, comme le reste (une hauteur saisie au dixième ne passe pas à la scie).
+  const Lb = Math.round(H - hmc - p.bottomGapMm - hlb);
   if (Lb < 100) throw new GuardrailError('baluster_too_short', `Barreaux de ${Lb} mm : hauteur trop faible.`);
   const n = Math.max(0, Math.ceil((Lt - p.maxGapMm) / (b + p.maxGapMm) - EPS));
   const gap = (Lt - n * b) / (n + 1);
   const marksMm = Array.from({ length: n }, (_, i) => Math.round((i + 1) * gap + i * b));
-  const Lp = H - hmc - tpl;
+  const Lp = Math.round(H - hmc - tpl);
   const handrail = splitHandrail(layout.spans, layout.spacingMm, pw, 0, L);
 
   platePart.qty = layout.posts;
@@ -306,10 +315,11 @@ function computeBalusters(p, library) {
  *   poteau intermédiaire (gueule de loup jusqu'à l'axe) : Lp = H − tpl − D/2, au mm supérieur
  *   poteau d'extrémité sous coude :                       H − D/2 − R − tpl, au mm le plus proche
  *   main courante : L avec gueules de loup ; L − D − 2R entre deux coudes
- *   sous-lisse : E − 2 √((D/2)² − (d/2)²) ; rond plein coupé droit, au mm inférieur pour
- *                qu'il entre ; tube en gueule de loup, cote à la pointe, au mm supérieur
+ *   sous-lisse : rond plein coupé droit E − D, au mm inférieur (la face plate bute au milieu
+ *                du poteau) ; tube en gueule de loup E − 2 √((D/2)² − (d/2)²), cote à la pointe,
+ *                au mm supérieur
  *   plinthe : E − D, au mm inférieur
- * Exemple 4000 × 1100 (défauts) : P1 1062 × 2, P2 986 × 2, MC1 3788, SL1 1256 × 3,
+ * Exemple 4000 × 1100 (défauts) : P1 1062 × 2, P2 986 × 2, MC1 3788, SL1 1252 × 3,
  * PT1 1252 × 3, PL1 100 × 4, coudes × 2. Géométrie, pas de norme.
  */
 function computeRails(p, library) {
@@ -365,9 +375,11 @@ function computeRails(p, library) {
   parts.push(...handrailParts(handrail, post.id, elbow ? ', entre coudes' : ', gueules de loup sur les poteaux'));
   let subLength = null;
   if (sub) {
-    const raw = E - 2 * Math.sqrt((D / 2) ** 2 - (d / 2) ** 2);
     const solid = sub.family === 'round_bar';
-    subLength = solid ? down(raw) : up(raw);
+    // Rond plein coupé droit : sa face plate bute sur le poteau à D/2 de l'axe (au milieu
+    // du bout) : E − D, au mm inférieur. Tube en gueule de loup : les pointes enveloppent
+    // le poteau jusqu'à √((D/2)² − (d/2)²) de l'axe, cote à la pointe, au mm supérieur.
+    subLength = solid ? down(E - D) : up(E - 2 * Math.sqrt((D / 2) ** 2 - (d / 2) ** 2));
     parts.push(piece('SL1', solid ? 'Sous-lisse, coupe droite' : 'Sous-lisse, gueule de loup aux 2 bouts', sub.id, subLength, n * layout.spans));
   }
   let plinthLength = null;

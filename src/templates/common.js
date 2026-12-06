@@ -19,6 +19,14 @@ export class TemplateError extends Error {
 
 export const EPS = 1e-6;
 export const MAX_PIECE_MM = maxPartLength(6000, DEFAULT_CUTTING_SETTINGS);
+/** Ouvrages identiques au plus : au-delà, c'est presque toujours une faute de frappe (une cote tapée dans le mauvais champ). */
+export const MAX_QUANTITY = 200;
+
+/** Contrôle commun du nombre d'ouvrages identiques. */
+export function checkQuantity(q) {
+  if (!(Number.isInteger(q) && q > 0)) throw new TemplateError('invalid_quantity', `Nombre d'ouvrages : saisis un nombre entier, 1 ou plus (« ${q ?? ''} » ne convient pas).`, 'quantity');
+  if (q > MAX_QUANTITY) throw new TemplateError('invalid_quantity', `${q} ouvrages identiques : plus de ${MAX_QUANTITY}, vérifie la saisie.`, 'quantity');
+}
 export const STEEL_DENSITY = 7.85; // kg/dm³ (DONNEES_PROFILS.md)
 
 export const up = (x) => Math.ceil(x - EPS);
@@ -37,7 +45,8 @@ export function check(code, norm, message, level = 'alert') {
 }
 
 export function requirePositive(value, field, label) {
-  if (!positive(value)) throw new TemplateError(`invalid_${field}`, `${label} invalide : « ${value ?? ''} ».`, field);
+  // Message qui dit quoi faire, pas seulement ce qui ne va pas.
+  if (!positive(value)) throw new TemplateError(`invalid_${field}`, value == null ? `Saisis : ${label.toLowerCase()} en mm.` : `${label} : saisis une cote en mm, plus grande que 0 (« ${value} » ne convient pas).`, field);
 }
 
 export function profile(library, id, families, role, field = null) {

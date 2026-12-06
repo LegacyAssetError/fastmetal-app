@@ -32,7 +32,9 @@ export const DEFAULT_PRICE_SETTINGS = Object.freeze({
   boughtPrices: {},       // { clé de pièce achetée: prix unitaire € HT }
 });
 
-export const cents = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
+// Arrondi au centime, au plus proche (moitié vers le haut en valeur absolue) : toPrecision(12)
+// efface les erreurs de virgule flottante (10,075 × 100 = 1007,4999…).
+export const cents = (x) => Math.sign(x) * Math.round(Number((Math.abs(x) * 100).toPrecision(12))) / 100;
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
 /** Famille de prix d'un profil : la cornière inégale a son propre coefficient. */
@@ -54,7 +56,18 @@ export const boughtKey = (b) => b.key ?? b.label;
 export function marginFactor(settings) {
   const m = num(settings.margin);
   if (m === null) return 1;
-  return settings.marginMode === 'coef' ? m : 1 + m / 100;
+  const k = settings.marginMode === 'coef' ? m : 1 + m / 100;
+  // Marge hors bornes (coefficient sous 1 ou au-dessus de 5, « 25 » tapé en coefficient,
+  // pourcentage négatif) : pas de marge, et le prix est signalé incomplet.
+  return k >= 1 && k <= 5 ? k : 1;
+}
+
+/** Vrai si la marge saisie est hors bornes (voir marginFactor). */
+export function marginOutOfRange(settings) {
+  const m = num(settings.margin);
+  if (m === null) return false;
+  const k = settings.marginMode === 'coef' ? m : 1 + m / 100;
+  return !(k >= 1 && k <= 5);
 }
 
 /**
@@ -69,9 +82,14 @@ export function marginFactor(settings) {
 export function computePricing({ project, library, settings = DEFAULT_PRICE_SETTINGS, hours = {}, extras = [] }) {
   const s = { ...DEFAULT_PRICE_SETTINGS, ...settings };
   const base = num(s.basePricePerKg);
-  const rate = num(s.hourlyRate);
+  // Taux horaire nul ou négatif : comme non saisi.
+  const rawRate = num(s.hourlyRate);
+  const rate = rawRate !== null && rawRate > 0 ? rawRate : null;
   const missing = [];
   if (base === null || base <= 0) missing.push('basePricePerKg');
+  // Pièces qui ne passent pas dans les chutes saisies : leur matière n'est pas comptée.
+  if (project.totals?.allPlaced === false) missing.push('offcuts');
+  if (marginOutOfRange(s)) missing.push('margin');
   const byId = new Map(library.profiles.map((p) => [p.id, p]));
   const okItems = project.items.filter((x) => x.ok);
   const letters = okItems.map((x) => x.letter);
@@ -107,7 +125,7 @@ export function computePricing({ project, library, settings = DEFAULT_PRICE_SETT
 
   // Main-d'œuvre : heures saisies par ouvrage.
   const labor = letters.map((l) => {
-    const h = num(hours[l]) ?? 0;
+    const h = Math.max(0, num(hours[l]) ?? 0);
     const amount = rate === null ? 0 : cents(h * rate);
     share[l].labor = amount;
     return { item: l, hours: h, amount };

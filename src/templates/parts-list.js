@@ -5,7 +5,7 @@
 // Code pur. Aucune règle de montage : les cotes saisies sont les cotes de coupe.
 // Les pièces entrent dans le débit commun du chantier comme les autres.
 
-import { TemplateError, check, profile, sheet, fmt, piece, checkPieceLengths, positive } from './common.js';
+import { TemplateError, check, profile, sheet, fmt, piece, checkPieceLengths, positive, checkQuantity } from './common.js';
 import { FAMILIES } from '../core/profiles.js';
 
 export const PARTS_LIST_DEFAULTS = Object.freeze({
@@ -16,13 +16,14 @@ export const PARTS_LIST_DEFAULTS = Object.freeze({
 
 export function computePartsList(params, library) {
   const p = { ...PARTS_LIST_DEFAULTS, ...params };
-  if (!(Number.isInteger(p.quantity) && p.quantity > 0)) throw new TemplateError('invalid_quantity', `Nombre invalide : « ${p.quantity} ».`, 'quantity');
+  checkQuantity(p.quantity);
   const rows = (p.rows ?? []).filter((r) => r && (r.lengthMm != null || r.qty != null));
   const plates = (p.plates ?? []).filter((r) => r && (r.widthMm != null || r.heightMm != null));
   if (!rows.length && !plates.length) throw new TemplateError('invalid_rows', 'Ajoute au moins une pièce.', 'rows');
 
+  // n : numéro de la ligne à l'écran (les lignes vides n'arrivent pas jusqu'ici).
   const parts = rows.map((r, i) => {
-    const n = i + 1;
+    const n = r.n ?? i + 1;
     if (!positive(r.lengthMm)) throw new TemplateError('invalid_row', `Pièce ${n} : longueur invalide.`, 'rows');
     if (!(Number.isInteger(r.qty) && r.qty > 0)) throw new TemplateError('invalid_row', `Pièce ${n} : quantité invalide.`, 'rows');
     const prof = profile(library, r.profileId, FAMILIES, `Pièce ${n}`, 'rows');
@@ -31,8 +32,10 @@ export function computePartsList(params, library) {
   checkPieceLengths(parts);
 
   const sheets = plates.map((t, i) => {
-    const n = i + 1;
+    const n = t.n ?? i + 1;
     if (!positive(t.widthMm) || !positive(t.heightMm) || !positive(t.thicknessMm)) throw new TemplateError('invalid_plate', `Tôle ${n} : cotes invalides.`, 'plates');
+    // Plus grand qu'une grande feuille (3 × 1,5 m) ou plus épais que 100 mm : sans doute une saisie en m ou un zéro de trop.
+    if (Math.max(t.widthMm, t.heightMm) > 6000 || t.thicknessMm > 100) throw new TemplateError('invalid_plate', `Tôle ${n} : ${fmt(t.widthMm)} × ${fmt(t.heightMm)} × ${fmt(t.thicknessMm)} mm, vérifie la saisie (en mm).`, 'plates');
     if (!(Number.isInteger(t.qty) && t.qty > 0)) throw new TemplateError('invalid_plate', `Tôle ${n} : quantité invalide.`, 'plates');
     return sheet(`TL${n}`, t.label?.trim() || `Tôle ${fmt(t.thicknessMm)} mm`, t.widthMm, t.heightMm, t.thicknessMm, t.qty);
   });
