@@ -4,7 +4,7 @@
 // À chaque publication, VERSION change (tools/publish_app.mjs) : le nouveau
 // service worker recharge tout et efface l'ancien cache.
 
-const VERSION = '0.3-20261205-a08d1bd';
+const VERSION = '0.31-20261206-3943aee';
 const CACHE = `fastmetal-${VERSION}`;
 
 // Liste contrôlée par tests/app_files.test.js : chaque fichier de l'appli doit y être.

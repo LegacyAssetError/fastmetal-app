@@ -118,7 +118,7 @@ button:focus-visible { outline: 3px solid var(--check); outline-offset: 2px; }
 
 /* Croquis */
 .sketch-wrap { border: 2px solid var(--line); border-radius: 10px; padding: 6px; overflow-x: auto; }
-.sketch { display: block; width: 100%; height: auto; min-width: 320px; }
+.sketch { display: block; width: 100%; height: auto; min-width: 320px; max-height: 72vh; }
 .sk-steel { fill: var(--steel); }
 .sk-fill { fill: var(--fill); }
 .sk-plate { fill: var(--plate); }

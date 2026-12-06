@@ -3,7 +3,7 @@
 
 import { fmtNumber, fmtMm, fmtKg, fmtPct, esc, cutsLine } from '../core/format.js';
 import { guardrailOverview, guardrailSpanDetail } from '../templates/guardrail-sketch.js';
-import { menuiserieSketch } from '../templates/menuiserie-sketch.js';
+import { menuiserieViews } from '../templates/menuiserie-sketch.js';
 import { FORMS } from './forms.js';
 import { thumb } from './thumbs.js';
 import { APP_VERSION } from './version.js';
@@ -171,7 +171,7 @@ export function renderCroquis({ state, project, item, library }) {
     html += `<section><h3>Travée type</h3><div class="sketch-wrap">${guardrailSpanDetail(r)}</div></section>
       <section><h3>Vue d'ensemble</h3><div class="sketch-wrap">${guardrailOverview(r)}</div></section>`;
   } else {
-    html += `<section><div class="sketch-wrap">${menuiserieSketch(r)}</div></section>`;
+    html += menuiserieViews(r).map((v) => `<section>${v.title ? `<h3>${v.title}</h3>` : ''}<div class="sketch-wrap">${v.svg}</div></section>`).join('');
   }
   if (r.type !== 'parts') html += `${legend(r.type)}<p class="hint">Cotes en mm. Les bulles renvoient à la liste de pièces${multi ? ` (repères précédés de ${pi.letter}- dans le débit)` : ''}. Tourne le téléphone pour agrandir.</p>`;
   html += `<section><h3>Contrôles</h3>${checksList(r.checks)}</section>`;
